@@ -18,7 +18,10 @@ colors:
   selected: "#EFF5E8"
   green: "#81BD41"        # logo green: rules, bars, marks and the primary button fill. NEVER text on white
   green-text: "#4D652F"   # dark green that passes contrast: links, active text, focus ring, selected outline
-  rail: "#282E31"         # charcoal side menu (the reversed-logo background)
+  rail: "#282E31"         # charcoal top menu bar (the reversed-logo background)
+  ring-ok: "#2EB84F"      # cover ring, target met (graphics only, never text)
+  ring-mid: "#F7931E"     # cover ring, half or more
+  ring-low: "#EF3B3B"     # cover ring, under half
   success: "#3E7A22"
   warning: "#B25000"
   danger: "#C8102E"
@@ -126,8 +129,8 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
 - Section rows (teams) have no tiles: just the bold name and count, with space above.
 - Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,
   max 46px; number about 36% of it, 700 weight, ink). The ring fills against the target (the team's
-  minimum if set, otherwise its headcount): `success` when met, `warning` from half up, `danger` under
-  half. Zero shows an empty grey ring with an ink-3 number.
+  minimum if set, otherwise its headcount): bright `ring-ok` green when met, `ring-mid` orange from
+  half up, `ring-low` red under half. These brighter colours are for rings only, never text. Zero shows an empty grey ring with an ink-3 number.
 
 ## Controls
 
