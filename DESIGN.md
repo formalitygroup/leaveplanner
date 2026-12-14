@@ -75,21 +75,23 @@ These are why output looks "AI-generated". Never use them:
 - Data may carry its own colour where the colour is the data (leave codes in a roster, chart
   series). Keep those fills strong, readable (4.5:1 for the letter on its fill) and editable.
 
-## Layout (Landed shell)
+## Layout
 
-- Desktop: a charcoal `rail` side menu (84px) with the PMA globe mark at the top, labelled icons,
-  a 3px `green` marker on the active item and Lock at the bottom.
-- A sticky header (68px, white at 92% with backdrop blur, 1px `line` bottom border) holds the page
-  title (19px/700), a one-line subtitle in ink-2, text tabs with a 2px `green` underline for filters,
-  then search and actions on the right.
+- A full-width charcoal (`rail`) menu bar across the top, 60px high and sticky on desktop: the PMA globe
+  mark, the tool name (17px/700, white), page links as text (white at 72%, the current page white with
+  a 3px `green` underline), then on the right the save status, search, secondary actions and Lock.
+  Buttons in the bar are outlined in white at 22%. No side rail.
+- Filters for a view (teams, periods) sit inside the view as text tabs with a 2px `green` underline.
 - Content: one main column plus an optional right column (320 to 380px). Only the data sheet
   (the table or grid) sits on a white `surface` with a 1px `line` border and 8px radius.
   Everything else sits on the page and is separated by space and a single rule: a 2px `green`
   rule starts a section, a 1px `line` rule separates items.
-- The page title of a view is the thing it shows, large: 28px/700, e.g. "4 Jan – 31 Jan 2027".
+- No rounded backgrounds, pills or highlight boxes behind names or labels. A selected row is shown by
+  its name turning `green-text` and bold.
+- The page title of a view is the thing it shows, large: 28px/700, e.g. "4 Jan – 17 Jan 2027".
 - Key figures go in one line of text ("27 of 29 in today · 2 away · 6 to confirm"), not tiles.
-- Phone: the side menu becomes a floating charcoal tab bar at the bottom (64px, fully rounded,
-  44px targets). Body text 16px. Wide tables scroll inside their sheet.
+- Phone: the menu bar wraps and scrolls away with the page; 44px targets; body text 16px.
+  Wide tables scroll inside their sheet.
 
 ## Tables (the core component)
 
@@ -104,10 +106,16 @@ These are why output looks "AI-generated". Never use them:
 
 Any grid of people by days is built from separate tiles, never a ruled spreadsheet:
 
-- Every day is its own square tile: 28 × 28px with a 4px radius and a 3px white gap all round
+- Every day is its own square tile with a 4px radius and a 3px white gap all round
   (`border-spacing: 3px` on a white sheet). No cell borders or gridlines.
-- Tiles stay square. Day columns are a fixed 28px and the grid does not stretch to fill wide screens;
-  spare width stays empty to the right. On phones the week fills the width and tiles keep a 1:1 ratio.
+- Tiles are sized to the screen and always square: 30 to 58px, worked out from the width available.
+  The default period is "Fit": as many whole weeks as fit with tiles of at least 41px; people can
+  also pick 1, 2 or 4 weeks. On phones a week fills the width.
+- Text scales with the tile: symbols about 36% of the tile (11 to 16px), names 14px, dates 14px/700.
+- Select by dragging: a drag draws a rectangle across days and people (weekends and closed days
+  inside it are skipped). Click selects one tile, shift-click stretches from the last one,
+  Ctrl-click adds or removes one, clicking a name selects that person's working days in view.
+  The grid scrolls when a drag reaches its edge.
 - Empty working day: `tile`. Day off (weekend, public holiday): `shade`. A value fills its tile in
   its own colour with its symbol centred (11px/700; symbols up to 4 characters shrink to fit).
 - Every tile behaves like a button: hover draws a 1.5px ink-3 inset outline, selection a 2px
