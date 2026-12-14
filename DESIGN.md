@@ -128,7 +128,8 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
 - Today is marked in the date header only: `green-text` date with a 2px underline.
 - Weeks are framed by a single 1px `line` rule between Sunday and Monday, running from the dates
   through the cover rings and tiles. No other gridlines.
-- Hovering a tile highlights its date in the header (`selected` fill, `green-text` text).
+- Hovering a tile highlights its date in the header (`selected` fill, `green-text` text) and lays a
+  faint `selected` band down that whole column, behind the tiles.
 - Section rows (teams) have no tiles: just the bold name and count, with space above.
 - Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,
   max 46px; number about 36% of it, 700 weight, ink). The ring fills against the target (the team's

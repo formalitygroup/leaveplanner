@@ -131,6 +131,9 @@ td.nw .cell{background:var(--shade)}
 .g tr.cover .nm small{display:block;font-size:11px;color:var(--ink3);font-weight:500}
 .g tr.cover td span{display:block;font-size:13.5px;font-weight:700;text-align:center;padding-bottom:4px}
 .g tr.cover td.low span{color:var(--bad)}
+.gridbox{position:relative}
+.colband{position:absolute;top:0;z-index:0;display:none;background:var(--selected);border-radius:6px;pointer-events:none}
+.g{position:relative;z-index:1}
 .g .wk{position:relative}
 .g .wk::before{content:"";position:absolute;left:-2px;top:-3px;bottom:-3px;width:1px;background:var(--line);pointer-events:none}
 .g thead th.wk::before{top:12px}
@@ -684,7 +687,13 @@ let rzt=0,lastW=innerWidth;addEventListener('resize',()=>{clearTimeout(rzt);rzt=
 let hlDay=null;
 document.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.cell,.g td.blk');const d=c?(c.dataset.d||null):null;if(d===hlDay)return;
   if(hlDay){const o=document.querySelector('.g thead th[data-day="'+hlDay+'"]');if(o)o.classList.remove('hl')}
-  hlDay=d;if(d){const n=document.querySelector('.g thead th[data-day="'+d+'"]');if(n)n.classList.add('hl')}});
+  hlDay=d;if(d){const n=document.querySelector('.g thead th[data-day="'+d+'"]');if(n)n.classList.add('hl')}band(d)});
+function band(d){const box=$('.gridbox');if(!box)return;let b=box.querySelector('.colband');
+  if(!d){if(b)b.style.display='none';return}
+  const th=box.querySelector('thead th[data-day="'+d+'"]');if(!th)return;
+  if(!b){b=document.createElement('div');b.className='colband';box.prepend(b)}
+  const br=box.getBoundingClientRect(),tr=th.getBoundingClientRect();
+  b.style.display='block';b.style.left=(tr.left-br.left+box.scrollLeft-2)+'px';b.style.width=(tr.width+4)+'px';b.style.height=box.scrollHeight+'px'}
 /* drag to select a block of days across people */
 document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.cell');if(!c||!canEdit()||e.pointerType!=='mouse'||e.button!==0||e.shiftKey||e.ctrlKey||e.metaKey)return;drag={sid:c.dataset.s,date:c.dataset.d,cur:null};dragged=false;e.preventDefault()});
 document.addEventListener('pointermove',e=>{if(!drag)return;if(!(e.buttons&1)){drag=null;return}
