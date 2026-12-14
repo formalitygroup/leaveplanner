@@ -143,6 +143,7 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
 - Clicking a person's name opens a notes row under them (editors only); clicking it again or another name
   closes it. A small three-line icon after the name means they have notes.
 - Crews (e.g. Dispatch) are a second grouping under Settings; Crew and Group by appear in the filters once one exists.
+- The counts in the facts line are buttons that filter (click again to clear); the active one is underlined.
 - Sort and Show sit at the right of the team tabs as plain selects, with a text "Reset" link when either
   is changed. Both work on the leave in the dates shown. The drag grip only shows in "My order".
 - Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,

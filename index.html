@@ -188,6 +188,10 @@ body.dragging-row,body.dragging-row *{cursor:grabbing!important;user-select:none
 .sheet .nav{display:flex;align-items:center;gap:6px}
 .facts{display:flex;flex-wrap:wrap;gap:6px 22px;padding:10px 18px;border-top:2px solid var(--accent);border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2);background:var(--head)}
 .facts b{color:var(--ink);font-weight:700}
+.fb{all:unset;cursor:pointer;color:inherit;border-radius:2px}.fb:hover{text-decoration:underline;text-underline-offset:3px}
+.fb:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.fb.on{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.facts .warn .fb.on,.facts .warn.fb.on{color:var(--warn)}
 .facts .warn,.facts .warn b{color:var(--warn)}
 .tabs{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
 .tabs button{height:34px;padding:0 12px;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink2);font-weight:600;font-size:13px;cursor:pointer}
@@ -493,7 +497,7 @@ function vDay(d){const c=dayCtx(d),{h,js,away,lv,ed,cov}=c;
     (away.length?'<section class="dsec"><h3>Away ('+away.length+')</h3><ul class="away">'+away.map(x=>'<li><span>'+esc(x.name)+'</span><em>'+esc(lv(x.id).label)+'</em></li>').join('')+'</ul></section>':'')+
     '<div style="margin-top:22px">'+howCard([ed?'<b>Put staff on a job</b> with “Add staff”. Only people who are in that day can be picked. Remove takes them off.':'<b>See who’s on each job</b> under “Staff on this job”.','<b>JOBS 2</b> under a date means two FF jobs go out that day. A dot on a tile means that person is on a job that day; red means they’re on leave too.','<b>Step through days</b> with ‹ ›. Esc or Close goes back to the calendar. The FF WIP tab shows the whole month.'],ed?'Jobs come from the WIP. Update them in Settings → Fulfilment WIP; staff you’ve assigned stay with the job.':'View-only access.')+'</div>'+
   '</aside>'}
-let wipDay=null;
+let wipDay=null,wipF='all';
 function vWip(){
   const td=today(),T=TT();
   if(!wipDay){const nx=(D.jobs||[]).filter(j=>j.date>=td).sort((a,b)=>a.date<b.date?-1:1)[0];wipDay=nx?nx.date:td}
@@ -502,7 +506,7 @@ function vWip(){
   const act=D.staff.filter(x=>x.active);const offOn=(sid,x)=>{const c=shown((D.leave[sid]||{})[x],x);return c&&T[c]&&T[c].kind==='off'};
   const mj=(D.jobs||[]).filter(j=>j.date>=m0&&j.date<nf),mo2=mj.filter(jobOpen).length;
   const grid='<div class="mgrid" role="grid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>'<div class="mh" role="columnheader">'+w+'</div>').join('')+
-    cells.map(x=>{const d=parse(x),js=jobsOn(x),h=isHol(x),nw=nonwork(x),n=nw?0:act.filter(s=>!offOn(s.id,x)).length;
+    cells.map(x=>{const d=parse(x),js=jobsOn(x).filter(j=>wipF==='all'||jobOpen(j)),h=isHol(x),nw=nonwork(x),n=nw?0:act.filter(s=>!offOn(s.id,x)).length;
       return '<button class="md'+(x<m0||x>=nf?' out':'')+(nw?' nw':'')+(x===wipDay?' on':'')+(x===td?' td':'')+'" data-a="wday" data-d="'+x+'" aria-pressed="'+(x===wipDay)+'" aria-label="'+esc(fmt(x,{weekday:'long',day:'numeric',month:'long'})+(js.length?', '+js.length+' FF job'+(js.length>1?'s':''):'')+(nw?'':', '+n+' staff in'))+'">'+
         '<div class="n"><span>'+d.getDate()+'</span>'+(js.length?'<span class="jl">JOBS '+js.length+'</span>':'')+'</div>'+
         (h?'<div class="mhol">'+esc(h.name)+'</div>':'')+
@@ -516,10 +520,10 @@ function vWip(){
     '<div class="wday"><div><h3>FF jobs'+(js.length?' ('+js.length+')':'')+'</h3>'+(js.length?js.map(j=>jobCard(j,c)).join(''):noJobs())+'</div>'+
     '<div>'+people+(away.length?'<h3>Away ('+away.length+')</h3><ul class="away">'+away.map(x=>'<li><span>'+esc(x.name)+'</span><em>'+esc(lv(x.id).label)+'</em></li>').join('')+'</ul>':'')+'</div></div></section>';
   const month='<section class="sheet"><div class="bar"><h1>'+esc(parse(m0).toLocaleDateString('en-NZ',{month:'long',year:'numeric'}))+'</h1><div class="nav"><button class="btn sq36" data-a="wmon" data-n="-1" aria-label="Previous month">‹</button><button class="btn" data-a="wtoday">Today</button><button class="btn sq36" data-a="wmon" data-n="1" aria-label="Next month">›</button></div></div>'+
-    '<div class="facts"><span><b class="num">'+mj.length+'</b> FF job'+(mj.length===1?'':'s')+' this month</span>'+(mo2?'<span class="warn"><b class="num">'+mo2+'</b> need'+(mo2>1?'':'s')+' staff</span>':'')+(D.wipAt?'<span>WIP updated '+esc(new Date(D.wipAt).toLocaleString('en-NZ',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+'</span>':'')+'</div>'+grid+'</section>';
-  const up=(D.jobs||[]).filter(j=>j.date>=td).sort((a,b)=>(a.date+(a.due||'')).localeCompare(b.date+(b.due||''))).slice(0,12);
-  const rail='<section class="pane"><div class="pane-h"><h2>Coming up</h2><span class="hint">Next '+up.length+' jobs</span></div><div>'+(up.length?up.map(j=>'<button class="up" data-a="wday" data-d="'+j.date+'"><span class="ud">'+esc(fmt(j.date,{weekday:'short',day:'numeric',month:'short'}))+'</span><span class="ut"><b>'+esc(j.id)+'</b> '+esc(shortClient(j.client))+(jobOpen(j)?' <em style="font-style:normal;color:var(--warn);font-weight:600">· needs staff</em>':'')+'<span>'+esc(j.desc)+'</span></span></button>').join(''):'<p class="hint">No jobs coming up.</p>')+'</div></section>'+
-    howCard(['<b>Click a day</b> in the month to see its FF jobs and who’s in. The day shows below the calendar.','<b>JOBS 2</b> means two FF jobs go out that day. Each day also shows how many staff are in.',ed?'<b>Put staff on a job</b> with “Add staff”. Only people who are in that day can be picked. “On 375933” beside a name shows they’re already on a job.':'<b>See who’s on each job</b> under “Staff on this job”.','<b>Coming up</b> lists the next jobs. Click one to jump to its day.'],ed?'Jobs come from the WIP. Update them in Settings → Fulfilment WIP.':'View-only access.');
+    '<div class="facts"><button class="fb'+(wipF==='all'?' on':'')+'" data-a="wfact" data-f="all" aria-pressed="'+(wipF==='all')+'" title="Show every job"><b class="num">'+mj.length+'</b> FF job'+(mj.length===1?'':'s')+' this month</button>'+(mo2||wipF==='open'?'<button class="fb warn'+(wipF==='open'?' on':'')+'" data-a="wfact" data-f="open" aria-pressed="'+(wipF==='open')+'" title="'+(wipF==='open'?'Click to show every job':'Show only jobs that need staff')+'"><b class="num">'+mo2+'</b> need'+(mo2===1?'s':'')+' staff</button>':'')+(D.wipAt?'<span>WIP updated '+esc(new Date(D.wipAt).toLocaleString('en-NZ',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+'</span>':'')+'</div>'+grid+'</section>';
+  const up=(D.jobs||[]).filter(j=>j.date>=td&&(wipF==='all'||jobOpen(j))).sort((a,b)=>(a.date+(a.due||'')).localeCompare(b.date+(b.due||''))).slice(0,12);
+  const rail='<section class="pane"><div class="pane-h"><h2>'+(wipF==='open'?'Need staff':'Coming up')+'</h2><span class="hint">Next '+up.length+' jobs</span></div><div>'+(up.length?up.map(j=>'<button class="up" data-a="wday" data-d="'+j.date+'"><span class="ud">'+esc(fmt(j.date,{weekday:'short',day:'numeric',month:'short'}))+'</span><span class="ut"><b>'+esc(j.id)+'</b> '+esc(shortClient(j.client))+(jobOpen(j)?' <em style="font-style:normal;color:var(--warn);font-weight:600">· needs staff</em>':'')+'<span>'+esc(j.desc)+'</span></span></button>').join(''):'<p class="hint">No jobs coming up.</p>')+'</div></section>'+
+    howCard(['<b>Click a day</b> in the month to see its FF jobs and who’s in. The day shows below the calendar.','<b>JOBS 2</b> means two FF jobs go out that day. Each day also shows how many staff are in.',ed?'<b>Put staff on a job</b> with “Add staff”. Only people who are in that day can be picked. “On 375933” beside a name shows they’re already on a job.':'<b>See who’s on each job</b> under “Staff on this job”.','<b>Coming up</b> lists the next jobs. Click one to jump to its day. Click “need staff” above the month to see only jobs with no one on them; click it again to see all.'],ed?'Jobs come from the WIP. Update them in Settings → Fulfilment WIP.':'View-only access.');
   return '<div class="wrap"><div class="main">'+month+day+'</div><aside class="rail">'+rail+'</aside></div>'}
 
 /* ---------- state ---------- */
@@ -682,12 +686,15 @@ function vCal(){
   const inN=active.filter(s=>!off(s.id,workDay)).length;
   const tbc=new Set();active.forEach(s=>days.forEach(x=>{if((D.leave[s.id]||{})[x]==='?')tbc.add(s.id)}));
   const nextHol=D.holidays.filter(h=>h.date>=td).sort((a,b)=>a.date<b.date?-1:1)[0];
+  const onJob={};(D.jobs||[]).forEach(j=>(j.staff||[]).forEach(sid=>{(onJob[sid+'|'+j.date]=onJob[sid+'|'+j.date]||[]).push(j.id)}));
+  const fb=(f,inner,cls,t)=>'<button class="fb'+(cls?' '+cls:'')+(showF===f?' on':'')+'" data-a="fact" data-f="'+f+'" aria-pressed="'+(showF===f)+'" title="'+esc(showF===f?'Click to show everyone':t)+'">'+inner+'</button>';
   const facts='<div class="facts">'+
-    '<span><b class="num">'+inN+'</b> of '+active.length+' in '+(workDay===td?'today':'on '+esc(fmt(workDay)))+'</span>'+
-    '<span><b class="num">'+(active.length-inN)+'</b> away</span>'+
-    '<span'+(tbc.size?' class="warn"':'')+'><b class="num">'+tbc.size+'</b> to confirm in view</span>'+
-    (()=>{const jv=days.flatMap(jobsOn),jo=jv.filter(jobOpen).length;return jv.length?'<span><b class="num">'+jv.length+'</b> FF job'+(jv.length>1?'s':'')+' in view</span>'+(jo?'<span class="warn"><b class="num">'+jo+'</b> need'+(jo>1?'':'s')+' staff</span>':''):''})()+
-    (nextHol?'<span>Next public holiday <b>'+esc(nextHol.name.replace(/ \(observed\)/,''))+'</b>, '+esc(fmt(nextHol.date))+'</span>':'')+'</div>';
+    fb('inday','<b class="num">'+inN+'</b> of '+active.length+' in '+(workDay===td?'today':'on '+esc(fmt(workDay))),'','Show only who’s in')+
+    fb('awayday','<b class="num">'+(active.length-inN)+'</b> away','','Show only who’s away')+
+    fb('type:?','<b class="num">'+tbc.size+'</b> to confirm in view',tbc.size?'warn':'','Show only people still to confirm')+
+    (()=>{const jv=days.flatMap(jobsOn),jo=jv.filter(jobOpen).length;return jv.length?'<button class="fb" data-a="fjobs" data-f="all" title="See these jobs on the FF WIP tab"><b class="num">'+jv.length+'</b> FF job'+(jv.length>1?'s':'')+' in view</button>'+(jo?'<button class="fb warn" data-a="fjobs" data-f="open" title="See the jobs that need staff on the FF WIP tab"><b class="num">'+jo+'</b> need'+(jo>1?'':'s')+' staff</button>':''):''})()+
+    fb('jobs','<b class="num">'+active.filter(x=>days.some(d=>onJob[x.id+'|'+d])).length+'</b> on FF jobs','','Show only people on an FF job')+
+    (nextHol?'<button class="fb" data-a="fhol" data-d="'+nextHol.date+'" title="Go to that week">Next public holiday <b>'+esc(nextHol.name.replace(/ \(observed\)/,''))+'</b>, '+esc(fmt(nextHol.date))+'</button>':'')+'</div>';
   const head='<tr class="dates"><th class="nm" scope="col" style="width:'+G.nameW+'px">Staff</th>'+days.map(x=>{const d=parse(x),nw=nonwork(x);
     const h=isHol(x),wg=d.getDay()===1&&x!==days[0],jl=jobsOn(x),jn=jl.length,jo=jl.filter(jobOpen).length;return '<th scope="col" data-day="'+x+'" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(wg?'wg ':'')+'"><button class="dbtn" data-a="day" data-d="'+x+'" title="'+esc((h?h.name+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(jn?' · '+jn+' FF job'+(jn>1?'s':'')+(jo?', '+jo+' need staff':''):'')+'. Click for jobs.')+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div>'+(jn?'<div class="ff'+(G.tile<40?' sm':'')+'">'+(G.tile<34?'J'+jn:'JOBS '+jn)+'</div>':'')+'</button></th>'}).join('')+'</tr>';
   const cover=D.teams.map(team=>{const ppl=D.staff.filter(s=>s.active&&s.team===team.id);if(!ppl.length||(teamF!=='all'&&teamF!==team.id))return'';
@@ -698,8 +705,7 @@ function vCal(){
       return '<td class="'+wg+'" title="'+esc(team.name+': '+n+' of '+ppl.length+' in'+(min?' · minimum '+min:''))+'"><div class="ring '+st+'"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/>'+(n?'<circle class="arc" cx="18" cy="18" r="15.5" stroke-dasharray="'+(f*97.39).toFixed(1)+' 97.39"/>':'')+'</svg><b class="num">'+n+'</b></div></td>'}).join('')+'</tr>'}).join('');
   const cnt=(sid,f)=>days.reduce((n,x)=>{const c=(D.leave[sid]||{})[x];return n+(c&&f(c)?1:0)},0);
   const isOff=c=>T[c]&&T[c].kind==='off'&&c!=='H';
-  const onJob={};(D.jobs||[]).forEach(j=>(j.staff||[]).forEach(sid=>{(onJob[sid+'|'+j.date]=onJob[sid+'|'+j.date]||[]).push(j.id)}));
-  const showOk=s=>{if(showF==='all'||(teamF==='custom'&&choosing))return true;if(showF==='off')return cnt(s.id,isOff)>0;if(showF==='none')return cnt(s.id,c=>c!=='H')===0;if(showF==='jobs')return days.some(x=>onJob[s.id+'|'+x]);if(showF.startsWith('type:')){const k=showF.slice(5);return cnt(s.id,c=>c===k)>0}return true};
+  const showOk=s=>{if(showF==='all'||(teamF==='custom'&&choosing))return true;if(showF==='off')return cnt(s.id,isOff)>0;if(showF==='none')return cnt(s.id,c=>c!=='H')===0;if(showF==='jobs')return days.some(x=>onJob[s.id+'|'+x]);if(showF==='inday')return !off(s.id,workDay);if(showF==='awayday')return off(s.id,workDay);if(showF.startsWith('type:')){const k=showF.slice(5);return cnt(s.id,c=>c===k)>0}return true};
   const order=D.staff.map(x=>x.id);
   const sorter=(a,b)=>{if(sortBy==='name')return a.name.localeCompare(b.name);
     if(sortBy==='leave'){const d=cnt(b.id,isOff)-cnt(a.id,isOff);if(d)return d}
@@ -729,7 +735,7 @@ function vCal(){
   const tl=D.types.filter(t=>!t.system&&t.code!=='H');
   const sel2=(a,v,opts,lab)=>'<label class="flt">'+lab+'<select class="inp" data-a="'+a+'">'+opts.map(([k,l])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></label>';
   const filters='<div class="flts">'+sel2('sort',sortBy,[['order','My order'],['name','Name A–Z'],['leave','Most leave first'],...tl.map(t=>['type:'+t.code,t.label+' first'])],'Sort')+
-    sel2('show',showF,[['all','Everyone'],['off','Anyone on leave'],['none','No leave'],['jobs','On an FF job'],...tl.map(t=>['type:'+t.code,'Has '+t.label.toLowerCase()])],'Show')+
+    sel2('show',showF,[['all','Everyone'],['inday',workDay===td?'In today':'In on '+fmt(workDay)],['awayday',workDay===td?'Away today':'Away on '+fmt(workDay)],['off','Anyone on leave'],['none','No leave'],['jobs','On an FF job'],...tl.map(t=>['type:'+t.code,'Has '+t.label.toLowerCase()])],'Show')+
     (D.crews.length?sel2('crew',crewF,[['all','All crews'],...D.crews.map(c=>[c.id,c.name]),['_nocrew','No crew']],'Crew')+sel2('group',groupBy,[['team','Team'],['crew','Crew']],'Group by'):'')+
     ((sortBy!=='order'||showF!=='all'||(D.crews.length&&(crewF!=='all'||groupBy!=='team')))?'<button class="link" data-a="resetflt">Reset</button>':'')+'</div>';
   const chooseBtn=teamF==='custom'?'<button class="btn" data-a="choose" style="margin-left:auto">'+(choosing?'Done':'Choose people')+'</button>':'';
@@ -755,7 +761,7 @@ function vCal(){
       '<div class="keys">'+D.types.filter(t=>!t.system).map(t=>'<button class="kb" data-a="apply" data-c="'+esc(t.code)+'" '+dis+' title="Press '+esc(t.key||t.code)+'">'+cap(t)+'<span>'+esc(t.label)+'</span><kbd>'+esc(t.key||t.code)+'</kbd></button>').join('')+
       '<button class="kb" data-a="apply" data-c="." '+dis+' title="Press Delete"><span class="cap" style="background:var(--empty);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)">⌫</span><span>Clear – normal day</span><kbd>Del</kbd></button></div>'+
       '<label class="chk"><input type="checkbox" data-a="priv" '+(priv?'checked':'')+'> Show sick and bereavement leave as “Private” on this screen</label></section>'+
-    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Click a date</b> to see that day’s FF jobs and put staff on them. JOBS 2 under a date means two jobs go out. The FF WIP tab shows the whole month.','<b>Click a name</b> to open notes on that person. Click it again, or another name, to close them.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see. Sort and Show reorder and filter by the leave in view, e.g. Annual leave first. Make crews (e.g. Dispatch) in Settings, then filter or group by them.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
+    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Click a date</b> to see that day’s FF jobs and put staff on them. JOBS 2 under a date means two jobs go out. The FF WIP tab shows the whole month.','<b>Click a name</b> to open notes on that person. Click it again, or another name, to close them.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see. Sort and Show reorder and filter by the leave in view, e.g. Annual leave first. Make crews (e.g. Dispatch) in Settings, then filter or group by them. The counts above the grid (away, to confirm, on FF jobs) are filters too: click one, click again to clear.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
   : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
     howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Click a date</b> to see its FF jobs and who’s on them.','<b>Read the symbols</b> using the key. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
   return '<div class="wrap"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
@@ -813,6 +819,10 @@ document.addEventListener('click',e=>{
   else if(a==='resetflt'){sortBy='order';showF='all';crewF='all';groupBy='team';lsSet('lp-sort',sortBy);lsSet('lp-show',showF);lsSet('lp-crew',crewF);lsSet('lp-group',groupBy);render()}
   else if(a==='cust'){return}
   else if(a==='weeks'){weeks=el.dataset.n==='fit'?'fit':+el.dataset.n;render()}
+  else if(a==='fact'){showF=showF===el.dataset.f?'all':el.dataset.f;lsSet('lp-show',showF);render()}
+  else if(a==='fjobs'){wipF=el.dataset.f;const vd=VD.length?VD:[today()];const j=(D.jobs||[]).filter(x=>x.date>=vd[0]&&x.date<=vd[vd.length-1]&&(wipF==='all'||jobOpen(x))).sort((a,b)=>a.date<b.date?-1:1)[0];if(j)wipDay=j.date;view='wip';$('#topacts').innerHTML='';render();scrollTo(0,0)}
+  else if(a==='fhol'){start=mondayOf(el.dataset.d);render()}
+  else if(a==='wfact'){wipF=wipF===el.dataset.f?'all':el.dataset.f;render()}
   else if(a==='day'){openDay=el.dataset.d;drawDay()}
   else if(a==='wday'){wipDay=el.dataset.d;render();if(el.classList.contains('up')){const t=document.querySelector('[aria-label="Selected day"]');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}}
   else if(a==='wstep'){wipDay=addDays(wipDay,+el.dataset.n);render()}
