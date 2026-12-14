@@ -238,26 +238,7 @@ button.kb:disabled{opacity:.45;cursor:default;background:none}
 .ff{display:inline-block;background:var(--rail);color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em;line-height:13px;padding:2px 5px;border-radius:3px;white-space:nowrap;margin-top:3px}
 .ff.sm{font-size:8.5px;padding:1px 3px;letter-spacing:.02em}
 .jl{display:inline-block;background:var(--rail);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;line-height:14px;padding:2px 6px;border-radius:3px;white-space:nowrap}
-.mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.6fr));border-top:1px solid var(--line)}
-.mh{font-size:11px;font-weight:700;color:var(--ink2);padding:8px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--head);text-transform:uppercase;letter-spacing:.06em}
-.mh:nth-child(7n),.md:nth-child(7n){border-right:0}
-.md{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;min-height:122px;padding:8px 10px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);cursor:pointer;min-width:0}
-.md:hover{background:var(--hover)}.md:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
-.md.nw{background:var(--empty)}.md.out>*{opacity:.45}
-.md.on{box-shadow:inset 0 0 0 2.5px var(--sel)}
-.md .n{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px;font-weight:700}
-.md.td .n>span:first-child{color:var(--today);box-shadow:inset 0 -2px 0 var(--today)}
-.mhol{font-size:11px;font-weight:600;color:var(--ink2);line-height:1.25}
-.mj{font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mj b{font-weight:700}
-.mc{margin-top:auto;font-size:11.5px;color:var(--ink2)}.mc b{color:var(--ink)}
-.wday{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;padding:6px 18px 22px}
-.wday h3{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 4px}
-.wday h3:first-child{margin-top:12px}
-.wday .job:first-of-type{border-top:0}
 .away li em.on{color:var(--ink);font-weight:600}
-.up{all:unset;box-sizing:border-box;display:grid;grid-template-columns:62px 1fr;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line2);cursor:pointer;width:100%}
-.up:hover{background:var(--hover)}.up .ud{font-size:12px;font-weight:700}.up .ut{font-size:12.5px;line-height:1.3;min-width:0}.up .ut span{display:block;color:var(--ink2);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:900px){.wday{grid-template-columns:1fr}.md{min-height:78px;padding:6px}.mj,.mc{display:none}.mgrid{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .nmt{cursor:pointer}.nmt:hover{text-decoration:underline;text-underline-offset:3px}
 .nmt.open{color:var(--link)}
 .nico[hidden]{display:none}.nico{width:12px;height:12px;margin-left:6px;vertical-align:-1px;color:var(--ink3)}
@@ -286,6 +267,58 @@ button.kb:disabled{opacity:.45;cursor:default;background:none}
 .js li em,.away li em{font-style:normal;font-size:12px;color:var(--ink2)}.js li em.w{color:var(--bad);font-weight:600}
 .js li .link{margin-left:auto;font-size:12px}
 .js select{margin-top:8px;width:100%}
+.dh4{font-size:12.5px;font-weight:700;margin:12px 0 2px;padding-top:8px;border-top:2px solid var(--accent)}.dh4 span{color:var(--ink3);font-weight:600;margin-left:4px}
+.dsec>.dh4:first-of-type{margin-top:6px}
+.jrow{border-top:1px solid var(--line)}.jrow:first-of-type{border-top:0}
+.jsum{all:unset;box-sizing:border-box;display:grid;grid-template-columns:14px 54px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:11px 4px;cursor:pointer;border-radius:4px}
+.jsum:hover{background:var(--hover)}.jsum:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+.jsum svg{width:12px;height:12px;color:var(--ink2);transition:transform .12s;transform:rotate(-90deg)}.jrow.open .jsum svg{transform:none}
+.jsum .jid{font-weight:700;font-size:13.5px}
+.jtx{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}.jtx b{color:var(--ink);font-weight:600}
+.jss{font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}.jss.w{color:var(--warn)}
+.jrow .job{border-top:0;padding:2px 4px 16px 28px}
+.dday{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);display:block;margin:16px 0 2px;padding-top:8px;border-top:2px solid var(--accent);width:100%}.dday:hover{text-decoration:underline;text-underline-offset:3px}
+.dday span{font-weight:600;color:var(--ink3);margin-left:6px}
+.sethead{display:flex;flex-direction:column;gap:6px}.sethead h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0}
+.stabs{border-bottom:1px solid var(--line);flex-wrap:wrap;gap:4px 22px}
+.sech{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 -6px}.sech h2{font-size:20px;font-weight:700;margin:0}.sech .grow{flex:1}
+.t tr.tg th{height:40px;background:var(--surface);border-top:2px solid var(--accent);font-size:12.5px;font-weight:700;color:var(--ink)}.t tr.tg th span{color:var(--ink3);font-weight:600;margin-left:6px}
+.t tr.psel>*{background:var(--selected)}.t tr.psel>*:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.t td.tk,.t th.tk{width:44px;padding:0 0 0 16px}
+.bulk{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--selected);font-size:13px}
+.bulk label{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink2)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.warnt{color:var(--warn);font-weight:600;font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.inp.ghost{border-color:transparent;background:transparent;font-weight:600;padding-left:8px}.inp.ghost:hover{border-color:var(--line);background:var(--surface)}.inp.ghost:focus{border-color:var(--link);background:var(--surface)}
+.rb{display:grid;grid-template-columns:120px 1fr;gap:14px 18px;padding:18px 20px;align-items:center}
+.rb>.l{font-size:12px;font-weight:700;color:var(--ink2)}
+.rb .row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
+.rb .quick{display:flex;gap:4px 16px;flex-wrap:wrap}.rb .quick button{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--link)}.rb .quick button:hover{text-decoration:underline;text-underline-offset:3px}
+.rb .quick button.on{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ract{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);align-items:center}
+.report{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px 32px 36px}
+.report .rt{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0}
+.report .rs{color:var(--ink2);margin:4px 0 0}
+.report .rsum{margin:14px 0 0;padding:10px 0;border-top:2px solid var(--accent);border-bottom:1px solid var(--line);display:flex;gap:6px 22px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}.report .rsum b{color:var(--ink)}
+.report h2{font-size:17px;font-weight:700;margin:30px 0 10px;padding-top:10px;border-top:2px solid var(--accent)}
+.report h3{font-size:13.5px;font-weight:700;margin:18px 0 6px}
+.report p.rl{margin:3px 0;font-size:13px}.report p.rl span{color:var(--ink2);font-weight:600;margin-right:6px}
+.rtab{width:100%;border-collapse:collapse;font-size:12.5px}
+.rtab th,.rtab td{border-bottom:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}
+.rtab thead th{background:var(--head);border-bottom:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.rtab .num{text-align:right;font-variant-numeric:tabular-nums}
+.rtab.grid td.c{text-align:center;padding:3px 2px;width:34px}
+.rtab.grid td.c span{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;border-radius:3px;font-size:10.5px;font-weight:700}
+.rtab.grid td.nwc{background:var(--shade)}
+.rtab .lowc{color:var(--bad);font-weight:700}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff}.top,#banner,.rail,.rbuild,.toast,.drawer,.dscrim{display:none!important}
+  .wrap{padding:0;display:block}.main{display:block}.report{border:0;padding:0}
+  .report h2{break-after:avoid}.rtab tr{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(35,31,32,.32);display:flex;align-items:center;justify-content:center;padding:16px}
 .modal .card{width:min(440px,100%)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:7px;font-size:13px;font-weight:600;z-index:50;box-shadow:0 4px 16px rgba(35,31,32,.2)}
@@ -387,7 +420,7 @@ function patCss(t){if(!t||!t.pat||t.pat==='none')return'';const c=t.pc||'#000000
   const m={diag:L(45,2),diag2:L(-45,2),horiz:L(0,2),vert:L(90,2),cross:L(45,1.5)+','+L(-45,1.5),grid:L(0,1.5)+','+L(90,1.5)};
   if(t.pat==='dots')return'background-image:radial-gradient('+c+' 1.6px,transparent 2px);background-size:7px 7px;background-position:center;';
   return m[t.pat]?'background-image:'+m[t.pat]+';':''}
-const UIL=[['accent','Accent','Primary buttons, active menu item, selected row marker'],['rail','Side menu','Background of the menu on the left'],['today','Today marker',"Today's date and column in the calendar"],['ringOk','Cover ring: covered','Ring when the team is fully in or at its minimum'],['ringMid','Cover ring: half or more','Ring when at least half are in'],['ringLow','Cover ring: under half','Ring when fewer than half are in'],['sel','Selected days','Outline on the days you have picked'],['confirm','To confirm outline','Border on days waiting for an answer'],['shade','Weekends and public holidays','Fill of the day tiles on days off'],['empty','Normal working day','Fill of an empty day tile']];
+const UIL=[['accent','Accent','Primary buttons, active menu item, selected row marker'],['rail','Top menu bar','Background of the menu bar across the top'],['today','Today marker',"Today's date and column in the calendar"],['ringOk','Cover ring: covered','Ring when the team is fully in or at its minimum'],['ringMid','Cover ring: half or more','Ring when at least half are in'],['ringLow','Cover ring: under half','Ring when fewer than half are in'],['sel','Selected days','Outline on the days you have picked'],['confirm','To confirm outline','Border on days waiting for an answer'],['shade','Weekends and public holidays','Fill of the day tiles on days off'],['empty','Normal working day','Fill of an empty day tile']];
 const HOL0=[["2026-12-25","Christmas Day"],["2026-12-28","Boxing Day (observed)"],["2027-01-01","New Year's Day"],["2027-01-04","Day after New Year's Day (observed)"],["2027-02-01","Auckland Anniversary Day"],["2027-02-08","Waitangi Day (observed)"],["2027-03-26","Good Friday"],["2027-03-29","Easter Monday"],["2027-04-26","Anzac Day (observed)"],["2027-06-07","King's Birthday"],["2027-06-25","Matariki"],["2027-10-25","Labour Day"],["2027-12-27","Christmas Day (observed)"],["2027-12-28","Boxing Day (observed)"]];
 const SEED=[["Andrew Tough","o","A.........C....CCC....AAAA..OOOOO..OOOOO..OOOOO"],["Archana Shrestha","o","..........C....CCC....OOOO............AA..AAAAA"],["Benjamin Johnstone","o","....A..A..C....CCC....OOOO..OOOOO..OOOOO..OOOOO"],["Christine Rameka","o","....A.....C....CCC....OOOO....................."],["Dana Aumatangi","o",".......AAAC....CCC............................."],["Felicity Lister","o","..........C....CCC....AAAA....................."],["James McGeorge","o","..........C....CCC....AAAA....................."],["Karl Sciascia","o","..........C....CCC....OOOO....................."],["Tia Mayer","o","..........C....CCC....OOOO....................."],["Atama Munokoatini","w","..........C....CCC....WWWW......A..AAAAA......."],["Aria Wiratma","w","..........C....CCC....????....................."],["Esther Faiva","w","..........C....CCC....WWWW....................."],["Francesca Pere","w","..........C....CCC....WWWW......A..AAAAA......."],["Geoffrey Skelton","w","..........C....CCC....AAAA....................."],["Helen Kingi","w","....D..AAAC....CCC....AAAD....................."],["Jamiraquai Apelu","w","..........C....CCC....????....................."],["Jaryd Aumatangi","w","..........C....CCC....????....................."],["Jordan Symes","w",".......AAAC....CCC....AAAA..AAAAA.............."],["Krystle Rawiri","w","..........C....CCC....AAAA....................."],["Matthew Weeks","w",".......AAAC....CCC....AAAA..AAAAA.............."],["Micah Tocker","w","..........C....CCC....WWWW....................."],["Monika Jablonski","w","..........C....CCC....????..AAAAA.............."],["Moutere Rawiri","w","..........C....CCC....????....................."],["Muni Shaw","w","AAAAA..AAAC....CCC....AAAA....................."],["Piki Kingi","w",".......AAAC....CCC....AAAA....................."],["Ryan Stanley","w","..........C....CCC....AAAA....................."],["Salote Satele","w","..........C....CCC....WWWW....................."],["Uata Vea","w","..........C....CCC....????....................."],["Ziggy Mayer","w","..........C....CCC....DWWW....................."]];
 
@@ -473,10 +506,10 @@ function dayCtx(d){
 const nmOf=sid=>(D.staff.find(x=>x.id===sid)||{name:'Removed staff'}).name;
 const longD=x=>fmt(x,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const shortClient=c=>str(c).replace(/^The /,'').replace(/\s+-\s+.*$/,'').replace(/\s+(Trading Co\.?|Co\.|Ltd\.?|Limited|Pty|PTY|LTD\.?|N\.Z\.|NZ|New Zealand|\(NZ\)|Europacific Partners)(\s.*)?$/i,'');
-function jobCard(j,c){const {d,ed,lv,inP,away}=c,st=j.staff||[],chk=/^\d{4}-\d{2}-\d{2}$/.test(j.instore||'')&&j.instore<j.date;
+function jobCard(j,c,bare){const {d,ed,lv,inP,away}=c,st=j.staff||[],chk=/^\d{4}-\d{2}-\d{2}$/.test(j.instore||'')&&j.instore<j.date;
   const meta=[['Due',longD(j.date)+(j.due?' · '+j.due:'')],['In store',/^\d{4}-/.test(j.instore||'')?longD(j.instore):j.instore],['Account manager',j.am],['Sites',j.sites],['Kinds',j.kinds],['Hours',j.hours],['PSLIP',j.pslip]].filter(x=>str(x[1]));
   const opts=inP.filter(x=>!st.includes(x.id));
-  return '<article class="job"><div class="jh"><b class="num">'+esc(j.id)+'</b><span class="jst'+(/HOLD|WAITING/i.test(j.status||'')?' w':'')+'">'+esc(j.status||'')+'</span></div>'+
+  return '<article class="job">'+(bare?'<div class="jh"><span class="jst'+(/HOLD|WAITING/i.test(j.status||'')?' w':'')+'" style="margin-left:0">'+esc(j.status||'')+'</span></div>':'<div class="jh"><b class="num">'+esc(j.id)+'</b><span class="jst'+(/HOLD|WAITING/i.test(j.status||'')?' w':'')+'">'+esc(j.status||'')+'</span></div>')+
     '<div class="jc">'+esc(j.client)+'</div><div class="jd">'+esc(j.desc)+'</div>'+
     '<dl class="jm">'+meta.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+
     (j.floor?'<p class="jn"><span>Floor</span>'+esc(j.floor)+'</p>':'')+(j.admin?'<p class="jn"><span>Admin</span>'+esc(j.admin)+'</p>':'')+
@@ -489,43 +522,29 @@ function jobCard(j,c){const {d,ed,lv,inP,away}=c,st=j.staff||[],chk=/^\d{4}-\d{2
         (away.length?'<optgroup label="Away">'+away.map(x=>'<option disabled>'+esc(x.name)+' – '+esc(lv(x.id).label)+'</option>').join('')+'</optgroup>':'')+'</select>':'')+
     '</div></article>'}
 const noJobs=()=>'<p class="hint" style="margin:6px 0 0">No FF jobs go out this day.'+(D.jobs&&D.jobs.length?'':' Load the WIP in Settings to see jobs.')+'</p>';
-function vDay(d){const c=dayCtx(d),{h,js,away,lv,ed,cov}=c;
-  return '<div class="dscrim" data-a="dclose"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="'+esc(fmt(d,{weekday:'long',day:'numeric',month:'long'}))+'">'+
+const CHEV='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function jobRow(j,c){const o=openJobs.has(j.id),n=(j.staff||[]).length;
+  return '<div class="jrow'+(o?' open':'')+'"><button class="jsum" data-a="jtog" data-j="'+esc(j.id)+'" aria-expanded="'+o+'">'+CHEV+'<span class="jid num">'+esc(j.id)+'</span><span class="jtx"><b>'+esc(shortClient(j.client))+'</b> · '+esc(j.desc)+'</span><span class="jss'+(jobOpen(j)?' w':'')+'">'+(n?n+' on job':jobDone(j)?esc(j.status):'Needs staff')+'</span></button>'+(o?jobCard(j,c,true):'')+'</div>'}
+function peopleIn(c){const {inP,js,d}=c,on={};js.forEach(j=>(j.staff||[]).forEach(sid=>(on[sid]=on[sid]||[]).push(j.id)));
+  return D.teams.map(t=>{const p=inP.filter(x=>x.team===t.id);return p.length?'<h4 class="dh4">'+esc(t.name)+'<span>'+p.length+'</span></h4><ul class="away">'+p.map(x=>'<li><span>'+esc(x.name)+'</span>'+(on[x.id]?'<em style="color:var(--ink);font-weight:600">On '+esc(on[x.id].join(', '))+'</em>':(D.leave[x.id]||{})[d]==='?'?'<em style="color:var(--warn)">To confirm</em>':'')+'</li>').join('')+'</ul>':''}).join('')||'<p class="hint" style="margin:6px 0 0">No one is in this day.</p>'}
+function vDay(d){
+  const dh=(t,inner)=>'<div class="dscrim" data-a="dclose"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="'+esc(t)+'">'+inner+'</aside>';
+  if(d==='list'){const ids=new Set(listIds),js=(D.jobs||[]).filter(j=>ids.has(j.id)).sort((a,b)=>(a.date+(a.due||'')+a.id).localeCompare(b.date+(b.due||'')+b.id));
+    const byD={};js.forEach(j=>(byD[j.date]=byD[j.date]||[]).push(j));
+    const t=(listMode==='open'?'Need staff':'FF jobs')+', '+fmt(listRange[0],{day:'numeric',month:'short'})+' – '+fmt(listRange[1],{day:'numeric',month:'short'});
+    return dh(t,'<div class="dhd"><h2>'+esc(t)+'</h2><button class="btn" data-a="dclose">Close</button></div>'+
+      '<div class="dsub"><span><b class="num">'+js.length+'</b> job'+(js.length===1?'':'s')+'</span>'+(listMode==='open'?'<button class="link" data-a="fjobs" data-f="all">Show all jobs</button>':'<button class="link" data-a="fjobs" data-f="open">Only those needing staff</button>')+'</div>'+
+      (js.length?Object.keys(byD).map(x=>{const c=dayCtx(x);return '<button class="dday" data-a="day" data-d="'+x+'">'+esc(fmt(x,{weekday:'long',day:'numeric',month:'long'}))+'<span>'+c.inP.length+' in · '+c.away.length+' away</span></button>'+byD[x].map(j=>jobRow(j,c)).join('')}).join(''):'<p class="hint" style="margin:14px 0">No jobs to show.</p>')+
+      '<div style="margin-top:22px">'+howCard(['<b>Click a job</b> to open its details and put staff on it. Click it again to close it.','<b>Click a day heading</b> to see who’s in and away that day.'],'')+'</div>')}
+  const c=dayCtx(d),{h,js,away,lv,ed,cov}=c;
+  return dh(fmt(d,{weekday:'long',day:'numeric',month:'long'}),
     '<div class="dhd"><button class="btn sq36" data-a="dstep" data-n="-1" aria-label="Previous day">‹</button><h2>'+esc(fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</h2><button class="btn sq36" data-a="dstep" data-n="1" aria-label="Next day">›</button><button class="btn" data-a="dclose">Close</button></div>'+
-    '<div class="dsub">'+(h?'<span><b>'+esc(h.name)+'</b></span>':'')+cov+'</div>'+
-    '<section class="dsec"><h3>FF jobs'+(js.length?' ('+js.length+')':'')+'</h3>'+(js.length?js.map(j=>jobCard(j,c)).join(''):noJobs())+'</section>'+
+    '<div class="dsub">'+(h?'<span><b>'+esc(h.name)+'</b></span>':'')+cov+(js.length?'<span><b class="num">'+js.length+'</b> FF job'+(js.length>1?'s':'')+'</span>':'')+'</div>'+
+    '<section class="dsec"><h3>In ('+c.inP.length+')</h3>'+peopleIn(c)+'</section>'+
     (away.length?'<section class="dsec"><h3>Away ('+away.length+')</h3><ul class="away">'+away.map(x=>'<li><span>'+esc(x.name)+'</span><em>'+esc(lv(x.id).label)+'</em></li>').join('')+'</ul></section>':'')+
-    '<div style="margin-top:22px">'+howCard([ed?'<b>Put staff on a job</b> with “Add staff”. Only people who are in that day can be picked. Remove takes them off.':'<b>See who’s on each job</b> under “Staff on this job”.','<b>JOBS 2</b> under a date means two FF jobs go out that day. A dot on a tile means that person is on a job that day; red means they’re on leave too.','<b>Step through days</b> with ‹ ›. Esc or Close goes back to the calendar. The FF WIP tab shows the whole month.'],ed?'Jobs come from the WIP. Update them in Settings → Fulfilment WIP; staff you’ve assigned stay with the job.':'View-only access.')+'</div>'+
-  '</aside>'}
-let wipDay=null,wipF='all';
-function vWip(){
-  const td=today(),T=TT();
-  if(!wipDay){const nx=(D.jobs||[]).filter(j=>j.date>=td).sort((a,b)=>a.date<b.date?-1:1)[0];wipDay=nx?nx.date:td}
-  const m0=wipDay.slice(0,8)+'01',y=+m0.slice(0,4),mo=+m0.slice(5,7),nf=(mo===12?(y+1)+'-01':y+'-'+String(mo+1).padStart(2,'0'))+'-01';
-  const g0=mondayOf(m0),g1=addDays(mondayOf(addDays(nf,-1)),6),cells=[];for(let x=g0;x<=g1;x=addDays(x,1))cells.push(x);
-  const act=D.staff.filter(x=>x.active);const offOn=(sid,x)=>{const c=shown((D.leave[sid]||{})[x],x);return c&&T[c]&&T[c].kind==='off'};
-  const mj=(D.jobs||[]).filter(j=>j.date>=m0&&j.date<nf),mo2=mj.filter(jobOpen).length;
-  const grid='<div class="mgrid" role="grid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>'<div class="mh" role="columnheader">'+w+'</div>').join('')+
-    cells.map(x=>{const d=parse(x),js=jobsOn(x).filter(j=>wipF==='all'||jobOpen(j)),h=isHol(x),nw=nonwork(x),n=nw?0:act.filter(s=>!offOn(s.id,x)).length;
-      return '<button class="md'+(x<m0||x>=nf?' out':'')+(nw?' nw':'')+(x===wipDay?' on':'')+(x===td?' td':'')+'" data-a="wday" data-d="'+x+'" aria-pressed="'+(x===wipDay)+'" aria-label="'+esc(fmt(x,{weekday:'long',day:'numeric',month:'long'})+(js.length?', '+js.length+' FF job'+(js.length>1?'s':''):'')+(nw?'':', '+n+' staff in'))+'">'+
-        '<div class="n"><span>'+d.getDate()+'</span>'+(js.length?'<span class="jl">JOBS '+js.length+'</span>':'')+'</div>'+
-        (h?'<div class="mhol">'+esc(h.name)+'</div>':'')+
-        js.slice(0,3).map(j=>'<div class="mj" title="'+esc(j.id+' · '+j.client+' · '+j.desc)+'"><b>'+esc(j.id)+'</b> '+esc(shortClient(j.client))+'</div>').join('')+(js.length>3?'<div class="mj" style="color:var(--ink2)">+'+(js.length-3)+' more</div>':'')+
-        (nw?'':'<div class="mc"><b class="num">'+n+'</b> in</div>')+'</button>'}).join('')+'</div>';
-  const c=dayCtx(wipDay),{h,js,away,inP,lv,ed,cov}=c;
-  const onJob={};js.forEach(j=>(j.staff||[]).forEach(sid=>(onJob[sid]=onJob[sid]||[]).push(j.id)));
-  const people=D.teams.map(t=>{const p=inP.filter(x=>x.team===t.id);return p.length?'<h3>'+esc(t.name)+' in ('+p.length+')</h3><ul class="away">'+p.map(x=>'<li><span>'+esc(x.name)+'</span>'+(onJob[x.id]?'<em class="on">On '+esc(onJob[x.id].join(', '))+'</em>':(D.leave[x.id]||{})[wipDay]==='?'?'<em style="color:var(--warn)">To confirm</em>':'')+'</li>').join('')+'</ul>':''}).join('')||'<p class="hint">No one is in this day.</p>';
-  const day='<section class="sheet" aria-label="Selected day"><div class="bar"><h2 style="font-size:20px;font-weight:700;margin:0">'+esc(fmt(wipDay,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</h2><div class="nav"><button class="btn sq36" data-a="wstep" data-n="-1" aria-label="Previous day">‹</button><button class="btn sq36" data-a="wstep" data-n="1" aria-label="Next day">›</button></div></div>'+
-    '<div class="facts">'+(h?'<span><b>'+esc(h.name)+'</b></span>':'')+cov+(js.length?'<span><b class="num">'+js.length+'</b> FF job'+(js.length>1?'s':'')+'</span>':'')+'</div>'+
-    '<div class="wday"><div><h3>FF jobs'+(js.length?' ('+js.length+')':'')+'</h3>'+(js.length?js.map(j=>jobCard(j,c)).join(''):noJobs())+'</div>'+
-    '<div>'+people+(away.length?'<h3>Away ('+away.length+')</h3><ul class="away">'+away.map(x=>'<li><span>'+esc(x.name)+'</span><em>'+esc(lv(x.id).label)+'</em></li>').join('')+'</ul>':'')+'</div></div></section>';
-  const month='<section class="sheet"><div class="bar"><h1>'+esc(parse(m0).toLocaleDateString('en-NZ',{month:'long',year:'numeric'}))+'</h1><div class="nav"><button class="btn sq36" data-a="wmon" data-n="-1" aria-label="Previous month">‹</button><button class="btn" data-a="wtoday">Today</button><button class="btn sq36" data-a="wmon" data-n="1" aria-label="Next month">›</button></div></div>'+
-    '<div class="facts"><button class="fb'+(wipF==='all'?' on':'')+'" data-a="wfact" data-f="all" aria-pressed="'+(wipF==='all')+'" title="Show every job"><b class="num">'+mj.length+'</b> FF job'+(mj.length===1?'':'s')+' this month</button>'+(mo2||wipF==='open'?'<button class="fb warn'+(wipF==='open'?' on':'')+'" data-a="wfact" data-f="open" aria-pressed="'+(wipF==='open')+'" title="'+(wipF==='open'?'Click to show every job':'Show only jobs that need staff')+'"><b class="num">'+mo2+'</b> need'+(mo2===1?'s':'')+' staff</button>':'')+(D.wipAt?'<span>WIP updated '+esc(new Date(D.wipAt).toLocaleString('en-NZ',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+'</span>':'')+'</div>'+grid+'</section>';
-  const up=(D.jobs||[]).filter(j=>j.date>=td&&(wipF==='all'||jobOpen(j))).sort((a,b)=>(a.date+(a.due||'')).localeCompare(b.date+(b.due||''))).slice(0,12);
-  const rail='<section class="pane"><div class="pane-h"><h2>'+(wipF==='open'?'Need staff':'Coming up')+'</h2><span class="hint">Next '+up.length+' jobs</span></div><div>'+(up.length?up.map(j=>'<button class="up" data-a="wday" data-d="'+j.date+'"><span class="ud">'+esc(fmt(j.date,{weekday:'short',day:'numeric',month:'short'}))+'</span><span class="ut"><b>'+esc(j.id)+'</b> '+esc(shortClient(j.client))+(jobOpen(j)?' <em style="font-style:normal;color:var(--warn);font-weight:600">· needs staff</em>':'')+'<span>'+esc(j.desc)+'</span></span></button>').join(''):'<p class="hint">No jobs coming up.</p>')+'</div></section>'+
-    howCard(['<b>Click a day</b> in the month to see its FF jobs and who’s in. The day shows below the calendar.','<b>JOBS 2</b> means two FF jobs go out that day. Each day also shows how many staff are in.',ed?'<b>Put staff on a job</b> with “Add staff”. Only people who are in that day can be picked. “On 375933” beside a name shows they’re already on a job.':'<b>See who’s on each job</b> under “Staff on this job”.','<b>Coming up</b> lists the next jobs. Click one to jump to its day. Click “need staff” above the month to see only jobs with no one on them; click it again to see all.'],ed?'Jobs come from the WIP. Update them in Settings → Fulfilment WIP.':'View-only access.');
-  return '<div class="wrap"><div class="main">'+month+day+'</div><aside class="rail">'+rail+'</aside></div>'}
-
+    '<section class="dsec"><h3>FF jobs'+(js.length?' ('+js.length+')':'')+'</h3>'+(js.length?js.map(j=>jobRow(j,c)).join(''):noJobs())+'</section>'+
+    '<div style="margin-top:22px">'+howCard(['<b>Who’s in and away</b> comes first. “On 375933” beside a name means they’re on that job.',ed?'<b>Click a job</b> to open its details and put staff on it with “Add staff”. Only people who are in that day can be picked.':'<b>Click a job</b> to see its details and who’s on it.','<b>JOBS 2</b> under a date means two FF jobs go out that day. A dot on a tile means that person is on a job; red means they’re on leave too.','<b>Step through days</b> with ‹ ›. Esc or Close goes back to the calendar.'],ed?'Jobs come from the WIP. Update them in Settings → FF jobs; staff you’ve assigned stay with the job.':'View-only access.')+'</div>')}
+let openJobs=new Set(),listIds=[],listMode='all',listRange=['',''];
 /* ---------- state ---------- */
 let D=null,ROLE=null,CODE='',VER=0,view='cal',start=mondayOf(today()),sel={keys:new Set(),anchor:null};
 let VR=[],VD=[],drag=null,dragged=false,justDragged=false;
@@ -634,13 +653,13 @@ const ICON={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
   search:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'};
 function render(){
   const nb=(v,l)=>'<button data-a="view" data-v="'+v+'" class="'+(view===v?'on':'')+'" aria-current="'+(view===v?'page':'false')+'">'+l+'</button>';
-  $('#nav').innerHTML=ROLE?nb('cal','Calendar')+nb('wip','FF WIP')+(canEdit()?nb('set','Settings'):''):'';
+  $('#nav').innerHTML=ROLE?nb('cal','Calendar')+nb('rep','Reports')+(canEdit()?nb('set','Settings'):''):'';
   if(ROLE){if(!$('#qbox'))$('#topacts').innerHTML='<label class="dsearch" id="qbox">'+ICON.search+'<input data-a="q" placeholder="Find staff" aria-label="Find staff" value="'+esc(q)+'"></label><button class="tbtn" data-a="csv">Export to Excel</button><button class="tbtn" data-a="lock">'+ICON.lock+'Lock</button>';
     $('#qbox').style.display=view==='cal'?'':'none'}
   else $('#topacts').innerHTML='';
   statusBar();banner();
   if(!ROLE){openDay=null;drawDay();$('#app').innerHTML=vLock();const i=$('#code');if(i)i.focus();return}
-  $('#app').innerHTML=view==='set'&&canEdit()?vSettings():view==='wip'?vWip():vCal();
+  $('#app').innerHTML=view==='set'&&canEdit()?vSettings():view==='rep'?vReport():vCal();
   drawDay();
 }
 function banner(){
@@ -692,7 +711,7 @@ function vCal(){
     fb('inday','<b class="num">'+inN+'</b> of '+active.length+' in '+(workDay===td?'today':'on '+esc(fmt(workDay))),'','Show only who’s in')+
     fb('awayday','<b class="num">'+(active.length-inN)+'</b> away','','Show only who’s away')+
     fb('type:?','<b class="num">'+tbc.size+'</b> to confirm in view',tbc.size?'warn':'','Show only people still to confirm')+
-    (()=>{const jv=days.flatMap(jobsOn),jo=jv.filter(jobOpen).length;return jv.length?'<button class="fb" data-a="fjobs" data-f="all" title="See these jobs on the FF WIP tab"><b class="num">'+jv.length+'</b> FF job'+(jv.length>1?'s':'')+' in view</button>'+(jo?'<button class="fb warn" data-a="fjobs" data-f="open" title="See the jobs that need staff on the FF WIP tab"><b class="num">'+jo+'</b> need'+(jo>1?'':'s')+' staff</button>':''):''})()+
+    (()=>{const jv=days.flatMap(jobsOn),jo=jv.filter(jobOpen).length;return jv.length?'<button class="fb'+(openDay==='list'&&listMode==='all'?' on':'')+'" data-a="fjobs" data-f="all" title="List these jobs"><b class="num">'+jv.length+'</b> FF job'+(jv.length>1?'s':'')+' in view</button>'+(jo?'<button class="fb warn'+(openDay==='list'&&listMode==='open'?' on':'')+'" data-a="fjobs" data-f="open" title="List only the jobs that need staff"><b class="num">'+jo+'</b> need'+(jo>1?'':'s')+' staff</button>':''):''})()+
     fb('jobs','<b class="num">'+active.filter(x=>days.some(d=>onJob[x.id+'|'+d])).length+'</b> on FF jobs','','Show only people on an FF job')+
     (nextHol?'<button class="fb" data-a="fhol" data-d="'+nextHol.date+'" title="Go to that week">Next public holiday <b>'+esc(nextHol.name.replace(/ \(observed\)/,''))+'</b>, '+esc(fmt(nextHol.date))+'</button>':'')+'</div>';
   const head='<tr class="dates"><th class="nm" scope="col" style="width:'+G.nameW+'px">Staff</th>'+days.map(x=>{const d=parse(x),nw=nonwork(x);
@@ -761,48 +780,155 @@ function vCal(){
       '<div class="keys">'+D.types.filter(t=>!t.system).map(t=>'<button class="kb" data-a="apply" data-c="'+esc(t.code)+'" '+dis+' title="Press '+esc(t.key||t.code)+'">'+cap(t)+'<span>'+esc(t.label)+'</span><kbd>'+esc(t.key||t.code)+'</kbd></button>').join('')+
       '<button class="kb" data-a="apply" data-c="." '+dis+' title="Press Delete"><span class="cap" style="background:var(--empty);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)">⌫</span><span>Clear – normal day</span><kbd>Del</kbd></button></div>'+
       '<label class="chk"><input type="checkbox" data-a="priv" '+(priv?'checked':'')+'> Show sick and bereavement leave as “Private” on this screen</label></section>'+
-    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Click a date</b> to see that day’s FF jobs and put staff on them. JOBS 2 under a date means two jobs go out. The FF WIP tab shows the whole month.','<b>Click a name</b> to open notes on that person. Click it again, or another name, to close them.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see. Sort and Show reorder and filter by the leave in view, e.g. Annual leave first. Make crews (e.g. Dispatch) in Settings, then filter or group by them. The counts above the grid (away, to confirm, on FF jobs) are filters too: click one, click again to clear.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
+    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Click a date</b> to see that day’s FF jobs and put staff on them. JOBS 2 under a date means two jobs go out. Click “FF jobs in view” or “need staff” to list them.','<b>Click a name</b> to open notes on that person. Click it again, or another name, to close them.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see. Sort and Show reorder and filter by the leave in view, e.g. Annual leave first. Make crews (e.g. Dispatch) in Settings, then filter or group by them. The counts above the grid (away, to confirm, on FF jobs) are filters too: click one, click again to clear.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
   : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
     howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Click a date</b> to see its FF jobs and who’s on them.','<b>Read the symbols</b> using the key. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
   return '<div class="wrap"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
 }
+let setTab=ls('lp-settab','people'),pSel=new Set();
 function vSettings(){
   const T=TT();
+  if(!['people','teams','types','hols','jobs','colours'].includes(setTab))setTab='people';
   const pick=(id,val,label)=>{const v=drafts[id]??val;return '<div class="pick"><input type="color" data-a="col" data-k="'+id+'" value="'+esc(val.toLowerCase())+'" aria-label="'+esc(label)+'"><input class="inp mono" data-a="hex" data-k="'+id+'" value="'+esc(v)+'" aria-label="'+esc(label)+' hex code" maxlength="7"></div>'};
-  const key=t=>'<span class="key" style="width:34px;height:30px;font-size:12px;'+symFs(t.sym||t.code)+patCss(t)+'background-color:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':(t.bg.toUpperCase()==='#FFFFFF'?'box-shadow:inset 0 0 0 1px #C5CBC2':''))+'">'+esc(t.sym||t.code)+'</span>';
-  const types='<div class="card" style="overflow:hidden"><div class="ch"><h1>Leave types</h1><span class="grow"></span><button class="link" data-a="resetcols">Reset colours to defaults</button></div><div class="tbox"><table class="t" style="min-width:1180px"><thead><tr>'+
-    '<th scope="col" style="width:26%">Name</th><th scope="col" style="width:10%">Symbol</th><th scope="col" style="width:8%">Key</th><th scope="col" style="width:7%">Preview</th><th scope="col" style="width:15%">Fill</th><th scope="col" style="width:15%">Text</th><th scope="col" style="width:22%">Pattern</th><th scope="col" style="width:8%">Contrast</th></tr></thead><tbody>'+
-    D.types.map(t=>{const r=ratio(t.bg,t.fg),ok=r>=4.5;return '<tr><th scope="row"><input class="inp" data-a="tlabel" data-c="'+esc(t.code)+'" value="'+esc(t.label)+'" aria-label="Name for '+esc(t.label)+'" style="width:100%"></th><td><input class="inp" data-a="tsym" data-c="'+esc(t.code)+'" value="'+esc(t.sym||t.code)+'" maxlength="4" aria-label="Symbol for '+esc(t.label)+'" style="width:72px;font-weight:700"></td><td>'+(t.system?'<span class="hint">–</span>':'<input class="inp" data-a="tkey" data-c="'+esc(t.code)+'" value="'+esc(t.key||t.code)+'" maxlength="1" aria-label="Shortcut key for '+esc(t.label)+'" style="width:44px;text-align:center;font-weight:700;text-transform:uppercase">')+'</td><td>'+key(t)+'</td><td>'+pick('t:'+t.code+':bg',t.bg,t.label+' fill')+'</td><td>'+pick('t:'+t.code+':fg',t.fg,t.label+' text')+'</td><td><div class="pick"><select class="inp" data-a="tpat" data-c="'+esc(t.code)+'" aria-label="Pattern for '+esc(t.label)+'" style="width:150px">'+PATS.map(([v,l])=>'<option value="'+v+'"'+((t.pat||'none')===v?' selected':'')+'>'+l+'</option>').join('')+'</select>'+((t.pat&&t.pat!=='none')?pick('t:'+t.code+':pc',t.pc||'#C3CABD',t.label+' pattern'):'')+'</div></td><td class="num" style="font-weight:700;color:'+(ok?'var(--ok)':'var(--bad)')+'">'+r.toFixed(1)+(ok?' · Good':' · Low')+'</td></tr>'}).join('')+
-    '</tbody></table></div></div>';
-  const page='<div class="card" style="overflow:hidden"><div class="ch"><h2>Page colours</h2></div><table class="t"><thead><tr><th scope="col" style="width:45%">Used for</th><th scope="col" style="width:55%">Colour</th></tr></thead><tbody>'+
-    UIL.map(([k,l,h])=>'<tr><th scope="row">'+esc(l)+'<div class="hint" style="font-weight:500">'+esc(h)+'</div></th><td>'+pick('u:'+k,D.ui[k],l)+'</td></tr>').join('')+'</tbody></table></div>';
-  const teamOpts=sid=>D.teams.map(t=>'<option value="'+t.id+'" '+(t.id===sid?'selected':'')+'>'+esc(t.name)+'</option>').join('');
-  const staff='<div class="card" style="overflow:hidden"><div class="ch"><h2>Staff</h2><span class="hint">'+D.staff.filter(s=>s.active).length+' showing on the calendar</span></div><div class="tbox"><table class="t" style="min-width:760px"><thead><tr><th scope="col" style="width:32%">Name</th><th scope="col" style="width:20%">Team</th><th scope="col" style="width:22%">Crew</th><th scope="col" style="width:13%">On calendar</th><th scope="col" style="width:13%"><br></th></tr></thead><tbody>'+
-    D.staff.map(s=>'<tr><th scope="row"><input class="inp" data-a="sname" data-s="'+s.id+'" value="'+esc(s.name)+'" aria-label="Name" style="width:100%"></th><td><select class="inp" data-a="steam" data-s="'+s.id+'" aria-label="Team for '+esc(s.name)+'">'+teamOpts(s.team)+'</select></td><td><select class="inp" data-a="screw" data-s="'+s.id+'" aria-label="Crew for '+esc(s.name)+'" style="max-width:100%"><option value="">No crew</option>'+D.crews.map(c=>'<option value="'+c.id+'"'+(s.crew===c.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></td><td><label class="chk"><input type="checkbox" data-a="sact" data-s="'+s.id+'" '+(s.active?'checked':'')+'> Show</label></td><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="sdel" data-s="'+s.id+'">Remove</button></td></tr>').join('')+
-    '</tbody></table></div><form class="cb" id="addstaff" style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)"><input class="inp" id="nsn" placeholder="Full name" aria-label="New staff name" style="flex:1 1 200px"><select class="inp" id="nst" aria-label="Team">'+teamOpts(D.teams[0]&&D.teams[0].id)+'</select><button class="btn p" type="submit">Add staff</button></form></div>';
-  const teams='<div class="card" style="overflow:hidden"><div class="ch"><h2>Teams</h2><span class="hint">With a minimum set, the cover ring is green once that many are in</span></div><table class="t"><thead><tr><th scope="col" style="width:46%">Name</th><th scope="col" style="width:16%">Staff</th><th scope="col" style="width:20%">Minimum in</th><th scope="col" style="width:18%"><br></th></tr></thead><tbody>'+
-    D.teams.map(t=>{const n=D.staff.filter(s=>s.team===t.id).length;return '<tr><th scope="row"><input class="inp" data-a="tname" data-t="'+t.id+'" value="'+esc(t.name)+'" aria-label="Team name" style="width:100%"></th><td class="num">'+n+'</td><td><input class="inp num" type="number" min="0" max="999" data-a="tmin" data-t="'+t.id+'" value="'+(t.min||'')+'" placeholder="None" aria-label="Minimum in for '+esc(t.name)+'" style="width:90px"></td><td style="text-align:right">'+(n?'<span class="hint">Move staff first</span>':'<button class="link" style="color:var(--bad)" data-a="tdel" data-t="'+t.id+'">Remove</button>')+'</td></tr>'}).join('')+
-    '</tbody></table><form class="cb" id="addteam" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input class="inp" id="ntn" placeholder="Team name" aria-label="New team name" style="flex:1"><button class="btn p" type="submit">Add team</button></form></div>';
-  const crews='<div class="card" style="overflow:hidden"><div class="ch"><h2>Crews</h2><span class="hint">Groups like Dispatch or Fulfilment. Pick each person’s crew under Staff.</span></div>'+(D.crews.length?'<table class="t"><thead><tr><th scope="col" style="width:62%">Name</th><th scope="col" style="width:20%">Staff</th><th scope="col" style="width:18%"><br></th></tr></thead><tbody>'+
-    D.crews.map(c=>'<tr><th scope="row"><input class="inp" data-a="cname" data-c="'+c.id+'" value="'+esc(c.name)+'" aria-label="Crew name" style="width:100%"></th><td class="num">'+D.staff.filter(s=>s.crew===c.id).length+'</td><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="cdel" data-c="'+c.id+'">Remove</button></td></tr>').join('')+'</tbody></table>':'<div class="empty" style="padding:16px 18px">No crews yet.</div>')+
-    '<form class="cb" id="addcrew" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input class="inp" id="ncn" placeholder="Crew name, e.g. Dispatch" aria-label="New crew name" style="flex:1"><button class="btn p" type="submit">Add crew</button></form></div>';
+  const key=t=>'<span class="key" style="width:38px;height:32px;font-size:12px;'+symFs(t.sym||t.code)+patCss(t)+'background-color:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':(t.bg.toUpperCase()==='#FFFFFF'?'box-shadow:inset 0 0 0 1px #C5CBC2':''))+'">'+esc(t.sym||t.code)+'</span>';
+  const teamOpts=cur=>D.teams.map(t=>'<option value="'+t.id+'"'+(t.id===cur?' selected':'')+'>'+esc(t.name)+'</option>').join('');
+  const crewOpts=cur=>'<option value="">No crew</option>'+D.crews.map(c=>'<option value="'+c.id+'"'+(c.id===cur?' selected':'')+'>'+esc(c.name)+'</option>').join('');
   const nj=(D.jobs||[]).length;
-  const wip='<div class="card" style="overflow:hidden"><div class="ch"><h2>Fulfilment WIP</h2><span class="hint">'+nj+' job'+(nj===1?'':'s')+(D.wipAt?' · updated '+esc(new Date(D.wipAt).toLocaleString('en-NZ',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})):'')+'</span></div><div class="cb">'+
-    '<p style="margin:0 0 12px;color:var(--ink2)">Jobs come from the WIP sheet in Fulfilment WIP.xlsm and sit under their distribution date. Updating keeps the staff on each job; jobs gone from the WIP drop off, past ones stay.</p>'+
-    '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label class="btn p" style="cursor:pointer">Choose WIP file<input type="file" data-a="wipfile" accept=".xlsx,.xlsm,.xls,.csv" style="display:none"></label><span id="wipmsg" style="font-weight:600;color:var(--ink2)">'+esc(wipMsg)+'</span></div>'+
-    '<details style="margin-top:14px"><summary class="link" style="display:inline">Or paste rows from Excel</summary><textarea class="inp" id="wippaste" rows="5" style="width:100%;height:auto;margin-top:8px;padding:8px;font-size:12px" placeholder="In Excel, select the WIP table including the header row, copy, and paste here"></textarea><div style="margin-top:8px"><button class="btn" data-a="wippaste">Import pasted rows</button></div></details></div></div>';
-  const hols=[...D.holidays].sort((a,b)=>a.date<b.date?-1:1);
-  const holidays='<div class="card" style="overflow:hidden"><div class="ch"><h2>Public holidays</h2><span class="hint">Shaded on the calendar and not counted as working days</span></div><table class="t"><thead><tr><th scope="col" style="width:30%">Date</th><th scope="col" style="width:55%">Name</th><th scope="col" style="width:15%"><br></th></tr></thead><tbody>'+
-    hols.map(h=>'<tr><td class="num">'+esc(fmt(h.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</td><th scope="row" style="font-weight:600">'+esc(h.name)+'</th><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="hdel" data-d="'+h.date+'">Remove</button></td></tr>').join('')+
-    '</tbody></table><form class="cb" id="addhol" style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)"><input class="inp" id="nhd" type="date" aria-label="Holiday date" required><input class="inp" id="nhn" placeholder="Holiday name" aria-label="Holiday name" style="flex:1 1 180px" required><button class="btn p" type="submit">Add holiday</button></form></div>';
-  const pv='height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border-radius:4px;';
-  const prev='<section class="doc"><h2>Preview</h2><div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:var(--surface);padding:6px;border:1px solid var(--line);border-radius:8px">'+
-    D.types.map(t=>'<div style="'+pv+symFs(t.sym||t.code)+patCss(t)+'background-color:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':'')+'">'+esc(t.sym||t.code)+'</div>').join('')+
-    '<div style="'+pv+'background:var(--empty)"></div><div style="'+pv+'background:var(--shade)"></div><div style="'+pv+'background:'+T.A.bg+';color:'+T.A.fg+';box-shadow:inset 0 0 0 2px var(--sel),inset 0 0 0 4px #fff">A</div></div>'+
-    '<div class="hint" style="margin-top:10px">Every leave type, a weekend and a selected day, as they look on the calendar.</div></div></section>';
-  const how=howCard(['<b>Make crews</b> such as Dispatch or Fulfilment under Crews, then set each person’s crew under Staff. On the calendar, use Crew and Group by to see them.','<b>Update FF jobs</b> under Fulfilment WIP: choose the WIP .xlsm, or paste the rows. Do it whenever the WIP changes.','<b>Change a colour.</b> Click a swatch to pick one, or type a hex code such as #F2C230.','<b>Add a pattern</b> to any leave type, such as diagonal stripes, and pick the pattern’s colour. Public holiday (PH) fills automatically on the dates under Public holidays.','<b>Rename a leave type</b> by editing its name or symbol, e.g. LWOP for unpaid leave (up to 4 characters). Key is the letter you press on the calendar to set it. Leave already in the calendar keeps its type.','<b>Watch contrast.</b> “Low” means the letter is hard to read on that fill. Aim for 4.5 or higher.','<b>Add or remove staff</b> and teams below. Untick “Show” to hide someone without losing their leave.','<b>Everything saves as you go.</b> “Reset colours” puts back the house colours.'],'Sick and bereavement leave always show as “Private” to people with a view code.');
-  return '<div class="wrap"><div class="main">'+wip+types+page+staff+crews+teams+holidays+'</div><aside class="rail">'+prev+how+'</aside></div>';
+  const tabs=[['people','People',D.staff.length],['teams','Teams and crews',D.teams.length+D.crews.length],['types','Leave types',D.types.length],['hols','Public holidays',D.holidays.length],['jobs','FF jobs',nj],['colours','Page colours','']];
+  const head='<div class="sethead"><h1>Settings</h1><div class="vsw stabs" role="tablist" aria-label="Settings sections">'+tabs.map(([k,l,n])=>'<button role="tab" data-a="stab" data-t="'+k+'" class="'+(setTab===k?'on':'')+'" aria-selected="'+(setTab===k)+'">'+l+(n!==''?'<span class="c">'+n+'</span>':'')+'</button>').join('')+'</div></div>';
+  let main='',help=[],foot='',side='';
+  if(setTab==='people'){
+    pSel=new Set([...pSel].filter(id=>D.staff.some(x=>x.id===id)));
+    const hasC=D.crews.length,cols=hasC?6:5,all=D.staff.length&&pSel.size===D.staff.length;
+    const bulk=pSel.size?'<div class="bulk"><b>'+pSel.size+' ticked</b><label>Move to team<select class="inp" data-a="bteam"><option value="">Choose…</option>'+teamOpts('')+'</select></label>'+(hasC?'<label>Set crew<select class="inp" data-a="bcrew"><option value="">Choose…</option><option value="_none">No crew</option>'+D.crews.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select></label>':'')+'<button class="link" data-a="bclear">Untick all</button></div>':'';
+    const grp=[...D.teams.map(t=>({t,p:D.staff.filter(x=>x.team===t.id)})),{t:{id:'_x',name:'No team'},p:D.staff.filter(x=>!D.teams.some(t=>t.id===x.team))}].filter(g=>g.p.length);
+    main='<div class="sech"><h2>People</h2><span class="hint">'+D.staff.filter(x=>x.active).length+' on the calendar'+(D.staff.some(x=>!x.active)?' · '+D.staff.filter(x=>!x.active).length+' hidden':'')+'</span></div>'+
+      '<div class="card" style="overflow:hidden">'+bulk+'<div class="tbox"><table class="t" style="min-width:'+(hasC?820:680)+'px"><thead><tr><th class="tk" scope="col"><input type="checkbox" data-a="ptickall" aria-label="Tick everyone"'+(all?' checked':'')+'></th><th scope="col">Name</th><th scope="col" style="width:190px">Team</th>'+(hasC?'<th scope="col" style="width:190px">Crew</th>':'')+'<th scope="col" style="width:130px">On calendar</th><th scope="col" style="width:90px"><span class="sr">Remove</span></th></tr></thead><tbody>'+
+      grp.map(g=>'<tr class="tg"><th colspan="'+cols+'" scope="colgroup">'+esc(g.t.name)+'<span>'+g.p.length+'</span></th></tr>'+g.p.map(x=>'<tr class="'+(pSel.has(x.id)?'psel':'')+'"><td class="tk"><input type="checkbox" data-a="ptick" data-s="'+x.id+'"'+(pSel.has(x.id)?' checked':'')+' aria-label="Tick '+esc(x.name)+'"></td><th scope="row"><input class="inp ghost" data-a="sname" data-s="'+x.id+'" value="'+esc(x.name)+'" aria-label="Name" style="width:100%;max-width:320px"></th><td><select class="inp" data-a="steam" data-s="'+x.id+'" aria-label="Team for '+esc(x.name)+'" style="width:100%">'+teamOpts(x.team)+'</select></td>'+(hasC?'<td><select class="inp" data-a="screw" data-s="'+x.id+'" aria-label="Crew for '+esc(x.name)+'" style="width:100%">'+crewOpts(x.crew)+'</select></td>':'')+'<td><label class="chk"><input type="checkbox" data-a="sact" data-s="'+x.id+'"'+(x.active?' checked':'')+'> Show</label></td><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="sdel" data-s="'+x.id+'">Remove</button></td></tr>').join('')).join('')+
+      '</tbody></table></div><form class="addrow" id="addstaff"><input class="inp" id="nsn" placeholder="Full name" aria-label="New person’s name" style="flex:1 1 220px"><select class="inp" id="nst" aria-label="Team">'+teamOpts(D.teams[0]&&D.teams[0].id)+'</select>'+(hasC?'<select class="inp" id="nsc" aria-label="Crew">'+crewOpts('')+'</select>':'')+'<button class="btn p" type="submit">Add person</button></form></div>';
+    help=['<b>Put someone in a team</b> by changing the Team box on their row. It saves straight away and they move to that group.','<b>Move several people at once.</b> Tick them, then pick a team'+(D.crews.length?' or crew':'')+' in the bar that appears at the top of the table.','<b>Add a person</b> in the row under the table.','<b>Hide someone</b> without losing their leave by unticking “Show”. Remove deletes them and their leave.',D.crews.length?'<b>Crews</b> are set up on the Teams and crews tab.':'<b>Want groups like Dispatch?</b> Add crews on the Teams and crews tab, then a Crew column appears here.'];
+    foot='Change the order people appear in by dragging the dots beside their name on the Calendar.';
+  }else if(setTab==='teams'){
+    const teams='<div class="sech"><h2>Teams</h2></div><div class="card" style="overflow:hidden"><table class="t"><thead><tr><th scope="col">Name</th><th scope="col" style="width:110px" class="num">People</th><th scope="col" style="width:150px">Minimum in</th><th scope="col" style="width:150px"><span class="sr">Remove</span></th></tr></thead><tbody>'+
+      D.teams.map(t=>{const n=D.staff.filter(x=>x.team===t.id).length;return '<tr><th scope="row"><input class="inp ghost" data-a="tname" data-t="'+t.id+'" value="'+esc(t.name)+'" aria-label="Team name" style="width:100%;max-width:320px"></th><td class="num">'+n+'</td><td><input class="inp num" type="number" min="0" max="999" data-a="tmin" data-t="'+t.id+'" value="'+(t.min||'')+'" placeholder="None" aria-label="Minimum in for '+esc(t.name)+'" style="width:90px"></td><td style="text-align:right">'+(n?'<span class="hint">Move people out first</span>':'<button class="link" style="color:var(--bad)" data-a="tdel" data-t="'+t.id+'">Remove</button>')+'</td></tr>'}).join('')+
+      '</tbody></table><form class="addrow" id="addteam"><input class="inp" id="ntn" placeholder="Team name" aria-label="New team name" style="flex:1 1 220px"><button class="btn p" type="submit">Add team</button></form></div>';
+    const crews='<div class="sech"><h2>Crews</h2></div><div class="card" style="overflow:hidden">'+(D.crews.length?'<table class="t"><thead><tr><th scope="col">Name</th><th scope="col" style="width:110px" class="num">People</th><th scope="col" style="width:150px"><span class="sr">Remove</span></th></tr></thead><tbody>'+
+      D.crews.map(c=>'<tr><th scope="row"><input class="inp ghost" data-a="cname" data-c="'+c.id+'" value="'+esc(c.name)+'" aria-label="Crew name" style="width:100%;max-width:320px"></th><td class="num">'+D.staff.filter(x=>x.crew===c.id).length+'</td><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="cdel" data-c="'+c.id+'">Remove</button></td></tr>').join('')+'</tbody></table>':'<div class="empty" style="padding:16px 20px">No crews yet.</div>')+
+      '<form class="addrow" id="addcrew"><input class="inp" id="ncn" placeholder="Crew name, e.g. Dispatch" aria-label="New crew name" style="flex:1 1 220px"><button class="btn p" type="submit">Add crew</button></form></div>';
+    main=teams+crews;
+    help=['<b>Teams</b> are the main groups on the calendar and drive the cover rings (“Office in”, “Warehouse in”). Everyone is in one team.','<b>Minimum in</b> turns a team’s ring green once that many are in. Blank uses the whole team.','<b>Crews</b> are optional extra groups, such as Dispatch or Fulfilment. On the calendar, pick a crew or Group by crew in the filters.','<b>Put people into teams and crews</b> on the People tab.'];
+    foot='A team can only be removed once nobody is in it. Removing a crew keeps its people.';
+  }else if(setTab==='types'){
+    main='<div class="sech"><h2>Leave types</h2><span class="grow"></span><button class="link" data-a="resetcols">Reset colours</button></div><div class="card" style="overflow:hidden"><div class="tbox"><table class="t" style="min-width:1080px"><thead><tr>'+
+      '<th scope="col" style="width:58px">Looks like</th><th scope="col">Name</th><th scope="col" style="width:96px">Symbol</th><th scope="col" style="width:70px">Key</th><th scope="col" style="width:170px">Fill</th><th scope="col" style="width:170px">Text</th><th scope="col" style="width:260px">Pattern</th></tr></thead><tbody>'+
+      D.types.map(t=>{const low=ratio(t.bg,t.fg)<4.5;return '<tr><td>'+key(t)+'</td><th scope="row"><input class="inp ghost" data-a="tlabel" data-c="'+esc(t.code)+'" value="'+esc(t.label)+'" aria-label="Name for '+esc(t.label)+'" style="width:100%">'+(low?'<div class="warnt" style="margin-top:3px">Hard to read: pick a darker or lighter text colour</div>':'')+'</th><td><input class="inp" data-a="tsym" data-c="'+esc(t.code)+'" value="'+esc(t.sym||t.code)+'" maxlength="4" aria-label="Symbol for '+esc(t.label)+'" style="width:72px;font-weight:700"></td><td>'+(t.system?'<span class="hint">–</span>':'<input class="inp" data-a="tkey" data-c="'+esc(t.code)+'" value="'+esc(t.key||t.code)+'" maxlength="1" aria-label="Shortcut key for '+esc(t.label)+'" style="width:44px;text-align:center;font-weight:700;text-transform:uppercase">')+'</td><td>'+pick('t:'+t.code+':bg',t.bg,t.label+' fill')+'</td><td>'+pick('t:'+t.code+':fg',t.fg,t.label+' text')+'</td><td><div class="pick"><select class="inp" data-a="tpat" data-c="'+esc(t.code)+'" aria-label="Pattern for '+esc(t.label)+'" style="width:140px">'+PATS.map(([v,l])=>'<option value="'+v+'"'+((t.pat||'none')===v?' selected':'')+'>'+l+'</option>').join('')+'</select>'+((t.pat&&t.pat!=='none')?pick('t:'+t.code+':pc',t.pc||'#C3CABD',t.label+' pattern'):'')+'</div></td></tr>'}).join('')+
+      '</tbody></table></div></div>';
+    help=['<b>Rename a type</b> by editing its name or symbol, e.g. LWOP for unpaid leave (up to 4 characters). Leave already entered keeps its type.','<b>Key</b> is the letter you press on the calendar to set that type.','<b>Change a colour</b> with the swatch, or type a hex code such as #F2C230. “Hard to read” means the symbol won’t stand out on its fill.','<b>Add a pattern</b> such as diagonal stripes, and pick its colour. Public holiday (PH) fills in by itself on the dates under Public holidays.'];
+    foot='Sick and bereavement leave always show as “PVT” (private) to people with a view code. Reset colours puts back the PMA house colours.';
+  }else if(setTab==='hols'){
+    const hols=[...D.holidays].sort((a,b)=>a.date<b.date?-1:1);
+    main='<div class="sech"><h2>Public holidays</h2></div><div class="card" style="overflow:hidden"><table class="t"><thead><tr><th scope="col" style="width:220px">Date</th><th scope="col">Name</th><th scope="col" style="width:110px"><span class="sr">Remove</span></th></tr></thead><tbody>'+
+      hols.map(h=>'<tr><td class="num">'+esc(fmt(h.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</td><th scope="row" style="font-weight:600">'+esc(h.name)+'</th><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="hdel" data-d="'+h.date+'">Remove</button></td></tr>').join('')+
+      '</tbody></table><form class="addrow" id="addhol"><input class="inp" id="nhd" type="date" aria-label="Holiday date" required><input class="inp" id="nhn" placeholder="Holiday name" aria-label="Holiday name" style="flex:1 1 200px" required><button class="btn p" type="submit">Add holiday</button></form></div>';
+    help=['<b>Add a holiday</b> with its date and name. Everyone shows PH that day, and it isn’t counted as a working day.','<b>Remove</b> one that’s wrong. Leave someone already entered on that day still shows.'];
+  }else if(setTab==='jobs'){
+    main='<div class="sech"><h2>FF jobs</h2><span class="hint">'+nj+' job'+(nj===1?'':'s')+(D.wipAt?' · updated '+esc(new Date(D.wipAt).toLocaleString('en-NZ',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})):'')+'</span></div><div class="card" style="overflow:hidden"><div class="cb">'+
+      '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label class="btn p" style="cursor:pointer">Choose WIP file<input type="file" data-a="wipfile" accept=".xlsx,.xlsm,.xls,.csv" style="display:none"></label><span id="wipmsg" style="font-weight:600;color:var(--ink2)">'+esc(wipMsg)+'</span></div>'+
+      '<details style="margin-top:16px"><summary class="link" style="display:inline">Or paste rows from Excel</summary><textarea class="inp" id="wippaste" rows="5" style="width:100%;height:auto;margin-top:8px;padding:8px;font-size:12px" placeholder="Copy the WIP table from Excel, header row included, and paste it here"></textarea><div style="margin-top:8px"><button class="btn" data-a="wippaste">Import pasted rows</button></div></details></div></div>';
+    help=['<b>Update the jobs</b> whenever the WIP changes: Choose WIP file and pick Fulfilment WIP.xlsm.','<b>Or paste</b> the WIP rows, header row included, copied from Excel.','<b>Staff you’ve put on a job stay on it</b> when you update. Jobs gone from the WIP drop off; past ones stay.','<b>See and staff the jobs</b> by clicking a date on the Calendar.'];
+  }else{
+    main='<div class="sech"><h2>Page colours</h2><span class="grow"></span><button class="link" data-a="resetcols">Reset colours</button></div><div class="card" style="overflow:hidden"><table class="t"><thead><tr><th scope="col">Used for</th><th scope="col" style="width:220px">Colour</th></tr></thead><tbody>'+
+      UIL.map(([k,l,h])=>'<tr><th scope="row">'+esc(l)+'<div class="hint" style="font-weight:500">'+esc(h)+'</div></th><td>'+pick('u:'+k,D.ui[k],l)+'</td></tr>').join('')+'</tbody></table></div>';
+    help=['<b>Change a colour</b> with the swatch, or type a hex code such as #4D652F.','<b>Reset colours</b> puts back the PMA house colours, for leave types too.'];
+  }
+  if(setTab==='types'||setTab==='colours'){const pv='height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border-radius:4px;';
+    side='<section class="doc"><h2>Preview</h2><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:var(--surface);padding:6px;border:1px solid var(--line);border-radius:8px">'+
+      D.types.map(t=>'<div style="'+pv+symFs(t.sym||t.code)+patCss(t)+'background-color:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':'')+'">'+esc(t.sym||t.code)+'</div>').join('')+
+      '<div style="'+pv+'background:var(--empty)"></div><div style="'+pv+'background:var(--shade)"></div><div style="'+pv+'background:'+T.A.bg+';color:'+T.A.fg+';box-shadow:inset 0 0 0 2px var(--sel),inset 0 0 0 4px #fff">A</div></div><div class="hint" style="margin-top:10px">Each leave type, a working day, a weekend and a selected day.</div></section>'}
+  help.push('<b>Everything saves as you go.</b> Undo with Ctrl+Z on the Calendar.');
+  return '<div class="wrap"><div class="main">'+head+main+'</div><aside class="rail">'+side+howCard(help,foot)+'</aside></div>';
 }
+
+/* ---------- reports ---------- */
+let R=null;
+function repInit(){if(R)return;const m=mondayOf(today());R=Object.assign({from:m,to:addDays(m,4),team:'all',crew:'all',inc:{cover:1,roster:1,leave:1,jobs:1,notes:0},layout:'grid',wk:'work'},ls('lp-report',{}));R.inc=Object.assign({cover:1,roster:1,leave:1,jobs:1,notes:0},R.inc||{})}
+function repSave(){lsSet('lp-report',R)}
+function repData(){
+  const T=TT(),from=R.from<=R.to?R.from:R.to,to=R.from<=R.to?R.to:R.from,all=[];for(let x=from;x<=to&&all.length<370;x=addDays(x,1))all.push(x);
+  const js=(D.jobs||[]).filter(j=>j.date>=from&&j.date<=to).sort((a,b)=>(a.date+(a.due||'')+a.id).localeCompare(b.date+(b.due||'')+b.id));
+  const days=all.filter(x=>R.wk==='all'||!nonwork(x)||js.some(j=>j.date===x));
+  const ppl=D.staff.filter(s=>s.active&&(R.team==='all'||s.team===R.team)&&(!D.crews.length||R.crew==='all'||(R.crew==='_nocrew'?!D.crews.some(c=>c.id===s.crew):s.crew===R.crew)));
+  const code=(sid,x)=>shown((D.leave[sid]||{})[x],x);
+  const off=(sid,x)=>{const c=code(sid,x);return c&&T[c]&&T[c].kind==='off'};
+  const work=days.filter(x=>!nonwork(x));
+  const onJob={};js.forEach(j=>(j.staff||[]).forEach(sid=>{(onJob[sid+'|'+j.date]=onJob[sid+'|'+j.date]||[]).push(j.id)}));
+  const pset=new Set(ppl.map(p=>p.id));
+  return {T,from,to,days,work,js,ppl,code,off,onJob,pset}}
+function vReport(){
+  repInit();const ed=canEdit(),Q=repData(),{T,from,to,days,work,js,ppl,code,off,onJob}=Q;
+  const m=mondayOf(today()),mo=today().slice(0,8)+'01',nm=(()=>{const y=+mo.slice(0,4),n=+mo.slice(5,7);return (n===12?(y+1)+'-01':y+'-'+String(n+1).padStart(2,'0'))+'-01'})(),nm2=(()=>{const y=+nm.slice(0,4),n=+nm.slice(5,7);return (n===12?(y+1)+'-01':y+'-'+String(n+1).padStart(2,'0'))+'-01'})();
+  const quick=[['This week',m,addDays(m,6)],['Next week',addDays(m,7),addDays(m,13)],['Next 2 weeks',addDays(m,7),addDays(m,20)],['This month',mo,addDays(nm,-1)],['Next month',nm,addDays(nm2,-1)]];
+  const chk=(k,l)=>'<label class="chk" style="color:var(--ink)"><input type="checkbox" data-a="rinc" data-k="'+k+'"'+(R.inc[k]?' checked':'')+'> '+l+'</label>';
+  const builder='<section class="card rbuild" aria-label="Build a report"><div class="ch"><h1 style="font-size:20px;margin:0">Build a report</h1></div><div class="rb">'+
+    '<span class="l">Dates</span><div class="row"><input class="inp" type="date" data-a="rfrom" value="'+R.from+'" aria-label="From"><span class="hint">to</span><input class="inp" type="date" data-a="rto" value="'+R.to+'" aria-label="To"><div class="quick">'+quick.map(([l,a,b])=>'<button data-a="rquick" data-f="'+a+'" data-t="'+b+'" class="'+(R.from===a&&R.to===b?'on':'')+'">'+l+'</button>').join('')+'</div></div>'+
+    '<span class="l">Days</span><div class="row"><div class="tabs" role="group" aria-label="Days">'+[['work','Working days'],['all','Every day']].map(([v,l])=>'<button data-a="rwk" data-v="'+v+'" class="'+(R.wk===v?'on':'')+'" aria-pressed="'+(R.wk===v)+'">'+l+'</button>').join('')+'</div></div>'+
+    '<span class="l">People</span><div class="row"><label class="flt">Team<select class="inp" data-a="rteam"><option value="all">Everyone</option>'+D.teams.map(t=>'<option value="'+t.id+'"'+(R.team===t.id?' selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></label>'+
+      (D.crews.length?'<label class="flt">Crew<select class="inp" data-a="rcrew"><option value="all">All crews</option>'+D.crews.map(c=>'<option value="'+c.id+'"'+(R.crew===c.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'<option value="_nocrew"'+(R.crew==='_nocrew'?' selected':'')+'>No crew</option></select></label>':'')+'<span class="hint">'+ppl.length+' '+(ppl.length===1?'person':'people')+'</span></div>'+
+    '<span class="l">Include</span><div class="row">'+chk('cover','Cover by day')+chk('roster','Who’s in and away')+chk('leave','Leave totals')+chk('jobs','FF jobs')+(ed?chk('notes','Notes on people'):'')+'</div>'+
+    (R.inc.roster?'<span class="l">In and away as</span><div class="row"><div class="tabs" role="group" aria-label="Layout">'+[['grid','Grid'],['days','Day by day']].map(([v,l])=>'<button data-a="rlay" data-v="'+v+'" class="'+(R.layout===v?'on':'')+'" aria-pressed="'+(R.layout===v)+'">'+l+'</button>').join('')+'</div></div>':'')+
+    '</div><div class="ract"><button class="btn p" data-a="rprint">Print or save as PDF</button><button class="btn" data-a="rcsv">Export to Excel</button></div></section>';
+  // ---- report body ----
+  const dl=x=>fmt(x,{weekday:'short',day:'numeric',month:'short'});
+  const leaveDays=ppl.reduce((n,p)=>n+work.filter(x=>off(p.id,x)&&code(p.id,x)!=='H').length,0);
+  const jo=js.filter(jobOpen).length;
+  const teamName=R.team==='all'?'Everyone':((D.teams.find(t=>t.id===R.team)||{}).name||'');
+  const crewName=D.crews.length&&R.crew!=='all'?' · '+(R.crew==='_nocrew'?'No crew':(D.crews.find(c=>c.id===R.crew)||{}).name||''):'';
+  let out='<article class="report" id="report"><h1 class="rt">'+esc(fmt(from,{day:'numeric',month:'short'})+' – '+fmt(to,{day:'numeric',month:'short',year:'numeric'}))+'</h1>'+
+    '<p class="rs">'+esc(teamName+crewName)+' · Leave report · made '+esc(fmt(today(),{day:'numeric',month:'short',year:'numeric'}))+'</p>'+
+    '<div class="rsum"><span><b class="num">'+ppl.length+'</b> people</span><span><b class="num">'+work.length+'</b> working day'+(work.length===1?'':'s')+'</span><span><b class="num">'+leaveDays+'</b> days of leave</span><span><b class="num">'+js.length+'</b> FF job'+(js.length===1?'':'s')+'</span>'+(jo?'<span style="color:var(--warn)"><b class="num" style="color:var(--warn)">'+jo+'</b> need'+(jo===1?'s':'')+' staff</span>':'')+'</div>';
+  if(!ppl.length)out+='<p class="hint" style="margin-top:18px">No one matches. Pick another team or crew.</p>';
+  if(R.inc.cover&&ppl.length){const tms=D.teams.filter(t=>ppl.some(p=>p.team===t.id));
+    out+='<h2>Cover by day</h2><table class="rtab"><thead><tr><th>Day</th>'+tms.map(t=>'<th class="num">'+esc(t.name)+' in</th>').join('')+'<th class="num">Away</th><th class="num">To confirm</th><th class="num">FF jobs</th></tr></thead><tbody>'+
+      days.map(x=>{const h=isHol(x),nw=nonwork(x);return '<tr><th scope="row" style="white-space:nowrap">'+esc(dl(x))+(h?' <span class="hint">'+esc(h.name)+'</span>':'')+'</th>'+tms.map(t=>{const tp=ppl.filter(p=>p.team===t.id),n=nw?0:tp.filter(p=>!off(p.id,x)).length,tgt=t.min||tp.length;return '<td class="num'+(!nw&&n<tgt/2?' lowc':'')+'">'+(nw?'–':n+' of '+tp.length)+'</td>'}).join('')+'<td class="num">'+(nw?'–':ppl.filter(p=>off(p.id,x)).length)+'</td><td class="num">'+(nw?'–':ppl.filter(p=>code(p.id,x)==='?').length)+'</td><td class="num">'+(js.filter(j=>j.date===x).length||'')+'</td></tr>'}).join('')+'</tbody></table>'}
+  if(R.inc.roster&&ppl.length){
+    out+='<h2>Who’s in and away</h2>';
+    if(R.layout==='grid'){
+      out+='<div style="overflow-x:auto"><table class="rtab grid" style="width:auto;min-width:60%"><thead><tr><th>Name</th>'+days.map(x=>'<th style="text-align:center;padding:6px 2px">'+'SMTWTFS'[parse(x).getDay()]+'<br>'+parse(x).getDate()+'</th>').join('')+'<th class="num">Days off</th></tr></thead><tbody>'+
+        D.teams.map(t=>{const tp=ppl.filter(p=>p.team===t.id);return tp.length?'<tr><th colspan="'+(days.length+2)+'" style="background:var(--surface);border-top:2px solid var(--accent);font-size:12.5px">'+esc(t.name)+' <span class="hint">'+tp.length+'</span></th></tr>'+tp.map(p=>'<tr><th scope="row" style="white-space:nowrap;font-weight:600">'+esc(p.name)+'</th>'+days.map(x=>{const c=code(p.id,x),tt=c&&T[c],j=onJob[p.id+'|'+x];return '<td class="c'+(nonwork(x)?' nwc':'')+'">'+(tt?'<span style="'+patCss(tt)+'background-color:'+tt.bg+';color:'+tt.fg+(c==='?'?';box-shadow:inset 0 0 0 1.5px var(--confirm)':'')+'">'+esc(tt.sym||c)+'</span>':j?'<span title="'+esc('On '+j.join(', '))+'" style="color:var(--ink)">FF</span>':'')+'</td>'}).join('')+'<td class="num">'+work.filter(x=>off(p.id,x)&&code(p.id,x)!=='H').length+'</td></tr>').join(''):''}).join('')+'</tbody></table></div>'+
+        '<p class="hint" style="margin-top:8px">'+D.types.filter(t=>!t.system).map(t=>esc((t.sym||t.code)+' '+t.label)).join(' · ')+' · FF on an FF job · blank in</p>'}
+    else{
+      out+=days.map(x=>{const h=isHol(x),inn=ppl.filter(p=>!off(p.id,x)),aw=ppl.filter(p=>off(p.id,x)),dj=js.filter(j=>j.date===x);
+        return '<h3>'+esc(fmt(x,{weekday:'long',day:'numeric',month:'long'}))+(h?' · '+esc(h.name):'')+'</h3>'+
+          (nonwork(x)&&!dj.length?'<p class="rl hint">Day off</p>':
+          '<p class="rl"><span>In ('+inn.length+')</span>'+esc(inn.map(p=>p.name+(code(p.id,x)==='?'?' (to confirm)':'')).join(', ')||'No one')+'</p>'+
+          (aw.length?'<p class="rl"><span>Away ('+aw.length+')</span>'+esc(aw.map(p=>p.name+' – '+T[code(p.id,x)].label).join(', '))+'</p>':'')+
+          (dj.length?'<p class="rl"><span>FF jobs</span>'+dj.map(j=>'<b>'+esc(j.id)+'</b> '+esc(shortClient(j.client)+' · '+j.desc)+' · '+((j.staff||[]).length?esc(j.staff.map(nmOf).join(', ')):'<span style="color:var(--warn);margin:0">needs staff</span>')).join('<br>')+'</p>':''))}).join('')}}
+  if(R.inc.leave&&ppl.length){const used=D.types.filter(t=>t.kind==='off'&&t.code!=='H'&&ppl.some(p=>work.some(x=>code(p.id,x)===t.code)));
+    out+='<h2>Leave totals</h2>'+(used.length?'<table class="rtab"><thead><tr><th>Name</th><th>Team</th>'+used.map(t=>'<th class="num">'+esc(t.label)+'</th>').join('')+'<th class="num">Total off</th></tr></thead><tbody>'+
+      ppl.map(p=>{const n=used.map(t=>work.filter(x=>code(p.id,x)===t.code).length),tot=work.filter(x=>off(p.id,x)&&code(p.id,x)!=='H').length;return '<tr><th scope="row" style="font-weight:600">'+esc(p.name)+'</th><td>'+esc((D.teams.find(t=>t.id===p.team)||{}).name||'')+'</td>'+n.map(v=>'<td class="num">'+(v||'')+'</td>').join('')+'<td class="num"><b>'+(tot||'')+'</b></td></tr>'}).join('')+
+      '<tr><th scope="row">Total</th><td></td>'+used.map(t=>'<td class="num"><b>'+ppl.reduce((a,p)=>a+work.filter(x=>code(p.id,x)===t.code).length,0)+'</b></td>').join('')+'<td class="num"><b>'+leaveDays+'</b></td></tr></tbody></table><p class="hint" style="margin-top:8px">Counted in working days. Public holidays aren’t counted.</p>':'<p class="hint">No leave in these dates.</p>')}
+  if(R.inc.jobs){
+    out+='<h2>FF jobs</h2>'+(js.length?'<table class="rtab"><thead><tr><th>Date</th><th>Job</th><th>Client</th><th>Description</th><th>In store</th><th>Status</th><th>Staff</th></tr></thead><tbody>'+
+      js.map(j=>'<tr><td style="white-space:nowrap">'+esc(dl(j.date)+(j.due?' '+j.due:''))+'</td><td class="num" style="text-align:left"><b>'+esc(j.id)+'</b></td><td>'+esc(shortClient(j.client))+'</td><td>'+esc(j.desc)+'</td><td style="white-space:nowrap">'+esc(/^\d{4}-/.test(j.instore||'')?dl(j.instore):j.instore||'')+'</td><td>'+esc(j.status||'')+'</td><td>'+((j.staff||[]).length?esc(j.staff.map(nmOf).join(', ')):jobDone(j)?'':'<span style="color:var(--warn);font-weight:600">Needs staff</span>')+'</td></tr>').join('')+'</tbody></table>':'<p class="hint">No FF jobs in these dates.</p>')}
+  if(R.inc.notes&&ed&&ppl.length){const np=ppl.filter(p=>str(D.notes[p.id]));
+    out+='<h2>Notes on people</h2>'+(np.length?'<table class="rtab"><thead><tr><th style="width:220px">Name</th><th>Notes</th></tr></thead><tbody>'+np.map(p=>'<tr><th scope="row" style="font-weight:600">'+esc(p.name)+'</th><td style="white-space:pre-wrap">'+esc(D.notes[p.id])+'</td></tr>').join('')+'</tbody></table>':'<p class="hint">No notes for these people.</p>')}
+  out+='</article>';
+  const how=howCard(['<b>Pick the dates</b> with From and To, or a quick range such as Next week.','<b>Pick the people</b> by team'+(D.crews.length?' or crew':'')+', and choose working days only or every day.','<b>Tick what to include:</b> cover by day, who’s in and away (as a grid or day by day), leave totals, FF jobs'+(ed?', notes':'')+'.','<b>Print or save as PDF</b> prints just the report, landscape. <b>Export to Excel</b> downloads the same sections as a spreadsheet file.'],'The report updates as you change anything. Your choices are remembered on this device.');
+  return '<div class="wrap"><div class="main">'+builder+out+'</div><aside class="rail">'+how+'</aside></div>'}
+function repCsv(){
+  const Q=repData(),{T,days,work,js,ppl,code,off,onJob}=Q,q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',L=[];const row=a=>L.push(a.map(q).join(','));
+  const dl=x=>fmt(x,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  row(['Report',fmt(Q.from,{day:'numeric',month:'short',year:'numeric'})+' – '+fmt(Q.to,{day:'numeric',month:'short',year:'numeric'})]);L.push('');
+  if(R.inc.cover){const tms=D.teams.filter(t=>ppl.some(p=>p.team===t.id));row(['Cover by day']);row(['Day',...tms.map(t=>t.name+' in'),'Away','To confirm','FF jobs']);
+    days.forEach(x=>{const nw=nonwork(x);row([dl(x),...tms.map(t=>nw?'':ppl.filter(p=>p.team===t.id&&!off(p.id,x)).length),nw?'':ppl.filter(p=>off(p.id,x)).length,nw?'':ppl.filter(p=>code(p.id,x)==='?').length,js.filter(j=>j.date===x).length])});L.push('')}
+  if(R.inc.roster){row(['Who’s in and away']);row(['Name','Team',...days.map(dl)]);
+    ppl.forEach(p=>row([p.name,(D.teams.find(t=>t.id===p.team)||{}).name||'',...days.map(x=>{const c=code(p.id,x),j=onJob[p.id+'|'+x];return c&&T[c]?T[c].label:(j?'In – FF '+j.join(', '):(nonwork(x)?'':'In'))})]));L.push('')}
+  if(R.inc.leave){const used=D.types.filter(t=>t.kind==='off'&&t.code!=='H');row(['Leave totals (working days)']);row(['Name','Team',...used.map(t=>t.label),'Total off']);
+    ppl.forEach(p=>row([p.name,(D.teams.find(t=>t.id===p.team)||{}).name||'',...used.map(t=>work.filter(x=>code(p.id,x)===t.code).length||''),work.filter(x=>off(p.id,x)&&code(p.id,x)!=='H').length||'']));L.push('')}
+  if(R.inc.jobs){row(['FF jobs']);row(['Date','Due','Job','Client','Description','In store','Status','Account manager','Staff']);
+    js.forEach(j=>row([dl(j.date),j.due||'',j.id,j.client,j.desc,/^\d{4}-/.test(j.instore||'')?dl(j.instore):j.instore||'',j.status||'',j.am||'',(j.staff||[]).map(nmOf).join(', ')]));L.push('')}
+  if(R.inc.notes&&canEdit()){row(['Notes on people']);row(['Name','Notes']);ppl.filter(p=>str(D.notes[p.id])).forEach(p=>row([p.name,D.notes[p.id]]))}
+  const b=new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Leave report '+Q.from+' to '+Q.to+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -820,16 +946,19 @@ document.addEventListener('click',e=>{
   else if(a==='cust'){return}
   else if(a==='weeks'){weeks=el.dataset.n==='fit'?'fit':+el.dataset.n;render()}
   else if(a==='fact'){showF=showF===el.dataset.f?'all':el.dataset.f;lsSet('lp-show',showF);render()}
-  else if(a==='fjobs'){wipF=el.dataset.f;const vd=VD.length?VD:[today()];const j=(D.jobs||[]).filter(x=>x.date>=vd[0]&&x.date<=vd[vd.length-1]&&(wipF==='all'||jobOpen(x))).sort((a,b)=>a.date<b.date?-1:1)[0];if(j)wipDay=j.date;view='wip';$('#topacts').innerHTML='';render();scrollTo(0,0)}
+  else if(a==='fjobs'){const f=el.dataset.f;if(openDay==='list'&&listMode===f){openDay=null;drawDay();render();return}const vd=VD.length?VD:[today()];listMode=f;listIds=(D.jobs||[]).filter(x=>x.date>=vd[0]&&x.date<=vd[vd.length-1]&&(f==='all'||jobOpen(x))).sort((a,b)=>(a.date+(a.due||'')+a.id).localeCompare(b.date+(b.due||'')+b.id)).map(x=>x.id);listRange=[vd[0],vd[vd.length-1]];openDay='list';render()}
   else if(a==='fhol'){start=mondayOf(el.dataset.d);render()}
-  else if(a==='wfact'){wipF=wipF===el.dataset.f?'all':el.dataset.f;render()}
-  else if(a==='day'){openDay=el.dataset.d;drawDay()}
-  else if(a==='wday'){wipDay=el.dataset.d;render();if(el.classList.contains('up')){const t=document.querySelector('[aria-label="Selected day"]');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}}
-  else if(a==='wstep'){wipDay=addDays(wipDay,+el.dataset.n);render()}
-  else if(a==='wmon'){const y=+wipDay.slice(0,4),m=+wipDay.slice(5,7)+(+el.dataset.n),yy=y+Math.floor((m-1)/12),mm=((m-1)%12+12)%12+1;wipDay=yy+'-'+String(mm).padStart(2,'0')+'-01';render()}
-  else if(a==='wtoday'){wipDay=today();render()}
-  else if(a==='dclose'){openDay=null;drawDay()}
-  else if(a==='dstep'){openDay=addDays(openDay,+el.dataset.n);drawDay()}
+  else if(a==='day'){const wasList=openDay==='list';openDay=el.dataset.d;if(wasList)render();else drawDay()}
+  else if(a==='rquick'){R.from=el.dataset.f;R.to=el.dataset.t;repSave();render()}
+  else if(a==='rwk'){R.wk=el.dataset.v;repSave();render()}
+  else if(a==='rlay'){R.layout=el.dataset.v;repSave();render()}
+  else if(a==='rprint'){window.print()}
+  else if(a==='rcsv'){repCsv()}
+  else if(a==='bclear'){pSel=new Set();render()}
+  else if(a==='jtog'){const id=el.dataset.j;openJobs.has(id)?openJobs.delete(id):openJobs.add(id);drawDay()}
+  else if(a==='stab'){setTab=el.dataset.t;lsSet('lp-settab',setTab);render();scrollTo(0,0)}
+  else if(a==='dclose'){const wasList=openDay==='list';openDay=null;drawDay();if(wasList)render()}
+  else if(a==='dstep'){if(openDay&&openDay!=='list'){openDay=addDays(openDay,+el.dataset.n);drawDay()}}
   else if(a==='csv')exportCsv();
   else if(a==='undo')undo();
   else if(!canEdit())return;
@@ -855,6 +984,10 @@ function ask(msg,yes,fn){
 document.addEventListener('change',e=>{
   const el=e.target,a=el.dataset&&el.dataset.a;if(!a)return;
   if(a==='jump'){if(el.value){start=mondayOf(el.value);render()}return}
+  if(a==='rfrom'||a==='rto'){if(el.value){R[a==='rfrom'?'from':'to']=el.value;repSave();render()}return}
+  if(a==='rteam'){R.team=el.value;repSave();render();return}
+  if(a==='rcrew'){R.crew=el.value;repSave();render();return}
+  if(a==='rinc'){R.inc[el.dataset.k]=el.checked?1:0;repSave();render();return}
   if(a==='sort'){sortBy=el.value;lsSet('lp-sort',sortBy);render();return}
   if(a==='show'){showF=el.value;lsSet('lp-show',showF);render();return}
   if(a==='crew'){crewF=el.value;lsSet('lp-crew',crewF);render();return}
@@ -873,6 +1006,10 @@ document.addEventListener('change',e=>{
     if(v!==(t.key||t.code)){snapshot();t.key=v;save();render()}return}
   if(a==='tlabel'){const t=D.types.find(x=>x.code===el.dataset.c);const v=el.value.trim();if(v&&v!==t.label){snapshot();t.label=v;save()}else el.value=t.label;return}
   if(a==='sname'){const s=D.staff.find(x=>x.id===el.dataset.s);const v=el.value.trim();if(v&&v!==s.name){snapshot();s.name=v;save()}else el.value=s.name;return}
+  if(a==='ptick'){el.checked?pSel.add(el.dataset.s):pSel.delete(el.dataset.s);render();return}
+  if(a==='ptickall'){pSel=el.checked?new Set(D.staff.map(x=>x.id)):new Set();render();return}
+  if(a==='bteam'){if(!el.value)return;const t=D.teams.find(x=>x.id===el.value);snapshot();D.staff.forEach(x=>{if(pSel.has(x.id))x.team=el.value});toast(pSel.size+' moved to '+t.name);pSel=new Set();save();render();return}
+  if(a==='bcrew'){if(!el.value)return;snapshot();D.staff.forEach(x=>{if(pSel.has(x.id)){if(el.value==='_none')delete x.crew;else x.crew=el.value}});const c=D.crews.find(x=>x.id===el.value);toast(pSel.size+(c?' put in '+c.name:' taken out of their crew'));pSel=new Set();save();render();return}
   if(a==='screw'){const st=D.staff.find(x=>x.id===el.dataset.s);snapshot();if(el.value)st.crew=el.value;else delete st.crew;save();render();return}
   if(a==='cname'){const c=D.crews.find(x=>x.id===el.dataset.c);const v=el.value.trim();if(v&&v!==c.name){snapshot();c.name=v;save();render()}else el.value=c.name;return}
   if(a==='steam'){const s=D.staff.find(x=>x.id===el.dataset.s);snapshot();s.team=el.value;save();render();return}
@@ -902,14 +1039,14 @@ document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
   if(f.id==='lockf'){const c=($('#code')||{}).value||'';if(REMOTE&&!c.trim()){lockErr='Enter your code.';render();return}unlock(c.trim(),!!($('#rem')||{}).checked);return}
   if(!canEdit())return;
-  if(f.id==='addstaff'){const n=$('#nsn').value.trim();if(!n)return;snapshot();const id='s'+uid();D.staff.push({id,name:n,team:$('#nst').value,active:true});D.leave[id]={};save();render();toast(n+' added');setTimeout(()=>{const i=$('#nsn');if(i)i.focus()},0)}
+  if(f.id==='addstaff'){const n=$('#nsn').value.trim();if(!n)return;snapshot();const id='s'+uid();const nc=$('#nsc')&&$('#nsc').value;D.staff.push(Object.assign({id,name:n,team:$('#nst').value,active:true},nc?{crew:nc}:{}));D.leave[id]={};save();render();toast(n+' added');setTimeout(()=>{const i=$('#nsn');if(i)i.focus()},0)}
   if(f.id==='addcrew'){const n=$('#ncn').value.trim();if(!n)return;if(D.crews.some(c=>c.name.toLowerCase()===n.toLowerCase())){toast('There’s already a '+n+' crew');return}snapshot();D.crews.push({id:'c'+uid(),name:n});save();render();toast(n+' crew added');setTimeout(()=>{const i=$('#ncn');if(i)i.focus()},0)}
   if(f.id==='addteam'){const n=$('#ntn').value.trim();if(!n)return;snapshot();D.teams.push({id:'t'+uid(),name:n});save();render()}
   if(f.id==='addhol'){const d=$('#nhd').value,n=$('#nhn').value.trim();if(!d||!n)return;if(isHol(d)){toast('That date already has a holiday');return}snapshot();D.holidays.push({date:d,name:n});save();render()}
 });
 document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.a==='pick'){e.preventDefault();document.activeElement.click();return}
-  if(openDay&&!$('.modal')){if(e.key==='Escape'){openDay=null;drawDay()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&canEdit()&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}return}
+  if(openDay&&!$('.modal')){if(e.key==='Escape'){const wl=openDay==='list';openDay=null;drawDay();if(wl)render()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&canEdit()&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}return}
   if($('.modal')||!canEdit()||view!=='cal'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}
   if(e.ctrlKey||e.metaKey||e.altKey||!sel.keys.size)return;

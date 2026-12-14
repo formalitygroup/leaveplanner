@@ -136,13 +136,21 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
 - Each person row starts with a six-dot grip (ink-3) for dragging people into order; the order is shared.
   A "Custom" filter shows only the people ticked under "Choose people" (remembered on that device).
 - Dates in the header are buttons: clicking one opens the day panel (a plain white drawer from the right,
-  green rule under its heading) with that day's FF jobs and who is on them.
+  green rule under its heading): who's in (by team) and who's away first, then that day's FF jobs as
+  collapsed rows (chevron, job number, client, description, staff count) that open to the full details.
 - A day with FF jobs shows "JOBS n" under the date: white bold text on a solid charcoal (rail) label,
-  3px corners. The same label marks days on the FF WIP month calendar.
+  3px corners.
 - A person on a job that day gets a 6px ink dot in the top-right of their tile; red if they're on leave too.
 - Clicking a person's name opens a notes row under them (editors only); clicking it again or another name
   closes it. A small three-line icon after the name means they have notes.
 - Crews (e.g. Dispatch) are a second grouping under Settings; Crew and Group by appear in the filters once one exists.
+- Settings is one page with text tabs (People, Teams and crews, Leave types, Public holidays, FF jobs,
+  Page colours); one section shows at a time with its own How to use this page. Editable names in tables
+  are borderless until hovered. Tick boxes on People allow moving several people to a team or crew at once.
+- Reports: a "Build a report" sheet (dates with quick ranges, working days or every day, team/crew,
+  tick what to include) above the report itself, set like a PMA document: large date title, a facts
+  line under a 2px green rule, then sections each starting with a 2px green rule. Prints landscape
+  without the menu or builder; Export to Excel gives the same sections.
 - The counts in the facts line are buttons that filter (click again to clear); the active one is underlined.
 - Sort and Show sit at the right of the team tabs as plain selects, with a text "Reset" link when either
   is changed. Both work on the leave in the dates shown. The drag grip only shows in "My order".
