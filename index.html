@@ -127,6 +127,21 @@ td.nw .cell{background:var(--shade)}
 .g tr.cover td span{display:block;font-size:13.5px;font-weight:700;text-align:center;padding-bottom:4px}
 .g tr.cover td.low span{color:var(--bad)}
 .g .wg{padding-left:9px}
+.sheet .bar2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tog{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.tog svg{width:12px;height:12px;flex:none;transition:transform .15s}
+.grp.closed .tog svg{transform:rotate(-90deg)}
+.tog small{font-weight:600;color:var(--ink3);margin-left:2px}
+.g .nm{display:table-cell}
+.grip{display:inline-flex;width:14px;height:18px;align-items:center;justify-content:center;margin-right:6px;color:var(--ink3);cursor:grab;vertical-align:middle;touch-action:none}
+.grip svg{width:8px;height:14px;fill:currentColor}
+.grip:hover{color:var(--ink)}
+.cust{width:16px;height:16px;margin:0 8px 0 0;vertical-align:middle;accent-color:var(--sel)}
+.nmt{vertical-align:middle;cursor:pointer}
+tr.rowdrag .nm{opacity:.5}
+tr.dropb th.nm{background:linear-gradient(var(--sel),var(--sel)) top/100% 3px no-repeat,var(--surface)}
+tr.dropa th.nm{background:linear-gradient(var(--sel),var(--sel)) bottom/100% 3px no-repeat,var(--surface)}
+body.dragging-row,body.dragging-row *{cursor:grabbing!important;user-select:none}
 .ring{position:relative;width:min(var(--tile,32px),46px);aspect-ratio:1/1;margin:3px auto}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke:var(--line2);stroke-width:3.6}
@@ -339,7 +354,10 @@ let D=null,ROLE=null,CODE='',VER=0,view='cal',start=mondayOf(today()),sel={keys:
 let VR=[],VD=[],drag=null,dragged=false,justDragged=false;
 const clearSel=()=>{sel={keys:new Set(),anchor:null}};
 function rect(a,b){const r1=VR.indexOf(a.sid),r2=VR.indexOf(b.sid),c1=VD.indexOf(a.date),c2=VD.indexOf(b.date);const out=new Set();if(r1<0||r2<0||c1<0||c2<0)return out;for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++){const d=VD[c];if(!nonwork(d)||(r1===r2&&c1===c2))out.add(VR[r]+'|'+d)}return out}
-let priv=false,saveState='off',hist=[],lockErr='',busy=false,conflict=false,drafts={},teamF='all',q='',weeks='fit';
+let priv=false,saveState='off',hist=[],lockErr='',busy=false,conflict=false,drafts={},teamF='all',q='',weeks='fit',choosing=false,rowDrag=null;
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let collapsed=new Set(ls('lp-collapsed',[])),custom=new Set(ls('lp-custom',[]));
 try{priv=localStorage.getItem(LSP)==='1'}catch(e){}
 const TT=()=>{const m={};D.types.forEach(t=>m[t.code]=t);return m};
 const sym=c=>{const t=D.types.find(x=>x.code===c);return t?(t.sym||t.code):c};
@@ -484,7 +502,7 @@ function gridSize(){
 function vCal(){
   const T=TT(),G=gridSize(),N=G.N,days=[...Array(N)].map((_,k)=>addDays(start,k)),td=today(),ro=!canEdit();
   const ql=q.trim().toLowerCase();
-  const active=D.staff.filter(s=>s.active&&(teamF==='all'||s.team===teamF)&&(!ql||s.name.toLowerCase().includes(ql)));
+  const active=D.staff.filter(s=>s.active&&(teamF==='all'||s.team===teamF||(teamF==='custom'&&(choosing||custom.has(s.id))))&&(!ql||s.name.toLowerCase().includes(ql)));
   const off=(sid,day)=>{const c=(D.leave[sid]||{})[day];return c&&T[c]&&T[c].kind==='off'};
   const workDay=(()=>{let x=td;for(let i=0;i<10&&nonwork(x);i++)x=addDays(x,1);return x})();
   const inN=active.filter(s=>!off(s.id,workDay)).length;
@@ -505,28 +523,29 @@ function vCal(){
       return '<td class="'+wg+'" title="'+esc(team.name+': '+n+' of '+ppl.length+' in'+(min?' · minimum '+min:''))+'"><div class="ring '+st+'"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/>'+(n?'<circle class="arc" cx="18" cy="18" r="15.5" stroke-dasharray="'+(f*97.39).toFixed(1)+' 97.39"/>':'')+'</svg><b class="num">'+n+'</b></div></td>'}).join('')+'</tr>'}).join('');
   const rowsOut=[];
   D.teams.forEach(team=>{const ppl=active.filter(s=>s.team===team.id);if(!ppl.length)return;
-    rowsOut.push({grp:team,n:ppl.length});ppl.forEach(p=>rowsOut.push({p}));});
+    rowsOut.push({grp:team,n:ppl.length});if(!collapsed.has(team.id))ppl.forEach(p=>rowsOut.push({p}));});
   VR=rowsOut.filter(r=>r.p).map(r=>r.p.id);VD=days;
 
   const selSids=new Set([...sel.keys].map(k=>k.split('|')[0]));
   let body='';
   rowsOut.forEach((r,ri)=>{
     const tdFor=(x,k,inner,cls)=>{const wg=(parse(x).getDay()===1&&k>0)?' wg':'';return '<td class="'+(cls||'')+wg+'">'+inner+'</td>'};
-    if(r.grp){body+='<tr class="grp"><th class="nm" scope="row">'+esc(r.grp.name)+'<small>'+r.n+'</small></th>'+days.map((x,k)=>tdFor(x,k,'','')).join('')+'</tr>';return}
+    if(r.grp){const cl=collapsed.has(r.grp.id);body+='<tr class="grp'+(cl?' closed':'')+'"><th class="nm" scope="row"><button class="tog" data-a="tog" data-t="'+r.grp.id+'" aria-expanded="'+(!cl)+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+esc(r.grp.name)+'<small>'+r.n+(cl?' · hidden':'')+'</small></button></th>'+days.map((x,k)=>tdFor(x,k,'','')).join('')+'</tr>';return}
     const s=r.p,on=selSids.has(s.id);
-    body+='<tr class="'+(on?'on':'')+'"><th class="nm" scope="row" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x],x);const nw=nonwork(x);
+    body+='<tr class="'+(on?'on':'')+'" data-sid="'+s.id+'" data-team="'+s.team+'"><th class="nm" scope="row">'+(canEdit()&&!G.phone?'<span class="grip" data-grip="'+s.id+'" title="Drag to reorder" aria-label="Drag to reorder '+esc(s.name)+'"><svg viewBox="0 0 8 14" aria-hidden="true"><circle cx="2" cy="2" r="1.2"/><circle cx="6" cy="2" r="1.2"/><circle cx="2" cy="7" r="1.2"/><circle cx="6" cy="7" r="1.2"/><circle cx="2" cy="12" r="1.2"/><circle cx="6" cy="12" r="1.2"/></svg></span>':'')+(teamF==='custom'&&choosing?'<input type="checkbox" class="cust" data-a="cust" data-s="'+s.id+'" '+(custom.has(s.id)?'checked':'')+' aria-label="Show '+esc(s.name)+' in Custom">':'')+'<span class="nmt" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</span></th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x],x);const nw=nonwork(x);
       return tdFor(x,k,'<button class="cell'+(sel.keys.has(s.id+'|'+x)?' sel':'')+'" data-a="cell" data-s="'+s.id+'" data-d="'+x+'" aria-label="'+esc(s.name+', '+fmt(x)+(c&&T[c]?', '+T[c].label:''))+'" style="'+cellStyle(c,x,false,T)+(c?symFs(sym(c)):'')+'">'+(c?esc(sym(c)):'')+'</button>',nw?'nw':'')}).join('')+'</tr>';
   });
   const rangeLbl=fmt(days[0],{day:'numeric',month:'short'})+' – '+fmt(days[N-1],{day:'numeric',month:'short',year:'numeric'});
   const act=D.staff.filter(s=>s.active);
-  const teamTabs='<div class="vsw" role="group" aria-label="Team">'+[{id:'all',name:'All'},...D.teams].map(t=>{const n=t.id==='all'?act.length:act.filter(s=>s.team===t.id).length;return '<button data-a="team" data-t="'+t.id+'" class="'+(teamF===t.id?'on':'')+'" aria-pressed="'+(teamF===t.id)+'">'+esc(t.name)+'<span class="c">'+n+'</span></button>'}).join('')+'</div>';
+  const teamTabs='<div class="vsw" role="group" aria-label="Team">'+[{id:'all',name:'All'},...D.teams,{id:'custom',name:'Custom'}].map(t=>{const n=t.id==='all'?act.length:t.id==='custom'?act.filter(s=>custom.has(s.id)).length:act.filter(s=>s.team===t.id).length;return '<button data-a="team" data-t="'+t.id+'" class="'+(teamF===t.id?'on':'')+'" aria-pressed="'+(teamF===t.id)+'">'+esc(t.name)+'<span class="c">'+n+'</span></button>'}).join('')+'</div>';
   const wk=G.phone?'':'<div class="tabs" role="group" aria-label="Weeks shown">'+[['fit','Fit'],[1,'1 week'],[2,'2 weeks'],[4,'4 weeks']].map(([v,l])=>'<button data-a="weeks" data-n="'+v+'" class="'+(weeks===v?'on':'')+'" aria-pressed="'+(weeks===v)+'">'+l+'</button>').join('')+'</div>';
+  const chooseBtn=teamF==='custom'?'<button class="btn" data-a="choose" style="margin-left:auto">'+(choosing?'Done':'Choose people')+'</button>':'';
   const grid='<section class="sheet">'+
     '<div class="bar"><h1>'+esc(rangeLbl)+'</h1>'+
       '<div class="nav"><button class="btn sq36" data-a="prev" aria-label="Previous week">‹</button><button class="btn" data-a="today">Today</button><button class="btn sq36" data-a="next" aria-label="Next week">›</button>'+
       '<input class="inp" type="date" data-a="jump" aria-label="Go to date" value="'+start+'" style="width:150px"></div>'+
       '<span class="grow"></span>'+wk+(canEdit()?'<button class="btn" data-a="undo" '+(hist.length?'':'disabled')+' title="Ctrl+Z">Undo</button>':'')+'</div>'+
-    '<div class="bar2">'+teamTabs+'</div>'+
+    '<div class="bar2">'+teamTabs+chooseBtn+'</div>'+(teamF==='custom'&&!choosing&&!custom.size?'<div class="empty">No one in Custom yet. Click <b>Choose people</b> and tick who you want to see.</div>':'')+
     facts+
     (active.length?'':'<div class="empty">No staff match. Clear the search or pick another team.</div>')+
     '<div class="gridbox'+(ro?' ro':'')+'"'+(active.length?'':' hidden')+'><table class="g'+(G.phone?' fit':'')+'" style="'+(G.phone?'':'--tile:'+G.tile+'px;--namew:'+G.nameW+'px')+'"><thead>'+head+cover+'</thead><tbody>'+body+'</tbody></table></div></section>';
@@ -543,7 +562,7 @@ function vCal(){
       '<div class="keys">'+D.types.filter(t=>!t.system).map(t=>'<button class="kb" data-a="apply" data-c="'+esc(t.code)+'" '+dis+' title="Press '+esc(t.key||t.code)+'">'+cap(t)+'<span>'+esc(t.label)+'</span><kbd>'+esc(t.key||t.code)+'</kbd></button>').join('')+
       '<button class="kb" data-a="apply" data-c="." '+dis+' title="Press Delete"><span class="cap" style="background:var(--empty);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)">⌫</span><span>Clear – normal day</span><kbd>Del</kbd></button></div>'+
       '<label class="chk"><input type="checkbox" data-a="priv" '+(priv?'checked':'')+'> Show sick, bereavement and family violence leave as “Private” on this screen</label></section>'+
-    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
+    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
   : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
     howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Read the symbols</b> using the key. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
   return '<div class="wrap"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
@@ -587,7 +606,10 @@ document.addEventListener('click',e=>{
   else if(a==='prev'){start=addDays(start,-7);render()}
   else if(a==='next'){start=addDays(start,7);render()}
   else if(a==='today'){start=mondayOf(today());render()}
-  else if(a==='team'){teamF=el.dataset.t;render()}
+  else if(a==='team'){teamF=el.dataset.t;if(teamF!=='custom')choosing=false;else if(!custom.size)choosing=true;render()}
+  else if(a==='tog'){const t=el.dataset.t;collapsed.has(t)?collapsed.delete(t):collapsed.add(t);lsSet('lp-collapsed',[...collapsed]);render()}
+  else if(a==='choose'){choosing=!choosing;render()}
+  else if(a==='cust'){return}
   else if(a==='weeks'){weeks=el.dataset.n==='fit'?'fit':+el.dataset.n;render()}
   else if(a==='csv')exportCsv();
   else if(a==='undo')undo();
@@ -611,6 +633,7 @@ function ask(msg,yes,fn){
 document.addEventListener('change',e=>{
   const el=e.target,a=el.dataset&&el.dataset.a;if(!a)return;
   if(a==='jump'){if(el.value){start=mondayOf(el.value);render()}return}
+  if(a==='cust'){el.checked?custom.add(el.dataset.s):custom.delete(el.dataset.s);lsSet('lp-custom',[...custom]);const t=document.querySelector('.vsw button[data-t="custom"] .c');if(t)t.textContent=D.staff.filter(x=>x.active&&custom.has(x.id)).length;return}
   if(a==='priv'){priv=el.checked;try{localStorage.setItem(LSP,priv?'1':'0')}catch(x){}render();return}
   if(!canEdit())return;
   if(a==='tpat'){const t=D.types.find(x=>x.code===el.dataset.c);snapshot();t.pat=el.value;if(t.pat!=='none'&&!t.pc)t.pc='#C3CABD';save();render();return}
@@ -648,7 +671,7 @@ document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
   if(f.id==='lockf'){const c=($('#code')||{}).value||'';if(REMOTE&&!c.trim()){lockErr='Enter your code.';render();return}unlock(c.trim(),!!($('#rem')||{}).checked);return}
   if(!canEdit())return;
-  if(f.id==='addstaff'){const n=$('#nsn').value.trim();if(!n)return;snapshot();const id='s'+uid();D.staff.push({id,name:n,team:$('#nst').value,active:true});D.leave[id]={};D.staff.sort((a,b)=>a.name.localeCompare(b.name));save();render();toast(n+' added');setTimeout(()=>{const i=$('#nsn');if(i)i.focus()},0)}
+  if(f.id==='addstaff'){const n=$('#nsn').value.trim();if(!n)return;snapshot();const id='s'+uid();D.staff.push({id,name:n,team:$('#nst').value,active:true});D.leave[id]={};save();render();toast(n+' added');setTimeout(()=>{const i=$('#nsn');if(i)i.focus()},0)}
   if(f.id==='addteam'){const n=$('#ntn').value.trim();if(!n)return;snapshot();D.teams.push({id:'t'+uid(),name:n});save();render()}
   if(f.id==='addhol'){const d=$('#nhd').value,n=$('#nhn').value.trim();if(!d||!n)return;if(isHol(d)){toast('That date already has a holiday');return}snapshot();D.holidays.push({date:d,name:n});save();render()}
 });
@@ -662,6 +685,18 @@ document.addEventListener('keydown',e=>{
   if(t){e.preventDefault();apply(t.code);toast(t.label)}
 });
 let rzt=0,lastW=innerWidth;addEventListener('resize',()=>{clearTimeout(rzt);rzt=setTimeout(()=>{if(Math.abs(innerWidth-lastW)<8)return;lastW=innerWidth;if(ROLE&&view==='cal')render()},120)});
+/* drag a row by its grip to reorder staff */
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-grip]');if(!g||!canEdit())return;e.preventDefault();e.stopPropagation();
+  const tr=g.closest('tr');rowDrag={sid:g.dataset.grip,team:tr.dataset.team,target:null,after:false};tr.classList.add('rowdrag');document.body.classList.add('dragging-row')},true);
+document.addEventListener('pointermove',e=>{if(!rowDrag)return;
+  const box=$('.gridbox');if(box){const r=box.getBoundingClientRect();if(e.clientY>r.bottom-36)box.scrollTop+=16;else if(e.clientY<r.top+110)box.scrollTop-=16}
+  document.querySelectorAll('tr.dropb,tr.dropa').forEach(x=>x.classList.remove('dropb','dropa'));
+  const el=document.elementFromPoint(e.clientX,e.clientY),tr=el&&el.closest&&el.closest('tr[data-sid]');
+  if(!tr||tr.dataset.team!==rowDrag.team||tr.dataset.sid===rowDrag.sid){rowDrag.target=null;return}
+  const rc=tr.getBoundingClientRect(),after=e.clientY>rc.top+rc.height/2;rowDrag.target=tr.dataset.sid;rowDrag.after=after;tr.classList.add(after?'dropa':'dropb')});
+document.addEventListener('pointerup',()=>{if(!rowDrag)return;const r=rowDrag;rowDrag=null;document.body.classList.remove('dragging-row');
+  if(r.target){snapshot();const i=D.staff.findIndex(x=>x.id===r.sid);const m=D.staff.splice(i,1)[0];let j=D.staff.findIndex(x=>x.id===r.target);if(r.after)j++;D.staff.splice(j,0,m);save()}
+  render()});
 /* drag to select a block of days across people */
 document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.cell');if(!c||!canEdit()||e.pointerType!=='mouse'||e.button!==0||e.shiftKey||e.ctrlKey||e.metaKey)return;drag={sid:c.dataset.s,date:c.dataset.d,cur:null};dragged=false;e.preventDefault()});
 document.addEventListener('pointermove',e=>{if(!drag)return;if(!(e.buttons&1)){drag=null;return}

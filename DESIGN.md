@@ -131,7 +131,10 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
 - Today is marked in the date header only: `green-text` date with a 2px underline.
 - Weeks are separated by space only: a 9px extra gap before each Monday. No lines, no week shading,
   no alternating colours.
-- Section rows (teams) have no tiles: just the bold name and count, with space above.
+- Section rows (teams) have no tiles: a chevron, the bold name and count, with space above. Clicking
+  folds the section away (remembered on that device).
+- Each person row starts with a six-dot grip (ink-3) for dragging people into order; the order is shared.
+  A "Custom" filter shows only the people ticked under "Choose people" (remembered on that device).
 - Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,
   max 46px; number about 36% of it, 700 weight, ink). The ring fills against the target (the team's
   minimum if set, otherwise its headcount): bright `ring-ok` green when met, `ring-mid` orange from
