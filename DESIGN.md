@@ -137,9 +137,12 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
   A "Custom" filter shows only the people ticked under "Choose people" (remembered on that device).
 - Dates in the header are buttons: clicking one opens the day panel (a plain white drawer from the right,
   green rule under its heading) with that day's FF jobs and who is on them.
-- A day with FF jobs shows a small bold uppercase label under the date: "FF JOB", or "FF ×n" for several.
-  Green-text when every job has staff, warning colour when one still needs staff. No pills or badges.
+- A day with FF jobs shows "JOBS n" under the date: white bold text on a solid charcoal (rail) label,
+  3px corners. The same label marks days on the FF WIP month calendar.
 - A person on a job that day gets a 6px ink dot in the top-right of their tile; red if they're on leave too.
+- Clicking a person's name opens a notes row under them (editors only); clicking it again or another name
+  closes it. A small three-line icon after the name means they have notes.
+- Crews (e.g. Dispatch) are a second grouping under Settings; Crew and Group by appear in the filters once one exists.
 - Sort and Show sit at the right of the team tabs as plain selects, with a text "Reset" link when either
   is changed. Both work on the leave in the dates shown. The drag grip only shows in "My order".
 - Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,
