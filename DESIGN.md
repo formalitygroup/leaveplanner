@@ -135,6 +135,8 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
   folds the section away (remembered on that device).
 - Each person row starts with a six-dot grip (ink-3) for dragging people into order; the order is shared.
   A "Custom" filter shows only the people ticked under "Choose people" (remembered on that device).
+- Sort and Show sit at the right of the team tabs as plain selects, with a text "Reset" link when either
+  is changed. Both work on the leave in the dates shown. The drag grip only shows in "My order".
 - Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,
   max 46px; number about 36% of it, 700 weight, ink). The ring fills against the target (the team's
   minimum if set, otherwise its headcount): bright `ring-ok` green when met, `ring-mid` orange from

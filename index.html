@@ -128,6 +128,9 @@ td.nw .cell{background:var(--shade)}
 .g tr.cover td.low span{color:var(--bad)}
 .g .wg{padding-left:9px}
 .sheet .bar2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.flts{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 0}
+.flt{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink2)}
+.flt .inp{height:34px;font-size:13px;font-weight:600;color:var(--ink);max-width:230px}
 .tog{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
 .tog svg{width:12px;height:12px;flex:none;transition:transform .15s}
 .grp.closed .tog svg{transform:rotate(-90deg)}
@@ -357,7 +360,7 @@ function rect(a,b){const r1=VR.indexOf(a.sid),r2=VR.indexOf(b.sid),c1=VD.indexOf
 let priv=false,saveState='off',hist=[],lockErr='',busy=false,conflict=false,drafts={},teamF='all',q='',weeks='fit',choosing=false,rowDrag=null;
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let collapsed=new Set(ls('lp-collapsed',[])),custom=new Set(ls('lp-custom',[]));
+let collapsed=new Set(ls('lp-collapsed',[])),custom=new Set(ls('lp-custom',[])),sortBy=ls('lp-sort','order'),showF=ls('lp-show','all');
 try{priv=localStorage.getItem(LSP)==='1'}catch(e){}
 const TT=()=>{const m={};D.types.forEach(t=>m[t.code]=t);return m};
 const sym=c=>{const t=D.types.find(x=>x.code===c);return t?(t.sym||t.code):c};
@@ -521,8 +524,16 @@ function vCal(){
       const n=ppl.filter(s=>!off(s.id,x)).length,goal=min||ppl.length,f=Math.min(1,n/goal);
       const st=n===0?'none':f>=1?'ok':f>=.5?'mid':'bad';
       return '<td class="'+wg+'" title="'+esc(team.name+': '+n+' of '+ppl.length+' in'+(min?' · minimum '+min:''))+'"><div class="ring '+st+'"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/>'+(n?'<circle class="arc" cx="18" cy="18" r="15.5" stroke-dasharray="'+(f*97.39).toFixed(1)+' 97.39"/>':'')+'</svg><b class="num">'+n+'</b></div></td>'}).join('')+'</tr>'}).join('');
+  const cnt=(sid,f)=>days.reduce((n,x)=>{const c=(D.leave[sid]||{})[x];return n+(c&&f(c)?1:0)},0);
+  const isOff=c=>T[c]&&T[c].kind==='off'&&c!=='H';
+  const showOk=s=>{if(showF==='all'||(teamF==='custom'&&choosing))return true;if(showF==='off')return cnt(s.id,isOff)>0;if(showF==='none')return cnt(s.id,c=>c!=='H')===0;if(showF.startsWith('type:')){const k=showF.slice(5);return cnt(s.id,c=>c===k)>0}return true};
+  const order=D.staff.map(x=>x.id);
+  const sorter=(a,b)=>{if(sortBy==='name')return a.name.localeCompare(b.name);
+    if(sortBy==='leave'){const d=cnt(b.id,isOff)-cnt(a.id,isOff);if(d)return d}
+    if(sortBy.startsWith('type:')){const k=sortBy.slice(5);const d=cnt(b.id,c=>c===k)-cnt(a.id,c=>c===k);if(d)return d}
+    return order.indexOf(a.id)-order.indexOf(b.id)};
   const rowsOut=[];
-  D.teams.forEach(team=>{const ppl=active.filter(s=>s.team===team.id);if(!ppl.length)return;
+  D.teams.forEach(team=>{const ppl=active.filter(s=>s.team===team.id&&showOk(s)).sort(sorter);if(!ppl.length)return;
     rowsOut.push({grp:team,n:ppl.length});if(!collapsed.has(team.id))ppl.forEach(p=>rowsOut.push({p}));});
   VR=rowsOut.filter(r=>r.p).map(r=>r.p.id);VD=days;
 
@@ -532,22 +543,27 @@ function vCal(){
     const tdFor=(x,k,inner,cls)=>{const wg=(parse(x).getDay()===1&&k>0)?' wg':'';return '<td class="'+(cls||'')+wg+'">'+inner+'</td>'};
     if(r.grp){const cl=collapsed.has(r.grp.id);body+='<tr class="grp'+(cl?' closed':'')+'"><th class="nm" scope="row"><button class="tog" data-a="tog" data-t="'+r.grp.id+'" aria-expanded="'+(!cl)+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+esc(r.grp.name)+'<small>'+r.n+(cl?' · hidden':'')+'</small></button></th>'+days.map((x,k)=>tdFor(x,k,'','')).join('')+'</tr>';return}
     const s=r.p,on=selSids.has(s.id);
-    body+='<tr class="'+(on?'on':'')+'" data-sid="'+s.id+'" data-team="'+s.team+'"><th class="nm" scope="row">'+(canEdit()&&!G.phone?'<span class="grip" data-grip="'+s.id+'" title="Drag to reorder" aria-label="Drag to reorder '+esc(s.name)+'"><svg viewBox="0 0 8 14" aria-hidden="true"><circle cx="2" cy="2" r="1.2"/><circle cx="6" cy="2" r="1.2"/><circle cx="2" cy="7" r="1.2"/><circle cx="6" cy="7" r="1.2"/><circle cx="2" cy="12" r="1.2"/><circle cx="6" cy="12" r="1.2"/></svg></span>':'')+(teamF==='custom'&&choosing?'<input type="checkbox" class="cust" data-a="cust" data-s="'+s.id+'" '+(custom.has(s.id)?'checked':'')+' aria-label="Show '+esc(s.name)+' in Custom">':'')+'<span class="nmt" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</span></th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x],x);const nw=nonwork(x);
+    body+='<tr class="'+(on?'on':'')+'" data-sid="'+s.id+'" data-team="'+s.team+'"><th class="nm" scope="row">'+(canEdit()&&!G.phone&&sortBy==='order'?'<span class="grip" data-grip="'+s.id+'" title="Drag to reorder" aria-label="Drag to reorder '+esc(s.name)+'"><svg viewBox="0 0 8 14" aria-hidden="true"><circle cx="2" cy="2" r="1.2"/><circle cx="6" cy="2" r="1.2"/><circle cx="2" cy="7" r="1.2"/><circle cx="6" cy="7" r="1.2"/><circle cx="2" cy="12" r="1.2"/><circle cx="6" cy="12" r="1.2"/></svg></span>':'')+(teamF==='custom'&&choosing?'<input type="checkbox" class="cust" data-a="cust" data-s="'+s.id+'" '+(custom.has(s.id)?'checked':'')+' aria-label="Show '+esc(s.name)+' in Custom">':'')+'<span class="nmt" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</span></th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x],x);const nw=nonwork(x);
       return tdFor(x,k,'<button class="cell'+(sel.keys.has(s.id+'|'+x)?' sel':'')+'" data-a="cell" data-s="'+s.id+'" data-d="'+x+'" aria-label="'+esc(s.name+', '+fmt(x)+(c&&T[c]?', '+T[c].label:''))+'" style="'+cellStyle(c,x,false,T)+(c?symFs(sym(c)):'')+'">'+(c?esc(sym(c)):'')+'</button>',nw?'nw':'')}).join('')+'</tr>';
   });
   const rangeLbl=fmt(days[0],{day:'numeric',month:'short'})+' – '+fmt(days[N-1],{day:'numeric',month:'short',year:'numeric'});
   const act=D.staff.filter(s=>s.active);
   const teamTabs='<div class="vsw" role="group" aria-label="Team">'+[{id:'all',name:'All'},...D.teams,{id:'custom',name:'Custom'}].map(t=>{const n=t.id==='all'?act.length:t.id==='custom'?act.filter(s=>custom.has(s.id)).length:act.filter(s=>s.team===t.id).length;return '<button data-a="team" data-t="'+t.id+'" class="'+(teamF===t.id?'on':'')+'" aria-pressed="'+(teamF===t.id)+'">'+esc(t.name)+'<span class="c">'+n+'</span></button>'}).join('')+'</div>';
   const wk=G.phone?'':'<div class="tabs" role="group" aria-label="Weeks shown">'+[['fit','Fit'],[1,'1 week'],[2,'2 weeks'],[4,'4 weeks']].map(([v,l])=>'<button data-a="weeks" data-n="'+v+'" class="'+(weeks===v?'on':'')+'" aria-pressed="'+(weeks===v)+'">'+l+'</button>').join('')+'</div>';
+  const tl=D.types.filter(t=>!t.system&&t.code!=='H');
+  const sel2=(a,v,opts,lab)=>'<label class="flt">'+lab+'<select class="inp" data-a="'+a+'">'+opts.map(([k,l])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></label>';
+  const filters='<div class="flts">'+sel2('sort',sortBy,[['order','My order'],['name','Name A–Z'],['leave','Most leave first'],...tl.map(t=>['type:'+t.code,t.label+' first'])],'Sort')+
+    sel2('show',showF,[['all','Everyone'],['off','Anyone on leave'],['none','No leave'],...tl.map(t=>['type:'+t.code,'Has '+t.label.toLowerCase()])],'Show')+
+    ((sortBy!=='order'||showF!=='all')?'<button class="link" data-a="resetflt">Reset</button>':'')+'</div>';
   const chooseBtn=teamF==='custom'?'<button class="btn" data-a="choose" style="margin-left:auto">'+(choosing?'Done':'Choose people')+'</button>':'';
   const grid='<section class="sheet">'+
     '<div class="bar"><h1>'+esc(rangeLbl)+'</h1>'+
       '<div class="nav"><button class="btn sq36" data-a="prev" aria-label="Previous week">‹</button><button class="btn" data-a="today">Today</button><button class="btn sq36" data-a="next" aria-label="Next week">›</button>'+
       '<input class="inp" type="date" data-a="jump" aria-label="Go to date" value="'+start+'" style="width:150px"></div>'+
       '<span class="grow"></span>'+wk+(canEdit()?'<button class="btn" data-a="undo" '+(hist.length?'':'disabled')+' title="Ctrl+Z">Undo</button>':'')+'</div>'+
-    '<div class="bar2">'+teamTabs+chooseBtn+'</div>'+(teamF==='custom'&&!choosing&&!custom.size?'<div class="empty">No one in Custom yet. Click <b>Choose people</b> and tick who you want to see.</div>':'')+
+    '<div class="bar2">'+teamTabs+chooseBtn+filters+'</div>'+(teamF==='custom'&&!choosing&&!custom.size?'<div class="empty">No one in Custom yet. Click <b>Choose people</b> and tick who you want to see.</div>':'')+
     facts+
-    (active.length?'':'<div class="empty">No staff match. Clear the search or pick another team.</div>')+
+    (rowsOut.some(r=>r.p)||rowsOut.some(r=>r.grp&&collapsed.has(r.grp.id))?'':'<div class="empty">No one matches. Clear the search or change Show.</div>')+
     '<div class="gridbox'+(ro?' ro':'')+'"'+(active.length?'':' hidden')+'><table class="g'+(G.phone?' fit':'')+'" style="'+(G.phone?'':'--tile:'+G.tile+'px;--namew:'+G.nameW+'px')+'"><thead>'+head+cover+'</thead><tbody>'+body+'</tbody></table></div></section>';
   // side panel
   const ks=[...sel.keys].map(k=>k.split('|')),ppl=[...new Set(ks.map(x=>x[0]))],dd=[...new Set(ks.map(x=>x[1]))].sort();
@@ -562,7 +578,7 @@ function vCal(){
       '<div class="keys">'+D.types.filter(t=>!t.system).map(t=>'<button class="kb" data-a="apply" data-c="'+esc(t.code)+'" '+dis+' title="Press '+esc(t.key||t.code)+'">'+cap(t)+'<span>'+esc(t.label)+'</span><kbd>'+esc(t.key||t.code)+'</kbd></button>').join('')+
       '<button class="kb" data-a="apply" data-c="." '+dis+' title="Press Delete"><span class="cap" style="background:var(--empty);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)">⌫</span><span>Clear – normal day</span><kbd>Del</kbd></button></div>'+
       '<label class="chk"><input type="checkbox" data-a="priv" '+(priv?'checked':'')+'> Show sick, bereavement and family violence leave as “Private” on this screen</label></section>'+
-    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
+    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see. Sort and Show reorder and filter by the leave in view, e.g. Annual leave first.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
   : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
     howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Read the symbols</b> using the key. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
   return '<div class="wrap"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
@@ -609,6 +625,7 @@ document.addEventListener('click',e=>{
   else if(a==='team'){teamF=el.dataset.t;if(teamF!=='custom')choosing=false;else if(!custom.size)choosing=true;render()}
   else if(a==='tog'){const t=el.dataset.t;collapsed.has(t)?collapsed.delete(t):collapsed.add(t);lsSet('lp-collapsed',[...collapsed]);render()}
   else if(a==='choose'){choosing=!choosing;render()}
+  else if(a==='resetflt'){sortBy='order';showF='all';lsSet('lp-sort',sortBy);lsSet('lp-show',showF);render()}
   else if(a==='cust'){return}
   else if(a==='weeks'){weeks=el.dataset.n==='fit'?'fit':+el.dataset.n;render()}
   else if(a==='csv')exportCsv();
@@ -633,6 +650,8 @@ function ask(msg,yes,fn){
 document.addEventListener('change',e=>{
   const el=e.target,a=el.dataset&&el.dataset.a;if(!a)return;
   if(a==='jump'){if(el.value){start=mondayOf(el.value);render()}return}
+  if(a==='sort'){sortBy=el.value;lsSet('lp-sort',sortBy);render();return}
+  if(a==='show'){showF=el.value;lsSet('lp-show',showF);render();return}
   if(a==='cust'){el.checked?custom.add(el.dataset.s):custom.delete(el.dataset.s);lsSet('lp-custom',[...custom]);const t=document.querySelector('.vsw button[data-t="custom"] .c');if(t)t.textContent=D.staff.filter(x=>x.active&&custom.has(x.id)).length;return}
   if(a==='priv'){priv=el.checked;try{localStorage.setItem(LSP,priv?'1':'0')}catch(x){}render();return}
   if(!canEdit())return;
