@@ -22,6 +22,8 @@ colors:
   ring-ok: "#2EB84F"      # cover ring, target met (graphics only, never text)
   ring-mid: "#F7931E"     # cover ring, half or more
   ring-low: "#EF3B3B"     # cover ring, under half
+  band: "#F4F5F1"         # alternate-week background in day grids
+  hover-col: "#E2E7EB"    # hovered column band in day grids (slate from the logo)
   success: "#3E7A22"
   warning: "#B25000"
   danger: "#C8102E"
@@ -126,15 +128,11 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
 - A whole blocked day (public holiday, stocktake, close-down) is one tall `shade` tile spanning all
   rows, with its label set sideways (rotated 90° left, reading bottom to top) and centred.
 - Today is marked in the date header only: `green-text` date with a 2px underline.
-- Weeks are framed by a single 1px `line` rule between Sunday and Monday, running from the dates
-  through the cover rings and tiles. No other gridlines.
-- Hovering a tile highlights its date in the header (`selected` fill, `green-text` text) and lays a
-  faint `selected` band down that whole column, behind the tiles.
-- Section rows (teams) have no tiles: just the bold name and count, with space above.
-- Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,
-  max 46px; number about 36% of it, 700 weight, ink). The ring fills against the target (the team's
-  minimum if set, otherwise its headcount): bright `ring-ok` green when met, `ring-mid` orange from
-  half up, `ring-low` red under half. These brighter colours are for rings only, never text. Zero shows an empty grey ring with an ink-3 number.
+- Weeks alternate: every second week has a `band` (#F4F5F1) background running from the dates
+  through the cover rings and tiles, and its empty tiles turn white so they still read against it.
+  No week rules or gridlines.
+- Hovering a tile highlights its date in the header and lays a soft slate `hover-col` (#E2E7EB) band
+  down that whole column, behind the tiles. Both colours are editable in the tool's settings.
 
 ## Controls
 
