@@ -12,7 +12,8 @@ colors:
   line: "#D8DDD7"         # borders, dividers (template rule)
   line-2: "#E9ECE7"       # inner cell dividers
   header-row: "#F8F9F6"   # table header background
-  shade: "#ECEEE9"        # weekends, closed days, inactive columns
+  shade: "#E3E6DF"        # day-off tiles (weekends, public holidays, blocked days)
+  tile: "#F2F4EF"         # empty working-day tile in day grids
   hover: "#F6F8F3"
   selected: "#EFF5E8"
   green: "#81BD41"        # logo green: rules, bars, marks and the primary button fill. NEVER text on white
@@ -98,6 +99,24 @@ These are why output looks "AI-generated". Never use them:
 - Numbers right-aligned (centred in day columns) with tabular figures. Money as NZD, e.g. $1,234.50.
 - Hover row `hover`, selected row `selected` with a 3px `green` bar on its first cell.
 - Weekends and public holidays: `shade` columns.
+
+## Day grids (rosters, leave, calendars)
+
+Any grid of people by days is built from separate tiles, never a ruled spreadsheet:
+
+- Every day is its own square tile: 28 × 28px with a 4px radius and a 3px white gap all round
+  (`border-spacing: 3px` on a white sheet). No cell borders or gridlines.
+- Tiles stay square. Day columns are a fixed 28px and the grid does not stretch to fill wide screens;
+  spare width stays empty to the right. On phones the week fills the width and tiles keep a 1:1 ratio.
+- Empty working day: `tile`. Day off (weekend, public holiday): `shade`. A value fills its tile in
+  its own colour with its symbol centred (11px/700; symbols up to 4 characters shrink to fit).
+- Every tile behaves like a button: hover draws a 1.5px ink-3 inset outline, selection a 2px
+  `green-text` inset outline with a white inner ring.
+- A whole blocked day (public holiday, stocktake, close-down) is one tall `shade` tile spanning all
+  rows, with its label set sideways (rotated 90° left, reading bottom to top) and centred.
+- Today is marked in the date header only: `green-text` date with a 2px underline.
+- Section rows (teams) have no tiles: just the bold name and count, with space above.
+- Day-level counts (cover) sit under the dates as plain numbers with a 3px bar, red below minimum.
 
 ## Controls
 

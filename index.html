@@ -13,7 +13,7 @@
 :root{
   --ink:#231F20;--ink2:#5C6770;--ink3:#687076;--page:#F4F5F1;--surface:#FFFFFF;--line:#D8DDD7;--line2:#E9ECE7;
   --head:#F8F9F6;--hover:#F6F8F3;--selected:#EFF5E8;--ok:#3E7A22;--warn:#B25000;--bad:#C8102E;
-  --accent:#81BD41;--accent-ink:#231F20;--link:#4D652F;--sel:#4D652F;--confirm:#B25000;--shade:#ECEEE9;--empty:#FFFFFF;--today:#4D652F;--rail:#282E31;
+  --accent:#81BD41;--accent-ink:#231F20;--link:#4D652F;--sel:#4D652F;--confirm:#B25000;--shade:#E3E6DF;--empty:#F2F4EF;--today:#4D652F;--rail:#282E31;
   --shadow:none;
 }
 *{box-sizing:border-box}
@@ -91,43 +91,48 @@ a{color:var(--link)}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;text-transform:uppercase}
 
 /* calendar grid */
-.gridbox{overflow:auto;max-height:calc(100vh - 160px)}
-.g{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
-.g th,.g td{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:0}
-.g thead th{position:sticky;top:0;z-index:3;height:50px;background:var(--head);text-align:center;color:var(--ink2);border-bottom:1px solid var(--line)}
-.g thead th .dw{font-size:10px;font-weight:600}
-.g thead th .dn{font-size:12px;font-weight:700;display:inline-block;min-width:22px;line-height:18px;border-radius:5px;margin-top:1px}
-.g thead th.nw{background:var(--shade);color:var(--ink3)}
-.g thead th.td .dn{color:var(--today);box-shadow:inset 0 -2px 0 var(--today);border-radius:0}
-.g thead th.td .dw{color:var(--today)}
-.g thead th.td{background:var(--selected)}
-.g .nm{position:sticky;left:0;z-index:2;text-align:left;padding:0 14px 0 16px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--surface);cursor:pointer;border-right:1px solid var(--line)}
-.g thead .nm{z-index:4;background:var(--head);font-size:12px;font-weight:600;color:var(--ink2);cursor:default}
-.g tr.on .nm{background:var(--selected);box-shadow:inset 3px 0 0 var(--accent);font-weight:700}
-.g tbody tr:hover .nm{background:var(--hover)}
-.g tbody tr.on:hover .nm{background:var(--selected)}
-.g .grp th,.g .grp td{height:32px;background:var(--head)}
-.g .grp .nm{background:var(--head);font-size:12px;font-weight:700;color:var(--ink);cursor:default}
-.g .grp .nm small{font-weight:600;color:var(--ink3);margin-left:6px}
-.g td.nw{background:var(--shade)}
-.g td.tdc{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--today) 45%,transparent),inset -1px 0 0 color-mix(in srgb,var(--today) 45%,transparent)}
-.g tfoot th,.g tfoot td{height:34px;background:var(--head);text-align:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-.g tfoot tr:first-child th,.g tfoot tr:first-child td{border-top:1px solid var(--line)}
-.g tfoot .nm{background:var(--head);cursor:default;font-weight:700;font-size:12px}
-.g tfoot td.low{color:var(--bad)}
-.cell{display:flex;width:100%;height:30px;border:0;background:var(--empty);align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;padding:0;color:var(--ink2)}
-td.nw .cell{background:var(--shade)}
-.cell:hover{filter:brightness(.96)}
-.ro .cell{cursor:default}
-.ro .cell:hover{filter:none}
+.gridbox{overflow:auto;max-height:calc(100vh - 160px);padding:6px 12px 12px}
 .empty{padding:28px 20px;color:var(--ink2)}
 
-.g td.blk{background:var(--shade);text-align:center;vertical-align:middle;padding:10px 0;cursor:default}
-.g td.blk[data-a]{cursor:pointer}
-.g td.blk[data-a]:hover{background:color-mix(in srgb,var(--shade) 80%,var(--ink) 6%)}
-.vt{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.02em;white-space:nowrap}
+
+/* day grid: every day is its own tile (DESIGN.md: Day grids) */
+.g{border-collapse:separate;border-spacing:3px;width:auto;table-layout:fixed;margin:-3px 0}
+.g tr.dates th:not(.nm){width:28px;min-width:28px}
+.g th,.g td{padding:0;border:0}
+.g thead th{position:sticky;top:0;z-index:3;height:46px;background:var(--surface);box-shadow:0 0 0 3px var(--surface);text-align:center;color:var(--ink2);vertical-align:bottom;padding-bottom:4px}
+.g thead th .dw{font-size:10px;font-weight:600;line-height:14px}
+.g thead th .dn{font-size:12.5px;font-weight:700;display:inline-block;min-width:20px;line-height:18px}
+.g thead th.nw{color:var(--ink3)}
+.g thead th.td .dw,.g thead th.td .dn{color:var(--today)}
+.g thead th.td .dn{box-shadow:inset 0 -2px 0 var(--today)}
 .g thead th.clk{cursor:pointer}
 .g thead th.clk:hover .dn{text-decoration:underline}
+.g .nm{position:sticky;left:0;z-index:2;text-align:left;padding:0 12px 0 14px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--surface);box-shadow:0 0 0 3px var(--surface);cursor:pointer;border-radius:4px}
+.g thead .nm{z-index:4;font-size:12px;font-weight:600;color:var(--ink2);cursor:default;vertical-align:bottom;padding-bottom:6px}
+.g tbody tr:hover .nm{background:var(--hover)}
+.g tr.on .nm,.g tbody tr.on:hover .nm{background:var(--selected);box-shadow:0 0 0 3px var(--surface),inset 3px 0 0 var(--accent);font-weight:700}
+.g .grp th,.g .grp td{height:34px;vertical-align:bottom}
+.g .grp .nm{font-size:12.5px;font-weight:700;color:var(--ink);cursor:default;padding-bottom:4px}
+.g .grp .nm small{font-weight:600;color:var(--ink3);margin-left:6px}
+.g tbody tr:hover .grp .nm,.g tbody tr.grp:hover .nm{background:var(--surface)}
+.cell{display:flex;width:100%;height:28px;min-width:28px;border:0;border-radius:4px;background:var(--empty);align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;padding:0;color:var(--ink2);transition:box-shadow .12s}
+td.nw .cell{background:var(--shade)}
+.cell:hover{box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.ro .cell{cursor:default}
+.ro .cell:hover{box-shadow:none}
+.g td.blk{background:var(--shade);border-radius:4px;text-align:center;vertical-align:middle;padding:10px 0;cursor:default}
+.g td.blk[data-a]{cursor:pointer}
+.g td.blk[data-a]:hover{box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.vt{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.02em;white-space:nowrap}
+.g tr.cover th,.g tr.cover td{height:30px;vertical-align:middle;position:relative}
+.g tr.cover .nm{font-size:12px;font-weight:600;color:var(--ink2);cursor:default}
+.g tr.cover .nm small{display:block;font-size:11px;color:var(--ink3);font-weight:500}
+.g tr.cover td span{display:block;font-size:12px;font-weight:700;text-align:center;padding-bottom:4px}
+.g tr.cover td.low span{color:var(--bad)}
+.cv{position:absolute;left:3px;right:3px;bottom:2px;height:3px;background:var(--line2);border-radius:2px;overflow:hidden}
+.cv i{display:block;height:100%;background:var(--sel)}
+.g tr.cover td.low .cv i{background:var(--bad)}
+.g tr.cover:last-child td,.g tr.cover:last-child th{padding-bottom:6px}
 
 /* side panel */
 .types{display:flex;flex-direction:column;gap:6px}
@@ -165,20 +170,6 @@ td.nw .cell{background:var(--shade)}
 .tabs button{height:34px;padding:0 12px;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink2);font-weight:600;font-size:13px;cursor:pointer}
 .tabs button:first-child{border-left:0}
 .tabs button.on{background:var(--ink);color:#fff}
-.g tr.cover th,.g tr.cover td{height:30px;background:var(--surface);vertical-align:middle}
-.g tr.cover .nm{vertical-align:middle;font-size:12px;font-weight:600;color:var(--ink2);cursor:default;background:var(--surface)}
-.g tr.cover .nm small{display:block;font-size:11px;color:var(--ink3);font-weight:500}
-.g tr.cover td.nw{background:var(--shade)}
-.g tr.cover:last-child th,.g tr.cover:last-child td{border-bottom:1px solid var(--line)}
-.g tr.cover td{position:relative}
-.cv{position:absolute;left:4px;right:4px;bottom:3px;height:3px;background:var(--line2);border-radius:2px;overflow:hidden}
-.cv i{display:block;height:100%;background:var(--sel)}
-.g tr.cover td span{display:block;font-size:12px;font-weight:700;text-align:center;padding-bottom:3px}
-.g tr.cover td.low .cv i{background:var(--bad)}
-.g tr.cover td.low span{color:var(--bad)}
-.g .grp th,.g .grp td{height:30px;background:var(--surface);border-top:2px solid var(--accent)}
-.g .grp td.nw{background:var(--shade)}
-.g .grp .nm{background:var(--surface);font-size:12.5px}
 
 /* side panel */
 .pane{border-top:2px solid var(--accent);padding:14px 2px 0;display:flex;flex-direction:column;gap:12px}
@@ -236,7 +227,9 @@ button.kb:disabled{opacity:.45;cursor:default;background:none}
   .wrap{padding:12px 12px 24px}
   .btn,.inp,.vsw button{height:44px}
   .btn.sq36{width:44px}
-  .cell{height:40px;font-size:12px}
+  .g.fit{width:100%}
+  .g.fit tr.dates th:not(.nm){width:auto;min-width:0}
+  .cell{height:auto;aspect-ratio:1/1;min-width:0;font-size:12px}
   .type{min-height:44px}
   .g .nm{max-width:130px;padding:0 10px}
   .kpi .v{font-size:22px}
@@ -301,13 +294,13 @@ const TYPES0=[
   {code:'D',label:'Rostered day off',bg:'#D3D7D0',fg:'#231F20',kind:'off'},
   {code:'X',sym:'PVT',label:'Private leave (reason hidden)',bg:'#3F464B',fg:'#FFFFFF',kind:'off',system:1}
 ];
-const UI0={accent:'#81BD41',sel:'#4D652F',confirm:'#B25000',shade:'#ECEEE9',empty:'#FFFFFF',today:'#4D652F',rail:'#282E31'};
-const UIL=[['accent','Accent','Primary buttons, active menu item, selected row marker'],['rail','Side menu','Background of the menu on the left'],['today','Today marker',"Today's date and column in the calendar"],['sel','Selected days','Outline on the days you have picked'],['confirm','To confirm outline','Border on days waiting for an answer'],['shade','Weekends and public holidays','Column shading on the calendar'],['empty','Normal working day','Cell background when nothing is set']];
+const UI0={accent:'#81BD41',sel:'#4D652F',confirm:'#B25000',shade:'#E3E6DF',empty:'#F2F4EF',today:'#4D652F',rail:'#282E31'};
+const UIL=[['accent','Accent','Primary buttons, active menu item, selected row marker'],['rail','Side menu','Background of the menu on the left'],['today','Today marker',"Today's date and column in the calendar"],['sel','Selected days','Outline on the days you have picked'],['confirm','To confirm outline','Border on days waiting for an answer'],['shade','Weekends and public holidays','Fill of the day tiles on days off'],['empty','Normal working day','Fill of an empty day tile']];
 const HOL0=[["2026-12-25","Christmas Day"],["2026-12-28","Boxing Day (observed)"],["2027-01-01","New Year's Day"],["2027-01-04","Day after New Year's Day (observed)"],["2027-02-01","Auckland Anniversary Day"],["2027-02-08","Waitangi Day (observed)"],["2027-03-26","Good Friday"],["2027-03-29","Easter Monday"],["2027-04-26","Anzac Day (observed)"],["2027-06-07","King's Birthday"],["2027-06-25","Matariki"],["2027-10-25","Labour Day"],["2027-12-27","Christmas Day (observed)"],["2027-12-28","Boxing Day (observed)"]];
 const SEED=[["Andrew Tough","o","A.........C....CCC....AAAA..OOOOO..OOOOO..OOOOO"],["Archana Shrestha","o","..........C....CCC....OOOO............AA..AAAAA"],["Benjamin Johnstone","o","....A..A..C....CCC....OOOO..OOOOO..OOOOO..OOOOO"],["Christine Rameka","o","....A.....C....CCC....OOOO....................."],["Dana Aumatangi","o",".......AAAC....CCC............................."],["Felicity Lister","o","..........C....CCC....AAAA....................."],["James McGeorge","o","..........C....CCC....AAAA....................."],["Karl Sciascia","o","..........C....CCC....OOOO....................."],["Tia Mayer","o","..........C....CCC....OOOO....................."],["Atama Munokoatini","w","..........C....CCC....WWWW......A..AAAAA......."],["Aria Wiratma","w","..........C....CCC....????....................."],["Esther Faiva","w","..........C....CCC....WWWW....................."],["Francesca Pere","w","..........C....CCC....WWWW......A..AAAAA......."],["Geoffrey Skelton","w","..........C....CCC....AAAA....................."],["Helen Kingi","w","....D..AAAC....CCC....AAAD....................."],["Jamiraquai Apelu","w","..........C....CCC....????....................."],["Jaryd Aumatangi","w","..........C....CCC....????....................."],["Jordan Symes","w",".......AAAC....CCC....AAAA..AAAAA.............."],["Krystle Rawiri","w","..........C....CCC....AAAA....................."],["Matthew Weeks","w",".......AAAC....CCC....AAAA..AAAAA.............."],["Micah Tocker","w","..........C....CCC....WWWW....................."],["Monika Jablonski","w","..........C....CCC....????..AAAAA.............."],["Moutere Rawiri","w","..........C....CCC....????....................."],["Muni Shaw","w","AAAAA..AAAC....CCC....AAAA....................."],["Piki Kingi","w",".......AAAC....CCC....AAAA....................."],["Ryan Stanley","w","..........C....CCC....AAAA....................."],["Salote Satele","w","..........C....CCC....WWWW....................."],["Uata Vea","w","..........C....CCC....????....................."],["Ziggy Mayer","w","..........C....CCC....DWWW....................."]];
 
 function seed(){
-  const d={v:1,pma:2,teams:[{id:'o',name:'Office'},{id:'w',name:'Warehouse',floor:1}],staff:[],leave:{},types:JSON.parse(JSON.stringify(TYPES0)),ui:{...UI0},holidays:HOL0.map(h=>({date:h[0],name:h[1]}))};
+  const d={v:1,pma:3,teams:[{id:'o',name:'Office'},{id:'w',name:'Warehouse',floor:1}],staff:[],leave:{},types:JSON.parse(JSON.stringify(TYPES0)),ui:{...UI0},holidays:HOL0.map(h=>({date:h[0],name:h[1]}))};
   SEED.forEach(([name,team,str],i)=>{const id='s'+(i+1);d.staff.push({id,name,team,active:true});const L={};[...str].forEach((c,k)=>{if(c!=='.')L[addDays('2026-12-14',k)]=c});d.leave[id]=L});
   return d;
 }
@@ -315,7 +308,9 @@ function migrate(d){
   d.types=d.types||[];TYPES0.forEach(t=>{if(!d.types.find(x=>x.code===t.code))d.types.push({...t})});
   if(!d.pma){d.ui={...UI0};d.types.forEach(t=>{const x=TYPES0.find(y=>y.code===t.code);if(x){t.bg=x.bg;t.fg=x.fg}});d.pma=1}
   d.types.forEach(t=>{if(!t.sym)t.sym=t.code==='X'?'PVT':t.code;if(!t.key&&!t.system)t.key=t.code});
-  if((d.pma||0)<2){if(d.ui)d.ui.today=UI0.today;d.pma=2}
+  if((d.pma||0)<3&&d.ui){if(!d.ui.shade||d.ui.shade.toUpperCase()==='#ECEEE9')d.ui.shade=UI0.shade;if(!d.ui.empty||d.ui.empty.toUpperCase()==='#FFFFFF')d.ui.empty=UI0.empty}
+  if((d.pma||0)<2){if(d.ui)d.ui.today=UI0.today}
+  d.pma=3;
   d.ui={...UI0,...(d.ui||{})};d.leave=d.leave||{};d.blocks=d.blocks||[];d.holidays=d.holidays||[];d.teams=d.teams||[];d.staff=d.staff||[];
   return d;
 }
@@ -476,7 +471,7 @@ function vCal(){
     '<span><b class="num">'+(active.length-inN)+'</b> away</span>'+
     '<span'+(tbc.size?' class="warn"':'')+'><b class="num">'+tbc.size+'</b> to confirm in view</span>'+
     (nextHol?'<span>Next public holiday <b>'+esc(nextHol.name.replace(/ \(observed\)/,''))+'</b>, '+esc(fmt(nextHol.date))+'</span>':'')+'</div>';
-  const nameW=N===7?'130px':'200px';
+  const nameW=innerWidth<700?'130px':'200px';
   const head='<tr class="dates"><th class="nm" scope="col" style="width:'+nameW+'">Staff</th>'+days.map(x=>{const d=parse(x),nw=nonwork(x),h=isHol(x);
     const bk=blockOf(x);return '<th scope="col" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(canEdit()?'clk':'')+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc((bk?bk.label+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(canEdit()?' · click to block or unblock this day':''))+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div></th>'}).join('')+'</tr>';
   const cover=D.teams.map(team=>{const ppl=D.staff.filter(s=>s.active&&s.team===team.id);if(!ppl.length||(teamF!=='all'&&teamF!==team.id))return'';
@@ -506,7 +501,7 @@ function vCal(){
       (canEdit()?'<button class="btn" data-a="undo" '+(hist.length?'':'disabled')+' title="Ctrl+Z">Undo</button>':'')+'</div>'+
     facts+
     (active.length?'':'<div class="empty">No staff match. Clear the search or pick another team.</div>')+
-    '<div class="gridbox'+(ro?' ro':'')+'"'+(active.length?'':' hidden')+'><table class="g" style="min-width:'+(N===7?'100%':(N===14?'760px':'1000px'))+'"><thead>'+head+cover+'</thead><tbody>'+body+'</tbody></table></div></section>';
+    '<div class="gridbox'+(ro?' ro':'')+'"'+(active.length?'':' hidden')+'><table class="g'+(innerWidth<700?' fit':'')+'"><thead>'+head+cover+'</thead><tbody>'+body+'</tbody></table></div></section>';
   const sorted=[...sel.days].sort(),who=D.staff.find(s=>s.id===sel.sid);
   const selTxt=sorted.length?(sorted.length===1?fmt(sorted[0]):fmt(sorted[0])+' – '+fmt(sorted[sorted.length-1])+' · '+sorted.length+' days'):(who?'Click days in their row':'Click a day in someone’s row');
   const cap=t=>'<span class="cap" style="'+symFs(t.sym||t.code)+'background:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':(t.bg.toUpperCase()==='#FFFFFF'?'box-shadow:inset 0 0 0 1px var(--line)':''))+'">'+esc(t.sym||t.code)+'</span>';
@@ -518,7 +513,7 @@ function vCal(){
       '<button class="kb" data-a="apply" data-c="." '+dis+' title="Press Delete"><span class="cap" style="background:var(--empty);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)">⌫</span><span>Clear – normal day</span></button></div>'+
       '<p class="tip">With days selected, press a type’s key to set it (hover to see it), Delete to clear, Esc to deselect.</p>'+
       '<label class="chk"><input type="checkbox" data-a="priv" '+(priv?'checked':'')+'> Show sick, bereavement and family violence leave as “Private” on this screen</label></section>'+
-    howCard(['<b>Select days.</b> Click a cell in someone’s row. Shift-click another cell in the same row to take in every working day between.','<b>Set the status.</b> Press its key (shown on hover), or pick it above. The calendar and cover counts change straight away.','<b>Check cover.</b> The bars under the dates show how many of each team are in. Red means below the team’s minimum, set in Settings.','<b>Block a whole day.</b> Click its date at the top. Give it a label, such as Stocktake, and it shows sideways down the day. Click it again to change or unblock it.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'Shaded columns are weekends and public holidays. Hover a date for the holiday name.')
+    howCard(['<b>Select days.</b> Click a cell in someone’s row. Shift-click another cell in the same row to take in every working day between.','<b>Set the status.</b> Press its key (shown on hover), or pick it above. The calendar and cover counts change straight away.','<b>Check cover.</b> The bars under the dates show how many of each team are in. Red means below the team’s minimum, set in Settings.','<b>Block a whole day.</b> Click its date at the top. Give it a label, such as Stocktake, and it shows sideways down the day. Click it again to change or unblock it.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'Darker tiles are weekends and days off. Hover a date for its name.')
   : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
     howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Read the letters</b> using the key. “P” is private leave: the reason isn’t shown.','<b>Check cover</b> in the bars under the dates, which count how many of each team are in.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
   return '<div class="wrap"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
@@ -547,10 +542,10 @@ function vSettings(){
   const bl=[...(D.blocks||[])].sort((a,b)=>a.date<b.date?-1:1);
   const blocks='<div class="card" style="overflow:hidden"><div class="ch"><h2>Blocked days</h2><span class="hint">Click a date on the calendar to block it. Public holidays show automatically</span></div>'+(bl.length?'<table class="t"><thead><tr><th scope="col" style="width:30%">Date</th><th scope="col" style="width:40%">Label</th><th scope="col" style="width:15%">Site closed</th><th scope="col" style="width:15%"><br></th></tr></thead><tbody>'+
     bl.map(b=>'<tr><td class="num">'+esc(fmt(b.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</td><th scope="row" style="font-weight:600">'+esc(b.label)+'</th><td>'+(b.closed?'Yes':'No')+'</td><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="bdel" data-d="'+b.date+'">Unblock</button></td></tr>').join('')+'</tbody></table>':'<div class="empty" style="padding:16px 20px">No blocked days yet.</div>')+'</div>';
-  const pv='height:34px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);';
-  const prev='<section class="doc"><h2>Preview</h2><div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line2);border-radius:8px;overflow:hidden">'+
+  const pv='height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border-radius:4px;';
+  const prev='<section class="doc"><h2>Preview</h2><div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:var(--surface);padding:6px;border:1px solid var(--line);border-radius:8px">'+
     D.types.map(t=>'<div style="'+pv+symFs(t.sym||t.code)+'background:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':'')+'">'+esc(t.sym||t.code)+'</div>').join('')+
-    '<div style="'+pv+'background:var(--shade)"></div><div style="'+pv+'background:'+T.A.bg+';color:'+T.A.fg+';box-shadow:inset 0 0 0 2px var(--sel),inset 0 0 0 4px #fff">A</div></div>'+
+    '<div style="'+pv+'background:var(--empty)"></div><div style="'+pv+'background:var(--shade)"></div><div style="'+pv+'background:'+T.A.bg+';color:'+T.A.fg+';box-shadow:inset 0 0 0 2px var(--sel),inset 0 0 0 4px #fff">A</div></div>'+
     '<div class="hint" style="margin-top:10px">Every leave type, a weekend and a selected day, as they look on the calendar.</div></div></section>';
   const how=howCard(['<b>Change a colour.</b> Click a swatch to pick one, or type a hex code such as #F2C230.','<b>Rename a leave type</b> by editing its name or symbol, e.g. LWOP for unpaid leave (up to 4 characters). Key is the letter you press on the calendar to set it. Leave already in the calendar keeps its type.','<b>Watch contrast.</b> “Low” means the letter is hard to read on that fill. Aim for 4.5 or higher.','<b>Add or remove staff</b> and teams below. Untick “Show” to hide someone without losing their leave.','<b>Everything saves as you go.</b> “Reset colours” puts back the house colours.'],'Sick, bereavement and family violence leave always show as “Private” to people with a view code.');
   return '<div class="wrap"><div class="main">'+types+page+staff+teams+holidays+blocks+'</div><aside class="rail">'+prev+how+'</aside></div>';
