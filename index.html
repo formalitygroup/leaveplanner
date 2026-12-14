@@ -107,8 +107,6 @@ a{color:var(--link)}
 .g thead th.nw{color:var(--ink3)}
 .g thead th.td .dw,.g thead th.td .dn{color:var(--today)}
 .g thead th.td .dn{box-shadow:inset 0 -2px 0 var(--today)}
-.g thead th.clk{cursor:pointer}
-.g thead th.clk:hover .dn{text-decoration:underline}
 .g .nm{position:sticky;left:0;z-index:2;text-align:left;padding:0 12px 0 4px;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--surface);box-shadow:-3px 0 0 3px var(--surface);cursor:pointer}
 .g thead .nm{z-index:4;font-size:12px;font-weight:600;color:var(--ink2);cursor:default;vertical-align:bottom;padding-bottom:6px}
 .g tbody tr:hover .nm{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
@@ -123,17 +121,12 @@ td.nw .cell{background:var(--shade)}
 .cell:hover{box-shadow:inset 0 0 0 1.5px var(--ink3)}
 .ro .cell{cursor:default}
 .ro .cell:hover{box-shadow:none}
-.g td.blk{background:var(--shade);border-radius:4px;text-align:center;vertical-align:middle;padding:10px 0;cursor:default}
-.g td.blk[data-a]{cursor:pointer}
-.g td.blk[data-a]:hover{box-shadow:inset 0 0 0 1.5px var(--ink3)}
-.vt{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.02em;white-space:nowrap}
 .g tr.cover th,.g tr.cover td{vertical-align:middle;position:relative}
 .g tr.cover .nm{font-size:13px;font-weight:600;color:var(--ink2);cursor:default}
 .g tr.cover .nm small{display:block;font-size:11px;color:var(--ink3);font-weight:500}
 .g tr.cover td span{display:block;font-size:13.5px;font-weight:700;text-align:center;padding-bottom:4px}
 .g tr.cover td.low span{color:var(--bad)}
 .g .wg{padding-left:9px}
-.g td.blk.wg{background-clip:content-box}
 .ring{position:relative;width:min(var(--tile,32px),46px);aspect-ratio:1/1;margin:3px auto}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke:var(--line2);stroke-width:3.6}
@@ -309,10 +302,17 @@ const TYPES0=[
   {code:'L',label:'Alternative holiday (day in lieu)',bg:'#E5803A',fg:'#231F20',kind:'off'},
   {code:'P',label:'Parental leave',bg:'#0E7C86',fg:'#FFFFFF',kind:'off'},
   {code:'U',label:'Unpaid leave',bg:'#6E767C',fg:'#FFFFFF',kind:'off'},
+  {code:'H',sym:'PH',key:'H',label:'Public holiday',bg:'#E6E9E3',fg:'#231F20',kind:'off',pat:'diag',pc:'#C3CABD'},
   {code:'D',label:'Rostered day off',bg:'#D3D7D0',fg:'#231F20',kind:'off'},
   {code:'X',sym:'PVT',label:'Private leave (reason hidden)',bg:'#3F464B',fg:'#FFFFFF',kind:'off',system:1}
 ];
 const UI0={accent:'#81BD41',sel:'#4D652F',confirm:'#B25000',shade:'#E3E6DF',empty:'#F2F4EF',today:'#4D652F',rail:'#282E31',ringOk:'#2EB84F',ringMid:'#F7931E',ringLow:'#EF3B3B'};
+const PATS=[['none','None'],['diag','Diagonal stripes'],['diag2','Diagonal stripes, other way'],['horiz','Horizontal stripes'],['vert','Vertical stripes'],['cross','Cross-hatch'],['dots','Dots'],['grid','Grid']];
+function patCss(t){if(!t||!t.pat||t.pat==='none')return'';const c=t.pc||'#00000033';
+  const L=(a,w)=>'repeating-linear-gradient('+a+'deg,'+c+' 0 '+w+'px,transparent '+w+'px 7px)';
+  const m={diag:L(45,2),diag2:L(-45,2),horiz:L(0,2),vert:L(90,2),cross:L(45,1.5)+','+L(-45,1.5),grid:L(0,1.5)+','+L(90,1.5)};
+  if(t.pat==='dots')return'background-image:radial-gradient('+c+' 1.6px,transparent 2px);background-size:7px 7px;background-position:center;';
+  return m[t.pat]?'background-image:'+m[t.pat]+';':''}
 const UIL=[['accent','Accent','Primary buttons, active menu item, selected row marker'],['rail','Side menu','Background of the menu on the left'],['today','Today marker',"Today's date and column in the calendar"],['ringOk','Cover ring: covered','Ring when the team is fully in or at its minimum'],['ringMid','Cover ring: half or more','Ring when at least half are in'],['ringLow','Cover ring: under half','Ring when fewer than half are in'],['sel','Selected days','Outline on the days you have picked'],['confirm','To confirm outline','Border on days waiting for an answer'],['shade','Weekends and public holidays','Fill of the day tiles on days off'],['empty','Normal working day','Fill of an empty day tile']];
 const HOL0=[["2026-12-25","Christmas Day"],["2026-12-28","Boxing Day (observed)"],["2027-01-01","New Year's Day"],["2027-01-04","Day after New Year's Day (observed)"],["2027-02-01","Auckland Anniversary Day"],["2027-02-08","Waitangi Day (observed)"],["2027-03-26","Good Friday"],["2027-03-29","Easter Monday"],["2027-04-26","Anzac Day (observed)"],["2027-06-07","King's Birthday"],["2027-06-25","Matariki"],["2027-10-25","Labour Day"],["2027-12-27","Christmas Day (observed)"],["2027-12-28","Boxing Day (observed)"]];
 const SEED=[["Andrew Tough","o","A.........C....CCC....AAAA..OOOOO..OOOOO..OOOOO"],["Archana Shrestha","o","..........C....CCC....OOOO............AA..AAAAA"],["Benjamin Johnstone","o","....A..A..C....CCC....OOOO..OOOOO..OOOOO..OOOOO"],["Christine Rameka","o","....A.....C....CCC....OOOO....................."],["Dana Aumatangi","o",".......AAAC....CCC............................."],["Felicity Lister","o","..........C....CCC....AAAA....................."],["James McGeorge","o","..........C....CCC....AAAA....................."],["Karl Sciascia","o","..........C....CCC....OOOO....................."],["Tia Mayer","o","..........C....CCC....OOOO....................."],["Atama Munokoatini","w","..........C....CCC....WWWW......A..AAAAA......."],["Aria Wiratma","w","..........C....CCC....????....................."],["Esther Faiva","w","..........C....CCC....WWWW....................."],["Francesca Pere","w","..........C....CCC....WWWW......A..AAAAA......."],["Geoffrey Skelton","w","..........C....CCC....AAAA....................."],["Helen Kingi","w","....D..AAAC....CCC....AAAD....................."],["Jamiraquai Apelu","w","..........C....CCC....????....................."],["Jaryd Aumatangi","w","..........C....CCC....????....................."],["Jordan Symes","w",".......AAAC....CCC....AAAA..AAAAA.............."],["Krystle Rawiri","w","..........C....CCC....AAAA....................."],["Matthew Weeks","w",".......AAAC....CCC....AAAA..AAAAA.............."],["Micah Tocker","w","..........C....CCC....WWWW....................."],["Monika Jablonski","w","..........C....CCC....????..AAAAA.............."],["Moutere Rawiri","w","..........C....CCC....????....................."],["Muni Shaw","w","AAAAA..AAAC....CCC....AAAA....................."],["Piki Kingi","w",".......AAAC....CCC....AAAA....................."],["Ryan Stanley","w","..........C....CCC....AAAA....................."],["Salote Satele","w","..........C....CCC....WWWW....................."],["Uata Vea","w","..........C....CCC....????....................."],["Ziggy Mayer","w","..........C....CCC....DWWW....................."]];
@@ -345,8 +345,7 @@ const TT=()=>{const m={};D.types.forEach(t=>m[t.code]=t);return m};
 const sym=c=>{const t=D.types.find(x=>x.code===c);return t?(t.sym||t.code):c};
 const symFs=v=>{const n=String(v).length;return n<=1?'':n===2?'font-size:10.5px;':n===3?'font-size:9.5px;letter-spacing:-.02em;':'font-size:8.5px;letter-spacing:-.03em;'};
 const isHol=s=>D.holidays.find(h=>h.date===s);
-const blockOf=s=>{const b=(D.blocks||[]).find(x=>x.date===s);if(b)return b;const h=isHol(s);return h?{date:s,label:h.name,closed:true,hol:true}:null};
-const nonwork=s=>{const w=parse(s).getDay();if(w===0||w===6||isHol(s))return true;const b=(D.blocks||[]).find(x=>x.date===s);return !!(b&&b.closed)};
+const nonwork=s=>{const w=parse(s).getDay();return w===0||w===6||!!isHol(s)};
 const span=()=>innerWidth<700?7:weeks*7;
 const canEdit=()=>ROLE==='edit';
 
@@ -426,7 +425,7 @@ function exportCsv(){
   const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const rows=[['Name','Team',...list.map(x=>fmt(x,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))].map(q).join(',')];
   D.staff.filter(s=>s.active).forEach(s=>{const team=(D.teams.find(t=>t.id===s.team)||{}).name||'';
-    rows.push([s.name,team,...list.map(x=>{const c=(D.leave[s.id]||{})[x];const bk=blockOf(x);return c?(T[c]?T[c].label:c):(bk?bk.label:'')})].map(q).join(','))});
+    rows.push([s.name,team,...list.map(x=>{const c=(D.leave[s.id]||{})[x];const h=isHol(x);return c?(T[c]?T[c].label:c):(h?h.name:'')})].map(q).join(','))});
   rows.push('');rows.push(q('Key')+','+D.types.filter(t=>!t.system).map(t=>q((t.sym||t.code)+' = '+t.label)).join(','));
   const b=new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv'});const a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download='Leave planner '+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -470,11 +469,11 @@ function vLock(){
 }
 function cellStyle(c,day,picked,T){
   const nw=nonwork(day);let st='';
-  if(c&&T[c]){st='background:'+T[c].bg+';color:'+T[c].fg+';';if(c==='?')st+='box-shadow:inset 0 0 0 1.5px var(--confirm);'}
+  if(c&&T[c]){st='background-color:'+T[c].bg+';'+patCss(T[c])+'color:'+T[c].fg+';';if(c==='?')st+='box-shadow:inset 0 0 0 1.5px var(--confirm);'}
   if(picked)st+='box-shadow:inset 0 0 0 2px var(--sel),inset 0 0 0 4px #fff;';
   return st;
 }
-function shown(c){if(!c)return c;const T=TT();if(priv&&T[c]&&T[c].private)return'X';return c}
+function shown(c,day){if(!c&&day&&isHol(day))c='H';if(!c)return c;const T=TT();if(priv&&T[c]&&T[c].private)return'X';return c}
 function gridSize(){
   const phone=innerWidth<700,nameW=phone?118:210;
   const availW=Math.max(280,(phone?innerWidth-24:innerWidth-48-(innerWidth>1199?380+20:0))-2-24-nameW);
@@ -497,7 +496,7 @@ function vCal(){
     '<span'+(tbc.size?' class="warn"':'')+'><b class="num">'+tbc.size+'</b> to confirm in view</span>'+
     (nextHol?'<span>Next public holiday <b>'+esc(nextHol.name.replace(/ \(observed\)/,''))+'</b>, '+esc(fmt(nextHol.date))+'</span>':'')+'</div>';
   const head='<tr class="dates"><th class="nm" scope="col" style="width:'+G.nameW+'px">Staff</th>'+days.map(x=>{const d=parse(x),nw=nonwork(x);
-    const bk=blockOf(x),wg=d.getDay()===1&&x!==days[0];return '<th scope="col" data-day="'+x+'" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(wg?'wg ':'')+(canEdit()?'clk':'')+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc((bk?bk.label+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(canEdit()?' · click to block or unblock this day':''))+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div></th>'}).join('')+'</tr>';
+    const h=isHol(x),wg=d.getDay()===1&&x!==days[0];return '<th scope="col" data-day="'+x+'" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(wg?'wg ':'')+'" title="'+esc((h?h.name+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'}))+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div></th>'}).join('')+'</tr>';
   const cover=D.teams.map(team=>{const ppl=D.staff.filter(s=>s.active&&s.team===team.id);if(!ppl.length||(teamF!=='all'&&teamF!==team.id))return'';
     const min=+team.min||0;
     return '<tr class="cover"><th class="nm" scope="row">'+esc(team.name)+' in'+(min?'<small>min '+min+'</small>':'')+'</th>'+days.map((x,k)=>{const wg=(parse(x).getDay()===1&&k>0)?'wg':'';if(nonwork(x))return '<td class="nw '+wg+'"></td>';
@@ -508,14 +507,14 @@ function vCal(){
   D.teams.forEach(team=>{const ppl=active.filter(s=>s.team===team.id);if(!ppl.length)return;
     rowsOut.push({grp:team,n:ppl.length});ppl.forEach(p=>rowsOut.push({p}));});
   VR=rowsOut.filter(r=>r.p).map(r=>r.p.id);VD=days;
-  const nRows=rowsOut.length,blk=days.map(blockOf);
+
   const selSids=new Set([...sel.keys].map(k=>k.split('|')[0]));
   let body='';
   rowsOut.forEach((r,ri)=>{
-    const tdFor=(x,k,inner,cls)=>{const b=blk[k];const wg=(parse(x).getDay()===1&&k>0)?' wg':'';cls=(cls||'')+wg;if(b){if(ri>0)return'';return '<td class="blk'+wg+'" rowspan="'+nRows+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc(b.label+(b.hol?' (public holiday)':''))+'"><span class="vt">'+esc(b.label)+'</span></td>'}return '<td class="'+cls+'">'+inner+'</td>'};
+    const tdFor=(x,k,inner,cls)=>{const wg=(parse(x).getDay()===1&&k>0)?' wg':'';return '<td class="'+(cls||'')+wg+'">'+inner+'</td>'};
     if(r.grp){body+='<tr class="grp"><th class="nm" scope="row">'+esc(r.grp.name)+'<small>'+r.n+'</small></th>'+days.map((x,k)=>tdFor(x,k,'','')).join('')+'</tr>';return}
     const s=r.p,on=selSids.has(s.id);
-    body+='<tr class="'+(on?'on':'')+'"><th class="nm" scope="row" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x]);const nw=nonwork(x);
+    body+='<tr class="'+(on?'on':'')+'"><th class="nm" scope="row" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x],x);const nw=nonwork(x);
       return tdFor(x,k,'<button class="cell'+(sel.keys.has(s.id+'|'+x)?' sel':'')+'" data-a="cell" data-s="'+s.id+'" data-d="'+x+'" aria-label="'+esc(s.name+', '+fmt(x)+(c&&T[c]?', '+T[c].label:''))+'" style="'+cellStyle(c,x,false,T)+(c?symFs(sym(c)):'')+'">'+(c?esc(sym(c)):'')+'</button>',nw?'nw':'')}).join('')+'</tr>';
   });
   const rangeLbl=fmt(days[0],{day:'numeric',month:'short'})+' – '+fmt(days[N-1],{day:'numeric',month:'short',year:'numeric'});
@@ -536,7 +535,7 @@ function vCal(){
   const who=ppl.length===1?(D.staff.find(s=>s.id===ppl[0])||{}).name:ppl.length?ppl.length+' people':'Nothing selected';
   const rng=dd.length?(dd.length===1?fmt(dd[0]):fmt(dd[0])+' – '+fmt(dd[dd.length-1])):'';
   const selTxt=ks.length?rng+' · '+ks.length+(ks.length===1?' day':' days'):(G.phone?'Tap a day in someone’s row':'Drag across the days you want, or click one');
-  const cap=t=>'<span class="cap" style="'+symFs(t.sym||t.code)+'background:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':(t.bg.toUpperCase()==='#FFFFFF'?'box-shadow:inset 0 0 0 1px var(--line)':''))+'">'+esc(t.sym||t.code)+'</span>';
+  const cap=t=>'<span class="cap" style="'+symFs(t.sym||t.code)+patCss(t)+'background-color:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':(t.bg.toUpperCase()==='#FFFFFF'?'box-shadow:inset 0 0 0 1px var(--line)':''))+'">'+esc(t.sym||t.code)+'</span>';
   const dis=ks.length?'':'disabled';
   const panel=canEdit()?
     '<section class="pane"><div class="pane-h"><h2>Set status</h2><button class="link" data-a="clear">Clear</button></div>'+
@@ -544,7 +543,7 @@ function vCal(){
       '<div class="keys">'+D.types.filter(t=>!t.system).map(t=>'<button class="kb" data-a="apply" data-c="'+esc(t.code)+'" '+dis+' title="Press '+esc(t.key||t.code)+'">'+cap(t)+'<span>'+esc(t.label)+'</span><kbd>'+esc(t.key||t.code)+'</kbd></button>').join('')+
       '<button class="kb" data-a="apply" data-c="." '+dis+' title="Press Delete"><span class="cap" style="background:var(--empty);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)">⌫</span><span>Clear – normal day</span><kbd>Del</kbd></button></div>'+
       '<label class="chk"><input type="checkbox" data-a="priv" '+(priv?'checked':'')+'> Show sick, bereavement and family violence leave as “Private” on this screen</label></section>'+
-    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Block a whole day.</b> Click its date at the top and give it a label, such as Stocktake. It shows sideways down the day.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
+    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
   : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
     howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Read the symbols</b> using the key. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
   return '<div class="wrap"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
@@ -552,10 +551,10 @@ function vCal(){
 function vSettings(){
   const T=TT();
   const pick=(id,val,label)=>{const v=drafts[id]??val;return '<div class="pick"><input type="color" data-a="col" data-k="'+id+'" value="'+esc(val.toLowerCase())+'" aria-label="'+esc(label)+'"><input class="inp mono" data-a="hex" data-k="'+id+'" value="'+esc(v)+'" aria-label="'+esc(label)+' hex code" maxlength="7"></div>'};
-  const key=t=>'<span class="key" style="width:34px;height:30px;font-size:12px;'+symFs(t.sym||t.code)+'background:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':(t.bg.toUpperCase()==='#FFFFFF'?'box-shadow:inset 0 0 0 1px #C5CBC2':''))+'">'+esc(t.sym||t.code)+'</span>';
-  const types='<div class="card" style="overflow:hidden"><div class="ch"><h1>Leave types</h1><span class="grow"></span><button class="link" data-a="resetcols">Reset colours to defaults</button></div><div class="tbox"><table class="t" style="min-width:920px"><thead><tr>'+
-    '<th scope="col" style="width:26%">Name</th><th scope="col" style="width:10%">Symbol</th><th scope="col" style="width:8%">Key</th><th scope="col" style="width:7%">Preview</th><th scope="col" style="width:18%">Fill</th><th scope="col" style="width:18%">Text</th><th scope="col" style="width:13%">Contrast</th></tr></thead><tbody>'+
-    D.types.map(t=>{const r=ratio(t.bg,t.fg),ok=r>=4.5;return '<tr><th scope="row"><input class="inp" data-a="tlabel" data-c="'+esc(t.code)+'" value="'+esc(t.label)+'" aria-label="Name for '+esc(t.label)+'" style="width:100%"></th><td><input class="inp" data-a="tsym" data-c="'+esc(t.code)+'" value="'+esc(t.sym||t.code)+'" maxlength="4" aria-label="Symbol for '+esc(t.label)+'" style="width:72px;font-weight:700"></td><td>'+(t.system?'<span class="hint">–</span>':'<input class="inp" data-a="tkey" data-c="'+esc(t.code)+'" value="'+esc(t.key||t.code)+'" maxlength="1" aria-label="Shortcut key for '+esc(t.label)+'" style="width:44px;text-align:center;font-weight:700;text-transform:uppercase">')+'</td><td>'+key(t)+'</td><td>'+pick('t:'+t.code+':bg',t.bg,t.label+' fill')+'</td><td>'+pick('t:'+t.code+':fg',t.fg,t.label+' text')+'</td><td class="num" style="font-weight:700;color:'+(ok?'var(--ok)':'var(--bad)')+'">'+r.toFixed(1)+(ok?' · Good':' · Low')+'</td></tr>'}).join('')+
+  const key=t=>'<span class="key" style="width:34px;height:30px;font-size:12px;'+symFs(t.sym||t.code)+patCss(t)+'background-color:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':(t.bg.toUpperCase()==='#FFFFFF'?'box-shadow:inset 0 0 0 1px #C5CBC2':''))+'">'+esc(t.sym||t.code)+'</span>';
+  const types='<div class="card" style="overflow:hidden"><div class="ch"><h1>Leave types</h1><span class="grow"></span><button class="link" data-a="resetcols">Reset colours to defaults</button></div><div class="tbox"><table class="t" style="min-width:1180px"><thead><tr>'+
+    '<th scope="col" style="width:26%">Name</th><th scope="col" style="width:10%">Symbol</th><th scope="col" style="width:8%">Key</th><th scope="col" style="width:7%">Preview</th><th scope="col" style="width:15%">Fill</th><th scope="col" style="width:15%">Text</th><th scope="col" style="width:22%">Pattern</th><th scope="col" style="width:8%">Contrast</th></tr></thead><tbody>'+
+    D.types.map(t=>{const r=ratio(t.bg,t.fg),ok=r>=4.5;return '<tr><th scope="row"><input class="inp" data-a="tlabel" data-c="'+esc(t.code)+'" value="'+esc(t.label)+'" aria-label="Name for '+esc(t.label)+'" style="width:100%"></th><td><input class="inp" data-a="tsym" data-c="'+esc(t.code)+'" value="'+esc(t.sym||t.code)+'" maxlength="4" aria-label="Symbol for '+esc(t.label)+'" style="width:72px;font-weight:700"></td><td>'+(t.system?'<span class="hint">–</span>':'<input class="inp" data-a="tkey" data-c="'+esc(t.code)+'" value="'+esc(t.key||t.code)+'" maxlength="1" aria-label="Shortcut key for '+esc(t.label)+'" style="width:44px;text-align:center;font-weight:700;text-transform:uppercase">')+'</td><td>'+key(t)+'</td><td>'+pick('t:'+t.code+':bg',t.bg,t.label+' fill')+'</td><td>'+pick('t:'+t.code+':fg',t.fg,t.label+' text')+'</td><td><div class="pick"><select class="inp" data-a="tpat" data-c="'+esc(t.code)+'" aria-label="Pattern for '+esc(t.label)+'" style="width:150px">'+PATS.map(([v,l])=>'<option value="'+v+'"'+((t.pat||'none')===v?' selected':'')+'>'+l+'</option>').join('')+'</select>'+((t.pat&&t.pat!=='none')?pick('t:'+t.code+':pc',t.pc||'#C3CABD',t.label+' pattern'):'')+'</div></td><td class="num" style="font-weight:700;color:'+(ok?'var(--ok)':'var(--bad)')+'">'+r.toFixed(1)+(ok?' · Good':' · Low')+'</td></tr>'}).join('')+
     '</tbody></table></div></div>';
   const page='<div class="card" style="overflow:hidden"><div class="ch"><h2>Page colours</h2></div><table class="t"><thead><tr><th scope="col" style="width:45%">Used for</th><th scope="col" style="width:55%">Colour</th></tr></thead><tbody>'+
     UIL.map(([k,l,h])=>'<tr><th scope="row">'+esc(l)+'<div class="hint" style="font-weight:500">'+esc(h)+'</div></th><td>'+pick('u:'+k,D.ui[k],l)+'</td></tr>').join('')+'</tbody></table></div>';
@@ -570,16 +569,13 @@ function vSettings(){
   const holidays='<div class="card" style="overflow:hidden"><div class="ch"><h2>Public holidays</h2><span class="hint">Shaded on the calendar and not counted as working days</span></div><table class="t"><thead><tr><th scope="col" style="width:30%">Date</th><th scope="col" style="width:55%">Name</th><th scope="col" style="width:15%"><br></th></tr></thead><tbody>'+
     hols.map(h=>'<tr><td class="num">'+esc(fmt(h.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</td><th scope="row" style="font-weight:600">'+esc(h.name)+'</th><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="hdel" data-d="'+h.date+'">Remove</button></td></tr>').join('')+
     '</tbody></table><form class="cb" id="addhol" style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)"><input class="inp" id="nhd" type="date" aria-label="Holiday date" required><input class="inp" id="nhn" placeholder="Holiday name" aria-label="Holiday name" style="flex:1 1 180px" required><button class="btn p" type="submit">Add holiday</button></form></div>';
-  const bl=[...(D.blocks||[])].sort((a,b)=>a.date<b.date?-1:1);
-  const blocks='<div class="card" style="overflow:hidden"><div class="ch"><h2>Blocked days</h2><span class="hint">Click a date on the calendar to block it. Public holidays show automatically</span></div>'+(bl.length?'<table class="t"><thead><tr><th scope="col" style="width:30%">Date</th><th scope="col" style="width:40%">Label</th><th scope="col" style="width:15%">Site closed</th><th scope="col" style="width:15%"><br></th></tr></thead><tbody>'+
-    bl.map(b=>'<tr><td class="num">'+esc(fmt(b.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</td><th scope="row" style="font-weight:600">'+esc(b.label)+'</th><td>'+(b.closed?'Yes':'No')+'</td><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="bdel" data-d="'+b.date+'">Unblock</button></td></tr>').join('')+'</tbody></table>':'<div class="empty" style="padding:16px 20px">No blocked days yet.</div>')+'</div>';
   const pv='height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border-radius:4px;';
   const prev='<section class="doc"><h2>Preview</h2><div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:var(--surface);padding:6px;border:1px solid var(--line);border-radius:8px">'+
-    D.types.map(t=>'<div style="'+pv+symFs(t.sym||t.code)+'background:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':'')+'">'+esc(t.sym||t.code)+'</div>').join('')+
+    D.types.map(t=>'<div style="'+pv+symFs(t.sym||t.code)+patCss(t)+'background-color:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':'')+'">'+esc(t.sym||t.code)+'</div>').join('')+
     '<div style="'+pv+'background:var(--empty)"></div><div style="'+pv+'background:var(--shade)"></div><div style="'+pv+'background:'+T.A.bg+';color:'+T.A.fg+';box-shadow:inset 0 0 0 2px var(--sel),inset 0 0 0 4px #fff">A</div></div>'+
     '<div class="hint" style="margin-top:10px">Every leave type, a weekend and a selected day, as they look on the calendar.</div></div></section>';
-  const how=howCard(['<b>Change a colour.</b> Click a swatch to pick one, or type a hex code such as #F2C230.','<b>Rename a leave type</b> by editing its name or symbol, e.g. LWOP for unpaid leave (up to 4 characters). Key is the letter you press on the calendar to set it. Leave already in the calendar keeps its type.','<b>Watch contrast.</b> “Low” means the letter is hard to read on that fill. Aim for 4.5 or higher.','<b>Add or remove staff</b> and teams below. Untick “Show” to hide someone without losing their leave.','<b>Everything saves as you go.</b> “Reset colours” puts back the house colours.'],'Sick, bereavement and family violence leave always show as “Private” to people with a view code.');
-  return '<div class="wrap"><div class="main">'+types+page+staff+teams+holidays+blocks+'</div><aside class="rail">'+prev+how+'</aside></div>';
+  const how=howCard(['<b>Change a colour.</b> Click a swatch to pick one, or type a hex code such as #F2C230.','<b>Add a pattern</b> to any leave type, such as diagonal stripes, and pick the pattern’s colour. Public holiday (PH) fills automatically on the dates under Public holidays.','<b>Rename a leave type</b> by editing its name or symbol, e.g. LWOP for unpaid leave (up to 4 characters). Key is the letter you press on the calendar to set it. Leave already in the calendar keeps its type.','<b>Watch contrast.</b> “Low” means the letter is hard to read on that fill. Aim for 4.5 or higher.','<b>Add or remove staff</b> and teams below. Untick “Show” to hide someone without losing their leave.','<b>Everything saves as you go.</b> “Reset colours” puts back the house colours.'],'Sick, bereavement and family violence leave always show as “Private” to people with a view code.');
+  return '<div class="wrap"><div class="main">'+types+page+staff+teams+holidays+'</div><aside class="rail">'+prev+how+'</aside></div>';
 }
 
 /* ---------- events ---------- */
@@ -596,7 +592,6 @@ document.addEventListener('click',e=>{
   else if(a==='csv')exportCsv();
   else if(a==='undo')undo();
   else if(!canEdit())return;
-  else if(a==='blockday')blockDialog(el.dataset.d);
   else if(a==='pick'){const sid=el.dataset.s;sel.keys=new Set(VD.filter(d=>!nonwork(d)).map(d=>sid+'|'+d));sel.anchor={sid,date:VD[0]};render()}
   else if(a==='cell'){if(justDragged)return;tap(el.dataset.s,el.dataset.d,e)}
   else if(a==='clear'){sel={keys:new Set(),anchor:null};render()}
@@ -604,24 +599,8 @@ document.addEventListener('click',e=>{
   else if(a==='resetcols'){ask('Put back the default colours for every leave type and the page?','Reset colours',()=>{snapshot();D.types.forEach(t=>{const d=TYPES0.find(x=>x.code===t.code);if(d){t.bg=d.bg;t.fg=d.fg}});D.ui={...UI0};drafts={};applyTheme();save();render()})}
   else if(a==='sdel'){const s=D.staff.find(x=>x.id===el.dataset.s);ask('Remove '+s.name+' and all their leave? Untick “Show” instead to keep their leave.','Remove',()=>{snapshot();D.staff=D.staff.filter(x=>x!==s);delete D.leave[s.id];save();render()})}
   else if(a==='tdel'){snapshot();D.teams=D.teams.filter(t=>t.id!==el.dataset.t);save();render()}
-  else if(a==='bdel'){snapshot();D.blocks=D.blocks.filter(x=>x.date!==el.dataset.d);save();render()}
   else if(a==='hdel'){snapshot();D.holidays=D.holidays.filter(h=>h.date!==el.dataset.d);save();render()}
 });
-function blockDialog(day){
-  const b=(D.blocks||[]).find(x=>x.date===day),h=isHol(day);
-  const w=document.createElement('div');w.className='modal';
-  w.innerHTML='<form class="card" role="dialog" aria-modal="true" aria-label="Block a day"><div class="cb" style="display:flex;flex-direction:column;gap:14px">'+
-    '<div><div style="font-size:12px;font-weight:600;color:var(--ink2)">'+esc(fmt(day,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</div><h2 style="font-size:20px;margin-top:2px">'+(b?'Blocked day':'Block this day')+'</h2></div>'+
-    (h&&!b?'<p style="margin:0;color:var(--ink2);font-size:13px">This is a public holiday ('+esc(h.name)+'), so it already shows as blocked. Add your own label to show something else.</p>':'')+
-    '<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--ink2)">Label, shown sideways down the day<input class="inp" name="l" maxlength="40" required value="'+esc(b?b.label:'')+'" placeholder="e.g. Stocktake" style="height:40px;font-size:15px"></label>'+
-    '<label class="chk"><input type="checkbox" name="c" '+(!b||b.closed?'checked':'')+'> Site closed: don’t count it as a working day</label>'+
-    '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">'+(b?'<button type="button" class="btn" data-m="del" style="margin-right:auto;color:var(--bad)">Unblock</button>':'')+'<button type="button" class="btn" data-m="no">Cancel</button><button type="submit" class="btn p">'+(b?'Save':'Block day')+'</button></div></div></form>';
-  const close=()=>{w.remove();document.removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};
-  const f=w.querySelector('form');
-  f.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();const l=f.l.value.trim();if(!l)return;snapshot();D.blocks=(D.blocks||[]).filter(x=>x.date!==day);D.blocks.push({date:day,label:l,closed:f.c.checked});close();save();render()});
-  w.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(e.target===w||t&&t.dataset.m==='no')close();else if(t&&t.dataset.m==='del'){snapshot();D.blocks=D.blocks.filter(x=>x.date!==day);close();save();render()}});
-  document.addEventListener('keydown',k);document.body.appendChild(w);f.l.focus();
-}
 function ask(msg,yes,fn){
   const w=document.createElement('div');w.className='modal';
   w.innerHTML='<div class="card" role="dialog" aria-modal="true" aria-label="Confirm"><div class="cb"><p style="margin:0 0 16px;font-size:15px;font-weight:600">'+esc(msg)+'</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-m="no">Cancel</button><button class="btn p" data-m="yes">'+esc(yes)+'</button></div></div></div>';
@@ -634,6 +613,7 @@ document.addEventListener('change',e=>{
   if(a==='jump'){if(el.value){start=mondayOf(el.value);render()}return}
   if(a==='priv'){priv=el.checked;try{localStorage.setItem(LSP,priv?'1':'0')}catch(x){}render();return}
   if(!canEdit())return;
+  if(a==='tpat'){const t=D.types.find(x=>x.code===el.dataset.c);snapshot();t.pat=el.value;if(t.pat!=='none'&&!t.pc)t.pc='#C3CABD';save();render();return}
   if(a==='tsym'){const t=D.types.find(x=>x.code===el.dataset.c);const v=el.value.trim();if(!v){el.value=t.sym||t.code;return}if(v!==(t.sym||t.code)){snapshot();t.sym=v;save();render()}return}
   if(a==='tkey'){const t=D.types.find(x=>x.code===el.dataset.c);const v=el.value.trim().toUpperCase();
     if(!v){el.value=t.key||t.code;return}

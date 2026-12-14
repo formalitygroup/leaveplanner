@@ -12,7 +12,7 @@ colors:
   line: "#D8DDD7"         # borders, dividers (template rule)
   line-2: "#E9ECE7"       # inner cell dividers
   header-row: "#F8F9F6"   # table header background
-  shade: "#E3E6DF"        # day-off tiles (weekends, public holidays, blocked days)
+  shade: "#E3E6DF"        # weekend tiles
   tile: "#F2F4EF"         # empty working-day tile in day grids
   hover: "#F6F8F3"
   selected: "#EFF5E8"
@@ -123,8 +123,11 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
   its own colour with its symbol centred (11px/700; symbols up to 4 characters shrink to fit).
 - Every tile behaves like a button: hover draws a 1.5px ink-3 inset outline, selection a 2px
   `green-text` inset outline with a white inner ring.
-- A whole blocked day (public holiday, stocktake, close-down) is one tall `shade` tile spanning all
-  rows, with its label set sideways (rotated 90° left, reading bottom to top) and centred.
+- Public holidays are a value like any leave type: symbol PH, a pale grey tile with diagonal stripes,
+  filled automatically for everyone on the public-holiday dates.
+- Any value may carry a pattern (diagonal either way, horizontal, vertical, cross-hatch, dots, grid)
+  in its own pattern colour, on top of its fill. Patterns are thin (1.5 to 2px lines every 7px) so
+  the symbol stays readable.
 - Today is marked in the date header only: `green-text` date with a 2px underline.
 - Weeks are separated by space only: a 9px extra gap before each Monday. No lines, no week shading,
   no alternating colours.
