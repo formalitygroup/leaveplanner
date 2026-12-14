@@ -131,6 +131,11 @@ td.nw .cell{background:var(--shade)}
 .g tr.cover .nm small{display:block;font-size:11px;color:var(--ink3);font-weight:500}
 .g tr.cover td span{display:block;font-size:13.5px;font-weight:700;text-align:center;padding-bottom:4px}
 .g tr.cover td.low span{color:var(--bad)}
+.g .wk{position:relative}
+.g .wk::before{content:"";position:absolute;left:-2px;top:-3px;bottom:-3px;width:1px;background:var(--line);pointer-events:none}
+.g thead th.wk::before{top:12px}
+.g thead th.hl{background:var(--selected)}
+.g thead th.hl .dw,.g thead th.hl .dn{color:var(--link)}
 .ring{position:relative;width:min(var(--tile,32px),46px);aspect-ratio:1/1;margin:3px auto}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke:var(--line2);stroke-width:3.6}
@@ -491,13 +496,13 @@ function vCal(){
     '<span'+(tbc.size?' class="warn"':'')+'><b class="num">'+tbc.size+'</b> to confirm in view</span>'+
     (nextHol?'<span>Next public holiday <b>'+esc(nextHol.name.replace(/ \(observed\)/,''))+'</b>, '+esc(fmt(nextHol.date))+'</span>':'')+'</div>';
   const head='<tr class="dates"><th class="nm" scope="col" style="width:'+G.nameW+'px">Staff</th>'+days.map(x=>{const d=parse(x),nw=nonwork(x);
-    const bk=blockOf(x);return '<th scope="col" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(canEdit()?'clk':'')+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc((bk?bk.label+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(canEdit()?' · click to block or unblock this day':''))+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div></th>'}).join('')+'</tr>';
+    const bk=blockOf(x),wk=(d.getDay()===1&&x!==days[0]);return '<th scope="col" data-day="'+x+'" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(wk?'wk ':'')+(canEdit()?'clk':'')+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc((bk?bk.label+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(canEdit()?' · click to block or unblock this day':''))+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div></th>'}).join('')+'</tr>';
   const cover=D.teams.map(team=>{const ppl=D.staff.filter(s=>s.active&&s.team===team.id);if(!ppl.length||(teamF!=='all'&&teamF!==team.id))return'';
     const min=+team.min||0;
-    return '<tr class="cover"><th class="nm" scope="row">'+esc(team.name)+' in'+(min?'<small>min '+min+'</small>':'')+'</th>'+days.map(x=>{if(nonwork(x))return '<td class="nw"></td>';
+    return '<tr class="cover"><th class="nm" scope="row">'+esc(team.name)+' in'+(min?'<small>min '+min+'</small>':'')+'</th>'+days.map(x=>{const wc=(parse(x).getDay()===1&&x!==days[0])?' wk':'';if(nonwork(x))return '<td class="nw'+wc+'"></td>';
       const n=ppl.filter(s=>!off(s.id,x)).length,goal=min||ppl.length,f=Math.min(1,n/goal);
       const st=n===0?'none':f>=1?'ok':f>=.5?'mid':'bad';
-      return '<td title="'+esc(team.name+': '+n+' of '+ppl.length+' in'+(min?' · minimum '+min:''))+'"><div class="ring '+st+'"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/>'+(n?'<circle class="arc" cx="18" cy="18" r="15.5" stroke-dasharray="'+(f*97.39).toFixed(1)+' 97.39"/>':'')+'</svg><b class="num">'+n+'</b></div></td>'}).join('')+'</tr>'}).join('');
+      return '<td class="'+wc+'" title="'+esc(team.name+': '+n+' of '+ppl.length+' in'+(min?' · minimum '+min:''))+'"><div class="ring '+st+'"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/>'+(n?'<circle class="arc" cx="18" cy="18" r="15.5" stroke-dasharray="'+(f*97.39).toFixed(1)+' 97.39"/>':'')+'</svg><b class="num">'+n+'</b></div></td>'}).join('')+'</tr>'}).join('');
   const rowsOut=[];
   D.teams.forEach(team=>{const ppl=active.filter(s=>s.team===team.id);if(!ppl.length)return;
     rowsOut.push({grp:team,n:ppl.length});ppl.forEach(p=>rowsOut.push({p}));});
@@ -506,7 +511,7 @@ function vCal(){
   const selSids=new Set([...sel.keys].map(k=>k.split('|')[0]));
   let body='';
   rowsOut.forEach((r,ri)=>{
-    const tdFor=(x,k,inner,cls)=>{const b=blk[k];if(b){if(ri>0)return'';return '<td class="blk" rowspan="'+nRows+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc(b.label+(b.hol?' (public holiday)':''))+'"><span class="vt">'+esc(b.label)+'</span></td>'}return '<td class="'+cls+'">'+inner+'</td>'};
+    const tdFor=(x,k,inner,cls)=>{const b=blk[k];const wc=(parse(x).getDay()===1&&k>0)?' wk':'';cls=(cls||'')+wc;if(b){if(ri>0)return'';return '<td class="blk'+wc+'" rowspan="'+nRows+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc(b.label+(b.hol?' (public holiday)':''))+'"><span class="vt">'+esc(b.label)+'</span></td>'}return '<td class="'+cls+'">'+inner+'</td>'};
     if(r.grp){body+='<tr class="grp"><th class="nm" scope="row">'+esc(r.grp.name)+'<small>'+r.n+'</small></th>'+days.map((x,k)=>tdFor(x,k,'','')).join('')+'</tr>';return}
     const s=r.p,on=selSids.has(s.id);
     body+='<tr class="'+(on?'on':'')+'"><th class="nm" scope="row" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x]);const nw=nonwork(x);
@@ -676,6 +681,10 @@ document.addEventListener('keydown',e=>{
   if(t){e.preventDefault();apply(t.code);toast(t.label)}
 });
 let rzt=0,lastW=innerWidth;addEventListener('resize',()=>{clearTimeout(rzt);rzt=setTimeout(()=>{if(Math.abs(innerWidth-lastW)<8)return;lastW=innerWidth;if(ROLE&&view==='cal')render()},120)});
+let hlDay=null;
+document.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.cell,.g td.blk');const d=c?(c.dataset.d||null):null;if(d===hlDay)return;
+  if(hlDay){const o=document.querySelector('.g thead th[data-day="'+hlDay+'"]');if(o)o.classList.remove('hl')}
+  hlDay=d;if(d){const n=document.querySelector('.g thead th[data-day="'+d+'"]');if(n)n.classList.add('hl')}});
 /* drag to select a block of days across people */
 document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.cell');if(!c||!canEdit()||e.pointerType!=='mouse'||e.button!==0||e.shiftKey||e.ctrlKey||e.metaKey)return;drag={sid:c.dataset.s,date:c.dataset.d,cur:null};dragged=false;e.preventDefault()});
 document.addEventListener('pointermove',e=>{if(!drag)return;if(!(e.buttons&1)){drag=null;return}

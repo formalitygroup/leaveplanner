@@ -126,6 +126,9 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
 - A whole blocked day (public holiday, stocktake, close-down) is one tall `shade` tile spanning all
   rows, with its label set sideways (rotated 90° left, reading bottom to top) and centred.
 - Today is marked in the date header only: `green-text` date with a 2px underline.
+- Weeks are framed by a single 1px `line` rule between Sunday and Monday, running from the dates
+  through the cover rings and tiles. No other gridlines.
+- Hovering a tile highlights its date in the header (`selected` fill, `green-text` text).
 - Section rows (teams) have no tiles: just the bold name and count, with space above.
 - Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,
   max 46px; number about 36% of it, 700 weight, ink). The ring fills against the target (the team's
