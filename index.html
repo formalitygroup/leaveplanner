@@ -122,6 +122,13 @@ td.nw .cell{background:var(--shade)}
 .ro .cell:hover{filter:none}
 .empty{padding:28px 20px;color:var(--ink2)}
 
+.g td.blk{background:var(--shade);text-align:center;vertical-align:middle;padding:10px 0;cursor:default}
+.g td.blk[data-a]{cursor:pointer}
+.g td.blk[data-a]:hover{background:color-mix(in srgb,var(--shade) 80%,var(--ink) 6%)}
+.vt{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:.02em;white-space:nowrap}
+.g thead th.clk{cursor:pointer}
+.g thead th.clk:hover .dn{text-decoration:underline}
+
 /* side panel */
 .types{display:flex;flex-direction:column;gap:6px}
 .type{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;text-align:left}
@@ -309,7 +316,7 @@ function migrate(d){
   if(!d.pma){d.ui={...UI0};d.types.forEach(t=>{const x=TYPES0.find(y=>y.code===t.code);if(x){t.bg=x.bg;t.fg=x.fg}});d.pma=1}
   d.types.forEach(t=>{if(!t.sym)t.sym=t.code==='X'?'PVT':t.code;if(!t.key&&!t.system)t.key=t.code});
   if((d.pma||0)<2){if(d.ui)d.ui.today=UI0.today;d.pma=2}
-  d.ui={...UI0,...(d.ui||{})};d.leave=d.leave||{};d.holidays=d.holidays||[];d.teams=d.teams||[];d.staff=d.staff||[];
+  d.ui={...UI0,...(d.ui||{})};d.leave=d.leave||{};d.blocks=d.blocks||[];d.holidays=d.holidays||[];d.teams=d.teams||[];d.staff=d.staff||[];
   return d;
 }
 
@@ -321,7 +328,8 @@ const TT=()=>{const m={};D.types.forEach(t=>m[t.code]=t);return m};
 const sym=c=>{const t=D.types.find(x=>x.code===c);return t?(t.sym||t.code):c};
 const symFs=v=>{const n=String(v).length;return n<=1?'':n===2?'font-size:10.5px;':n===3?'font-size:9.5px;letter-spacing:-.02em;':'font-size:8.5px;letter-spacing:-.03em;'};
 const isHol=s=>D.holidays.find(h=>h.date===s);
-const nonwork=s=>{const w=parse(s).getDay();return w===0||w===6||!!isHol(s)};
+const blockOf=s=>{const b=(D.blocks||[]).find(x=>x.date===s);if(b)return b;const h=isHol(s);return h?{date:s,label:h.name,closed:true,hol:true}:null};
+const nonwork=s=>{const w=parse(s).getDay();if(w===0||w===6||isHol(s))return true;const b=(D.blocks||[]).find(x=>x.date===s);return !!(b&&b.closed)};
 const span=()=>innerWidth<700?7:weeks*7;
 const canEdit=()=>ROLE==='edit';
 
@@ -400,7 +408,7 @@ function exportCsv(){
   const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const rows=[['Name','Team',...list.map(x=>fmt(x,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))].map(q).join(',')];
   D.staff.filter(s=>s.active).forEach(s=>{const team=(D.teams.find(t=>t.id===s.team)||{}).name||'';
-    rows.push([s.name,team,...list.map(x=>{const c=(D.leave[s.id]||{})[x];return c?(T[c]?T[c].label:c):(isHol(x)?isHol(x).name:'')})].map(q).join(','))});
+    rows.push([s.name,team,...list.map(x=>{const c=(D.leave[s.id]||{})[x];const bk=blockOf(x);return c?(T[c]?T[c].label:c):(bk?bk.label:'')})].map(q).join(','))});
   rows.push('');rows.push(q('Key')+','+D.types.filter(t=>!t.system).map(t=>q((t.sym||t.code)+' = '+t.label)).join(','));
   const b=new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv'});const a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download='Leave planner '+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -470,18 +478,24 @@ function vCal(){
     (nextHol?'<span>Next public holiday <b>'+esc(nextHol.name.replace(/ \(observed\)/,''))+'</b>, '+esc(fmt(nextHol.date))+'</span>':'')+'</div>';
   const nameW=N===7?'130px':'200px';
   const head='<tr class="dates"><th class="nm" scope="col" style="width:'+nameW+'">Staff</th>'+days.map(x=>{const d=parse(x),nw=nonwork(x),h=isHol(x);
-    return '<th scope="col" class="'+(nw?'nw ':'')+(x===td?'td':'')+'" title="'+esc(h?h.name:fmt(x,{weekday:'long',day:'numeric',month:'long'}))+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div></th>'}).join('')+'</tr>';
+    const bk=blockOf(x);return '<th scope="col" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(canEdit()?'clk':'')+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc((bk?bk.label+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(canEdit()?' · click to block or unblock this day':''))+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div></th>'}).join('')+'</tr>';
   const cover=D.teams.map(team=>{const ppl=D.staff.filter(s=>s.active&&s.team===team.id);if(!ppl.length||(teamF!=='all'&&teamF!==team.id))return'';
     const min=+team.min||0;
     return '<tr class="cover"><th class="nm" scope="row">'+esc(team.name)+' in'+(min?'<small>min '+min+'</small>':'')+'</th>'+days.map(x=>{if(nonwork(x))return '<td class="nw"></td>';
       const n=ppl.filter(s=>!off(s.id,x)).length,low=min&&n<min;
       return '<td class="'+(low?'low':'')+'" title="'+esc(team.name+': '+n+' of '+ppl.length+' in'+(low?', below the minimum of '+min:''))+'"><div class="cv"><i style="width:'+Math.round(n/ppl.length*100)+'%"></i></div><span class="num">'+n+'</span></td>'}).join('')+'</tr>'}).join('');
-  let body='';
+  const rowsOut=[];
   D.teams.forEach(team=>{const ppl=active.filter(s=>s.team===team.id);if(!ppl.length)return;
-    body+='<tr class="grp"><th class="nm" scope="row">'+esc(team.name)+'<small>'+ppl.length+'</small></th>'+days.map(x=>'<td'+(nonwork(x)?' class="nw"':'')+'></td>').join('')+'</tr>';
-    ppl.forEach(s=>{const on=sel.sid===s.id;
-      body+='<tr class="'+(on?'on':'')+'"><th class="nm" scope="row" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</th>'+days.map(x=>{const c=shown((D.leave[s.id]||{})[x]);const nw=nonwork(x);
-        return '<td class="'+(nw?'nw ':'')+(x===td?'tdc':'')+'"><button class="cell" data-a="cell" data-s="'+s.id+'" data-d="'+x+'" aria-label="'+esc(s.name+', '+fmt(x)+(c&&T[c]?', '+T[c].label:''))+'" style="'+cellStyle(c,x,on&&sel.days.includes(x),T)+(c?symFs(sym(c)):'')+'">'+(c?esc(sym(c)):'')+'</button></td>'}).join('')+'</tr>'});});
+    rowsOut.push({grp:team,n:ppl.length});ppl.forEach(p=>rowsOut.push({p}));});
+  const nRows=rowsOut.length,blk=days.map(blockOf);
+  let body='';
+  rowsOut.forEach((r,ri)=>{
+    const tdFor=(x,k,inner,cls)=>{const b=blk[k];if(b){if(ri>0)return'';return '<td class="blk" rowspan="'+nRows+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc(b.label+(b.hol?' (public holiday)':''))+'"><span class="vt">'+esc(b.label)+'</span></td>'}return '<td class="'+cls+'">'+inner+'</td>'};
+    if(r.grp){body+='<tr class="grp"><th class="nm" scope="row">'+esc(r.grp.name)+'<small>'+r.n+'</small></th>'+days.map((x,k)=>tdFor(x,k,'',nonwork(x)?'nw':'')).join('')+'</tr>';return}
+    const s=r.p,on=sel.sid===s.id;
+    body+='<tr class="'+(on?'on':'')+'"><th class="nm" scope="row" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x]);const nw=nonwork(x);
+      return tdFor(x,k,'<button class="cell" data-a="cell" data-s="'+s.id+'" data-d="'+x+'" aria-label="'+esc(s.name+', '+fmt(x)+(c&&T[c]?', '+T[c].label:''))+'" style="'+cellStyle(c,x,on&&sel.days.includes(x),T)+(c?symFs(sym(c)):'')+'">'+(c?esc(sym(c)):'')+'</button>',(nw?'nw ':'')+(x===td?'tdc':''))}).join('')+'</tr>';
+  });
   const rangeLbl=fmt(days[0],{day:'numeric',month:'short'})+' – '+fmt(days[N-1],{day:'numeric',month:'short',year:'numeric'});
   const tabs=(name,list,cur,a)=>'<div class="tabs" role="group" aria-label="'+name+'">'+list.map(([v,l])=>'<button data-a="'+a+'" data-n="'+v+'" class="'+(cur===v?'on':'')+'" aria-pressed="'+(cur===v)+'">'+l+'</button>').join('')+'</div>';
   const grid='<section class="sheet">'+
@@ -504,7 +518,7 @@ function vCal(){
       '<button class="kb" data-a="apply" data-c="." '+dis+' title="Press Delete"><span class="cap" style="background:var(--empty);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)">⌫</span><span>Clear – normal day</span></button></div>'+
       '<p class="tip">With days selected, press a type’s key to set it (hover to see it), Delete to clear, Esc to deselect.</p>'+
       '<label class="chk"><input type="checkbox" data-a="priv" '+(priv?'checked':'')+'> Show sick, bereavement and family violence leave as “Private” on this screen</label></section>'+
-    howCard(['<b>Select days.</b> Click a cell in someone’s row. Shift-click another cell in the same row to take in every working day between.','<b>Set the status.</b> Press its key (shown on hover), or pick it above. The calendar and cover counts change straight away.','<b>Check cover.</b> The bars under the dates show how many of each team are in. Red means below the team’s minimum, set in Settings.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'Shaded columns are weekends and public holidays. Hover a date for the holiday name.')
+    howCard(['<b>Select days.</b> Click a cell in someone’s row. Shift-click another cell in the same row to take in every working day between.','<b>Set the status.</b> Press its key (shown on hover), or pick it above. The calendar and cover counts change straight away.','<b>Check cover.</b> The bars under the dates show how many of each team are in. Red means below the team’s minimum, set in Settings.','<b>Block a whole day.</b> Click its date at the top. Give it a label, such as Stocktake, and it shows sideways down the day. Click it again to change or unblock it.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'Shaded columns are weekends and public holidays. Hover a date for the holiday name.')
   : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
     howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Read the letters</b> using the key. “P” is private leave: the reason isn’t shown.','<b>Check cover</b> in the bars under the dates, which count how many of each team are in.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
   return '<div class="wrap"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
@@ -530,13 +544,16 @@ function vSettings(){
   const holidays='<div class="card" style="overflow:hidden"><div class="ch"><h2>Public holidays</h2><span class="hint">Shaded on the calendar and not counted as working days</span></div><table class="t"><thead><tr><th scope="col" style="width:30%">Date</th><th scope="col" style="width:55%">Name</th><th scope="col" style="width:15%"><br></th></tr></thead><tbody>'+
     hols.map(h=>'<tr><td class="num">'+esc(fmt(h.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</td><th scope="row" style="font-weight:600">'+esc(h.name)+'</th><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="hdel" data-d="'+h.date+'">Remove</button></td></tr>').join('')+
     '</tbody></table><form class="cb" id="addhol" style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)"><input class="inp" id="nhd" type="date" aria-label="Holiday date" required><input class="inp" id="nhn" placeholder="Holiday name" aria-label="Holiday name" style="flex:1 1 180px" required><button class="btn p" type="submit">Add holiday</button></form></div>';
+  const bl=[...(D.blocks||[])].sort((a,b)=>a.date<b.date?-1:1);
+  const blocks='<div class="card" style="overflow:hidden"><div class="ch"><h2>Blocked days</h2><span class="hint">Click a date on the calendar to block it. Public holidays show automatically</span></div>'+(bl.length?'<table class="t"><thead><tr><th scope="col" style="width:30%">Date</th><th scope="col" style="width:40%">Label</th><th scope="col" style="width:15%">Site closed</th><th scope="col" style="width:15%"><br></th></tr></thead><tbody>'+
+    bl.map(b=>'<tr><td class="num">'+esc(fmt(b.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</td><th scope="row" style="font-weight:600">'+esc(b.label)+'</th><td>'+(b.closed?'Yes':'No')+'</td><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="bdel" data-d="'+b.date+'">Unblock</button></td></tr>').join('')+'</tbody></table>':'<div class="empty" style="padding:16px 20px">No blocked days yet.</div>')+'</div>';
   const pv='height:34px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);';
   const prev='<section class="doc"><h2>Preview</h2><div><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line2);border-radius:8px;overflow:hidden">'+
     D.types.map(t=>'<div style="'+pv+symFs(t.sym||t.code)+'background:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':'')+'">'+esc(t.sym||t.code)+'</div>').join('')+
     '<div style="'+pv+'background:var(--shade)"></div><div style="'+pv+'background:'+T.A.bg+';color:'+T.A.fg+';box-shadow:inset 0 0 0 2px var(--sel),inset 0 0 0 4px #fff">A</div></div>'+
     '<div class="hint" style="margin-top:10px">Every leave type, a weekend and a selected day, as they look on the calendar.</div></div></section>';
   const how=howCard(['<b>Change a colour.</b> Click a swatch to pick one, or type a hex code such as #F2C230.','<b>Rename a leave type</b> by editing its name or symbol, e.g. LWOP for unpaid leave (up to 4 characters). Key is the letter you press on the calendar to set it. Leave already in the calendar keeps its type.','<b>Watch contrast.</b> “Low” means the letter is hard to read on that fill. Aim for 4.5 or higher.','<b>Add or remove staff</b> and teams below. Untick “Show” to hide someone without losing their leave.','<b>Everything saves as you go.</b> “Reset colours” puts back the house colours.'],'Sick, bereavement and family violence leave always show as “Private” to people with a view code.');
-  return '<div class="wrap"><div class="main">'+types+page+staff+teams+holidays+'</div><aside class="rail">'+prev+how+'</aside></div>';
+  return '<div class="wrap"><div class="main">'+types+page+staff+teams+holidays+blocks+'</div><aside class="rail">'+prev+how+'</aside></div>';
 }
 
 /* ---------- events ---------- */
@@ -553,6 +570,7 @@ document.addEventListener('click',e=>{
   else if(a==='csv')exportCsv();
   else if(a==='undo')undo();
   else if(!canEdit())return;
+  else if(a==='blockday')blockDialog(el.dataset.d);
   else if(a==='pick'){sel={sid:el.dataset.s,days:[],anchor:null};render()}
   else if(a==='cell')tap(el.dataset.s,el.dataset.d,e.shiftKey);
   else if(a==='clear'){sel={sid:null,days:[],anchor:null};render()}
@@ -560,8 +578,24 @@ document.addEventListener('click',e=>{
   else if(a==='resetcols'){ask('Put back the default colours for every leave type and the page?','Reset colours',()=>{snapshot();D.types.forEach(t=>{const d=TYPES0.find(x=>x.code===t.code);if(d){t.bg=d.bg;t.fg=d.fg}});D.ui={...UI0};drafts={};applyTheme();save();render()})}
   else if(a==='sdel'){const s=D.staff.find(x=>x.id===el.dataset.s);ask('Remove '+s.name+' and all their leave? Untick “Show” instead to keep their leave.','Remove',()=>{snapshot();D.staff=D.staff.filter(x=>x!==s);delete D.leave[s.id];save();render()})}
   else if(a==='tdel'){snapshot();D.teams=D.teams.filter(t=>t.id!==el.dataset.t);save();render()}
+  else if(a==='bdel'){snapshot();D.blocks=D.blocks.filter(x=>x.date!==el.dataset.d);save();render()}
   else if(a==='hdel'){snapshot();D.holidays=D.holidays.filter(h=>h.date!==el.dataset.d);save();render()}
 });
+function blockDialog(day){
+  const b=(D.blocks||[]).find(x=>x.date===day),h=isHol(day);
+  const w=document.createElement('div');w.className='modal';
+  w.innerHTML='<form class="card" role="dialog" aria-modal="true" aria-label="Block a day"><div class="cb" style="display:flex;flex-direction:column;gap:14px">'+
+    '<div><div style="font-size:12px;font-weight:600;color:var(--ink2)">'+esc(fmt(day,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</div><h2 style="font-size:20px;margin-top:2px">'+(b?'Blocked day':'Block this day')+'</h2></div>'+
+    (h&&!b?'<p style="margin:0;color:var(--ink2);font-size:13px">This is a public holiday ('+esc(h.name)+'), so it already shows as blocked. Add your own label to show something else.</p>':'')+
+    '<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--ink2)">Label, shown sideways down the day<input class="inp" name="l" maxlength="40" required value="'+esc(b?b.label:'')+'" placeholder="e.g. Stocktake" style="height:40px;font-size:15px"></label>'+
+    '<label class="chk"><input type="checkbox" name="c" '+(!b||b.closed?'checked':'')+'> Site closed: don’t count it as a working day</label>'+
+    '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">'+(b?'<button type="button" class="btn" data-m="del" style="margin-right:auto;color:var(--bad)">Unblock</button>':'')+'<button type="button" class="btn" data-m="no">Cancel</button><button type="submit" class="btn p">'+(b?'Save':'Block day')+'</button></div></div></form>';
+  const close=()=>{w.remove();document.removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};
+  const f=w.querySelector('form');
+  f.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();const l=f.l.value.trim();if(!l)return;snapshot();D.blocks=(D.blocks||[]).filter(x=>x.date!==day);D.blocks.push({date:day,label:l,closed:f.c.checked});close();save();render()});
+  w.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(e.target===w||t&&t.dataset.m==='no')close();else if(t&&t.dataset.m==='del'){snapshot();D.blocks=D.blocks.filter(x=>x.date!==day);close();save();render()}});
+  document.addEventListener('keydown',k);document.body.appendChild(w);f.l.focus();
+}
 function ask(msg,yes,fn){
   const w=document.createElement('div');w.className='modal';
   w.innerHTML='<div class="card" role="dialog" aria-modal="true" aria-label="Confirm"><div class="cb"><p style="margin:0 0 16px;font-size:15px;font-weight:600">'+esc(msg)+'</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-m="no">Cancel</button><button class="btn p" data-m="yes">'+esc(yes)+'</button></div></div></div>';
