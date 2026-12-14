@@ -124,7 +124,10 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
   rows, with its label set sideways (rotated 90° left, reading bottom to top) and centred.
 - Today is marked in the date header only: `green-text` date with a 2px underline.
 - Section rows (teams) have no tiles: just the bold name and count, with space above.
-- Day-level counts (cover) sit under the dates as plain numbers with a 3px bar, red below minimum.
+- Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,
+  max 46px; number about 36% of it, 700 weight, ink). The ring fills against the target (the team's
+  minimum if set, otherwise its headcount): `success` when met, `warning` from half up, `danger` under
+  half. Zero shows an empty grey ring with an ink-3 number.
 
 ## Controls
 
