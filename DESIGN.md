@@ -1,0 +1,121 @@
+---
+name: PMA Internal Tools
+version: 2.0
+source: PMA Global document templates (colours from the logo, DM Sans) with the Landed desktop layout, Dec 2026
+direction: technical
+colors:
+  ink: "#231F20"          # logo wordmark: headings, primary text
+  ink-2: "#5C6770"        # logo globe grey: secondary text, table headers, labels
+  ink-3: "#687076"        # hints, metadata, weekend dates (passes 4.5:1 on page and surface)
+  page: "#F4F5F1"         # app background (template paper)
+  surface: "#FFFFFF"      # data sheets, tables, inputs
+  line: "#D8DDD7"         # borders, dividers (template rule)
+  line-2: "#E9ECE7"       # inner cell dividers
+  header-row: "#F8F9F6"   # table header background
+  shade: "#ECEEE9"        # weekends, closed days, inactive columns
+  hover: "#F6F8F3"
+  selected: "#EFF5E8"
+  green: "#81BD41"        # logo green: rules, bars, marks and the primary button fill. NEVER text on white
+  green-text: "#4D652F"   # dark green that passes contrast: links, active text, focus ring, selected outline
+  rail: "#282E31"         # charcoal side menu (the reversed-logo background)
+  success: "#3E7A22"
+  warning: "#B25000"
+  danger: "#C8102E"
+typography:
+  family: '"DM Sans", sans-serif'
+  load: 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap'
+  scale: { xs: 11px, sm: 12px, body: 13.5px, md: 15px, lg: 17px, xl: 20px, h2: 24px, h1: 28px }
+  weights: { body: 450, label: 600, heading: 700 }
+  tracking: { headings: -0.02em, body: 0 }
+  numbers: tabular figures everywhere (font-variant-numeric: tabular-nums)
+radius: { control: 7px, sheet: 8px, modal: 12px }
+shadow: none
+spacing: { unit: 4px, sheet-padding: 18px, grid-gap: 20px, header-height: 68px, rail-width: 84px, table-row-height: 44px, table-header-height: 40px }
+---
+
+# PMA Internal Tools: design rules
+
+The house style for every internal PMA tool (Leave planner, Onsite, Site Shop, Stocktake, RFP hub, dashboards).
+Agents building or restyling any of these tools read this file first and follow it.
+It is the only design rulebook: anything in a grepo that clashes with it goes.
+
+## Direction: technical
+
+Read like a printed duty roster or a well-kept ledger, in PMA Global's own colours.
+The PMA document templates set the tone: near-black ink, slate labels, warm paper greys,
+lots of white space and the logo green used only as a rule or a mark.
+Real data, dense but calm. Hierarchy comes from type size, weight and space, not from boxes.
+People in the warehouse, accounts, management and sales all use these tools, so keep it plain
+without talking down to anyone.
+
+## Hard no's
+
+These are why output looks "AI-generated". Never use them:
+
+- Coloured tiles or KPI cards with tinted backgrounds; rows of identical number tiles
+- Coloured accent stripes on cards, tinted card headers, boxes around every section
+- Rounded pill/badge labels with pastel fills. Show status as text, with a 6px square if needed
+- Muted pastel "AI" palettes, purple or indigo gradients, glow effects, drop shadows
+- Inter, Roboto or system fonts as the face. DM Sans only
+- Centred three-card heroes, big hero sections, taglines. Open straight on the data
+- Emoji or decorative icons in headings
+- Filler copy, lorem ipsum, "Feature one / Feature two". Use the real content
+- Green text on white or paper: it's too pale to read. Use green-text
+
+## Colour use
+
+- Neutrals do 95% of the work: ink, ink-2 and ink-3 on page and surface.
+- `green` is the brand mark. Use it for 2px section rules, progress bars, the active menu marker
+  and the primary button fill (with ink text on it, never white).
+- `green-text` is the accent for anything that must be read or must stand out as text:
+  links, the active tab, today's date, the selected outline and the focus ring.
+- `success`, `warning` and `danger` are text colours for status and variances (a count below
+  minimum in danger, "to confirm" in warning). Never fill a card or tile with them.
+- Data may carry its own colour where the colour is the data (leave codes in a roster, chart
+  series). Keep those fills strong, readable (4.5:1 for the letter on its fill) and editable.
+
+## Layout (Landed shell)
+
+- Desktop: a charcoal `rail` side menu (84px) with the PMA globe mark at the top, labelled icons,
+  a 3px `green` marker on the active item and Lock at the bottom.
+- A sticky header (68px, white at 92% with backdrop blur, 1px `line` bottom border) holds the page
+  title (19px/700), a one-line subtitle in ink-2, text tabs with a 2px `green` underline for filters,
+  then search and actions on the right.
+- Content: one main column plus an optional right column (320 to 380px). Only the data sheet
+  (the table or grid) sits on a white `surface` with a 1px `line` border and 8px radius.
+  Everything else sits on the page and is separated by space and a single rule: a 2px `green`
+  rule starts a section, a 1px `line` rule separates items.
+- The page title of a view is the thing it shows, large: 28px/700, e.g. "4 Jan – 31 Jan 2027".
+- Key figures go in one line of text ("27 of 29 in today · 2 away · 6 to confirm"), not tiles.
+- Phone: the side menu becomes a floating charcoal tab bar at the bottom (64px, fully rounded,
+  44px targets). Body text 16px. Wide tables scroll inside their sheet.
+
+## Tables (the core component)
+
+- 13.5px body text, 44px rows (30px in dense rosters), `line-2` cell dividers.
+- Header cells 12px/600 ink-2 on `header-row`, 40px high, `line` bottom border, sticky on long tables.
+- Group heading rows: 12.5px/700 ink with a 2px `green` top rule, the count beside in ink-3.
+- Numbers right-aligned (centred in day columns) with tabular figures. Money as NZD, e.g. $1,234.50.
+- Hover row `hover`, selected row `selected` with a 3px `green` bar on its first cell.
+- Weekends and public holidays: `shade` columns.
+
+## Controls
+
+- Primary button: `green` fill, ink text, 7px radius, 36px high (44px on touch), 600 weight.
+- Secondary button: white, 1px `line` border, ink text.
+- Segmented choices: squared button group, 1px `line` border, the chosen one ink fill with white text.
+- Inputs: white, 1px `line` border, 7px radius, 36px high; focus is a `green-text` border plus a soft green ring.
+- Keyboard: where a tool sets values repeatedly, offer letter shortcuts and Ctrl+Z undo, and say so.
+- Wording says exactly what happens ("Export to Excel", "Add staff", "Open planner"), never "Get started".
+
+## Help on every screen
+
+Every screen ends its right column (or its page, on phones) with **How to use this page**,
+set like the PMA document clauses: a 2px `green` rule, the heading, then numbered rows with the
+number in `green-text` in a narrow left column and one short instruction each.
+
+## Copy
+
+- NZ English spelling. Dates as 10 Dec 2026 (or Tue, 5 Jan in grids), times consistent within a tool.
+- Labels are short nouns. No explanation unless the user asked for one or it's in How to use this page.
+- Empty states use one line, e.g. "No staff match. Clear the search or pick another team."
