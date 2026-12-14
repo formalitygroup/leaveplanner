@@ -135,6 +135,11 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
   folds the section away (remembered on that device).
 - Each person row starts with a six-dot grip (ink-3) for dragging people into order; the order is shared.
   A "Custom" filter shows only the people ticked under "Choose people" (remembered on that device).
+- Dates in the header are buttons: clicking one opens the day panel (a plain white drawer from the right,
+  green rule under its heading) with that day's FF jobs and who is on them.
+- A day with FF jobs shows a small bold uppercase label under the date: "FF JOB", or "FF ×n" for several.
+  Green-text when every job has staff, warning colour when one still needs staff. No pills or badges.
+- A person on a job that day gets a 6px ink dot in the top-right of their tile; red if they're on leave too.
 - Sort and Show sit at the right of the team tabs as plain selects, with a text "Reset" link when either
   is changed. Both work on the leave in the dates shown. The drag grip only shows in "My order".
 - Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,

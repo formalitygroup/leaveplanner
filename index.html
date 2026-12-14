@@ -115,7 +115,7 @@ a{color:var(--link)}
 .g .grp .nm{font-size:14px;font-weight:700;color:var(--ink);cursor:default;padding-bottom:4px}
 .g .grp .nm small{font-weight:600;color:var(--ink3);margin-left:6px}
 .g tbody tr.grp:hover .nm{text-decoration:none}
-.cell{display:flex;width:var(--tile,100%);margin:0 auto;height:var(--tile,28px);min-width:0;border:0;border-radius:4px;background:var(--empty);align-items:center;justify-content:center;font-size:clamp(11px,calc(var(--tile,28px) * .36),16px);font-weight:700;cursor:pointer;padding:0;color:var(--ink2);transition:box-shadow .12s;user-select:none}
+.cell{position:relative;display:flex;width:var(--tile,100%);margin:0 auto;height:var(--tile,28px);min-width:0;border:0;border-radius:4px;background:var(--empty);align-items:center;justify-content:center;font-size:clamp(11px,calc(var(--tile,28px) * .36),16px);font-weight:700;cursor:pointer;padding:0;color:var(--ink2);transition:box-shadow .12s;user-select:none}
 .cell.sel{box-shadow:inset 0 0 0 2.5px var(--sel),inset 0 0 0 5px #fff!important}
 td.nw .cell{background:var(--shade)}
 .cell:hover{box-shadow:inset 0 0 0 1.5px var(--ink3)}
@@ -229,6 +229,31 @@ button.kb:disabled{opacity:.45;cursor:default;background:none}
 .lockf .logo{margin:0}
 .lock .logo{width:180px;display:block;margin:0 0 18px}
 .err{color:var(--bad);font-size:13px;font-weight:600}
+.dbtn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:4px;padding:2px 0 3px;text-align:center}
+.dbtn:hover{background:var(--hover)}.dbtn:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
+.ff{font-size:9.5px;font-weight:700;letter-spacing:.04em;line-height:12px;color:var(--link);white-space:nowrap;margin-top:2px}
+.ff.open{color:var(--warn)}
+.cell.job::after{content:'';position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.cell.job.clash::after{background:var(--bad)}
+.dscrim{position:fixed;inset:0;background:rgba(35,31,32,.18);z-index:55}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--surface);border-left:1px solid var(--line);box-shadow:-8px 0 28px rgba(35,31,32,.12);z-index:56;overflow:auto;padding:0 24px 28px}
+.dhd{position:sticky;top:0;background:var(--surface);display:flex;align-items:center;gap:8px;padding:16px 0 12px;border-bottom:2px solid var(--accent);z-index:1}
+.dhd h2{font-size:18px;font-weight:700;flex:1;margin:0}
+.dsub{font-size:13px;color:var(--ink2);padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap}.dsub b{color:var(--ink)}
+.dsec{padding:18px 0 4px}.dsec>h3{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+.job{padding:14px 0 16px;border-top:1px solid var(--line)}.dsec>h3+.job{border-top:0}
+.jh{display:flex;align-items:baseline;gap:10px}.jh b{font-size:15px}
+.jst{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--ink2);margin-left:auto;text-transform:uppercase}.jst.w{color:var(--warn)}
+.jc{font-size:12px;color:var(--ink2);margin-top:2px}.jd{font-size:14px;font-weight:600;margin-top:4px}
+.jm{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;font-size:12.5px;margin:10px 0 0}.jm dt{color:var(--ink3)}.jm dd{margin:0}
+.jn{font-size:12.5px;margin:6px 0 0}.jn span{color:var(--ink3);margin-right:6px}
+.jw{font-size:12.5px;color:var(--warn);font-weight:600;margin:8px 0 0}
+.js{margin-top:12px}.js h4{font-size:12px;font-weight:700;margin:0 0 2px}
+.js ul,.away{list-style:none;margin:0;padding:0}
+.js li,.away li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+.js li em,.away li em{font-style:normal;font-size:12px;color:var(--ink2)}.js li em.w{color:var(--bad);font-weight:600}
+.js li .link{margin-left:auto;font-size:12px}
+.js select{margin-top:8px;width:100%}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(35,31,32,.32);display:flex;align-items:center;justify-content:center;padding:16px}
 .modal .card{width:min(440px,100%)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:7px;font-size:13px;font-weight:600;z-index:50;box-shadow:0 4px 16px rgba(35,31,32,.2)}
@@ -348,9 +373,95 @@ function migrate(d){
   if((d.pma||0)<2){if(d.ui)d.ui.today=UI0.today}
   if((d.pma||0)<5&&d.ui){d.ui.shade=UI0.shade;d.ui.empty=UI0.empty;delete d.ui.band;delete d.ui.hovcol}
   d.pma=5;
-  d.ui={...UI0,...(d.ui||{})};d.leave=d.leave||{};d.blocks=d.blocks||[];d.holidays=d.holidays||[];d.teams=d.teams||[];d.staff=d.staff||[];
+  d.jobs=d.jobs||(window.LP_JOBS?JSON.parse(JSON.stringify(window.LP_JOBS)):[]);d.ui={...UI0,...(d.ui||{})};d.leave=d.leave||{};d.blocks=d.blocks||[];d.holidays=d.holidays||[];d.teams=d.teams||[];d.staff=d.staff||[];
   return d;
 }
+
+/* ---------- FF jobs ---------- */
+const DONE=new Set(['DESPATCHED','COMPLETED']);
+const jobsOn=d=>(D.jobs||[]).filter(j=>j.date===d);
+const jobDone=j=>DONE.has(String(j.status||'').toUpperCase());
+const jobOpen=j=>!jobDone(j)&&!(j.staff||[]).length;
+const MONS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const str=v=>v==null?'':String(v).trim();
+function toDate(v){if(v==null||v==='')return null;
+  const tt=(h,m)=>(+h||+m)?String(+h).padStart(2,'0')+':'+String(m).padStart(2,'0'):'';
+  if(typeof v==='number'){if(v<20000||v>80000)return null;const n=Math.floor(v),mins=Math.round((v-n)*1440);return{d:new Date(Date.UTC(1899,11,30)+n*864e5).toISOString().slice(0,10),t:tt(Math.floor(mins/60),mins%60)}}
+  if(v instanceof Date)return{d:v.getFullYear()+'-'+String(v.getMonth()+1).padStart(2,'0')+'-'+String(v.getDate()).padStart(2,'0'),t:tt(v.getHours(),v.getMinutes())};
+  const s=String(v).trim();let m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);if(m)return{d:m[1]+'-'+m[2]+'-'+m[3],t:m[4]?tt(m[4],m[5]):''};
+  m=s.match(/(\d{1,2})[\/\-. ]+([A-Za-z]{3,}|\d{1,2})[\/\-. ,]+(\d{2,4})(?:\s+(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]\.?m\.?)?)?/i);
+  if(m){const mo=isNaN(m[2])?MONS.indexOf(m[2].slice(0,3).toLowerCase())+1:+m[2];let y=+m[3];if(y<100)y+=2000;if(!mo||mo>12)return null;let h=m[4]?+m[4]:0;const ap=(m[6]||'').toLowerCase();if(ap.startsWith('p')&&h<12)h+=12;if(ap.startsWith('a')&&h===12)h=0;
+    return{d:y+'-'+String(mo).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0'),t:m[4]?tt(h,m[5]):''}}
+  return null}
+const WIPCOLS=['distribution date','in-store date','job #','client','description','account manager','sites','kinds','job bag check','hours','floor comments','admin comments','status','pslip'];
+function importWip(rows){
+  rows=rows.filter(r=>r&&r.some(v=>str(v)));
+  let hi=rows.findIndex(r=>r.some(v=>str(v).toLowerCase()==='job #'));let H;
+  if(hi<0){if(rows.length&&rows[0].length>=13){H=WIPCOLS;hi=-1}else throw new Error('Couldn’t find the WIP columns. Copy the header row (Distribution Date, Job # …) as well.')}
+  else H=rows[hi].map(v=>str(v).toLowerCase());
+  const g=(r,n)=>{const i=H.indexOf(n);return i<0?'':r[i]};const out=[],ids=new Set();
+  rows.slice(hi+1).forEach(r=>{let id=str(g(r,'job #'));if(!id)return;const dd=toDate(g(r,'distribution date'));if(!dd)return;
+    if(ids.has(id))id=id+'·'+(out.filter(x=>x.id.split('·')[0]===id).length+1);ids.add(id);
+    const is=toDate(g(r,'in-store date'));
+    out.push({id,date:dd.d,due:dd.t,instore:is?is.d:str(g(r,'in-store date')),client:str(g(r,'client')),desc:str(g(r,'description')),am:str(g(r,'account manager')),sites:str(g(r,'sites')),kinds:str(g(r,'kinds')),hours:str(g(r,'hours')),floor:str(g(r,'floor comments')),admin:str(g(r,'admin comments')),status:str(g(r,'status')),pslip:str(g(r,'pslip'))})});
+  if(!out.length)throw new Error('No jobs with a distribution date were found.');
+  return out}
+function mergeJobs(list){
+  const old=new Map((D.jobs||[]).map(j=>[j.id,j])),seen=new Set(list.map(j=>j.id)),td=today();let added=0,upd=0,gone=0;
+  const next=list.map(j=>{const o=old.get(j.id);if(o)upd++;else added++;return{...j,staff:o?(o.staff||[]):[]}});
+  (D.jobs||[]).forEach(o=>{if(seen.has(o.id))return;if(o.date<td)next.push(o);else gone++});
+  snapshot();D.jobs=next;D.wipAt=new Date().toISOString();save();
+  return list.length+' jobs read: '+added+' new, '+upd+' updated'+(gone?', '+gone+' no longer in the WIP removed':'')+'.'}
+function parseDelim(s,sep){const rows=[];let r=[],c='',q=false;for(let i=0;i<s.length;i++){const ch=s[i];
+  if(q){if(ch==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"'&&c==='')q=true;else if(ch===sep){r.push(c);c=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&s[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}
+  if(c!==''||r.length){r.push(c);rows.push(r)}return rows}
+function loadXlsx(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('Couldn’t load the Excel reader. Check your connection, or paste the rows instead.'));document.head.appendChild(sc)})}
+let wipMsg='';
+async function wipFile(f){wipMsg='Reading '+f.name+'… big files take a few seconds.';render();
+  try{let rows;
+    if(/\.(csv|txt)$/i.test(f.name))rows=parseDelim(await f.text(),',');
+    else{await loadXlsx();const buf=await f.arrayBuffer();let wb=XLSX.read(buf,{type:'array',sheets:['WIP'],dense:true});
+      if(!wb.Sheets.WIP)wb=XLSX.read(buf,{type:'array',dense:true});
+      const ws=wb.Sheets.WIP||wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''})}
+    wipMsg=mergeJobs(importWip(rows))}catch(e){wipMsg=e.message||'Couldn’t read that file.'}
+  render()}
+let openDay=null;
+function drawDay(){const sc=$('.drawer');const top=sc?sc.scrollTop:0;document.querySelectorAll('.drawer,.dscrim').forEach(x=>x.remove());
+  if(!openDay||!ROLE||view!=='cal')return;const w=document.createElement('div');w.innerHTML=vDay(openDay);[...w.children].forEach(c=>document.body.appendChild(c));
+  const n=$('.drawer');if(n){n.scrollTop=top;if(!sc){const b=n.querySelector('[data-a=dclose]');if(b)b.focus()}}}
+function vDay(d){
+  const T=TT(),ed=canEdit(),h=isHol(d),act=D.staff.filter(x=>x.active),tm=Object.fromEntries(D.teams.map((t,i)=>[t.id,i]));
+  const lv=sid=>{const c=shown((D.leave[sid]||{})[d],d);return c&&T[c]&&T[c].kind==='off'?T[c]:null};
+  const ord=(a,b)=>(tm[a.team]-tm[b.team])||(D.staff.indexOf(a)-D.staff.indexOf(b));
+  const inP=act.filter(x=>!lv(x.id)).sort(ord),away=act.filter(x=>lv(x.id)).sort(ord);
+  const js=jobsOn(d).sort((a,b)=>(a.due||'').localeCompare(b.due||'')||a.id.localeCompare(b.id));
+  const nm=sid=>(D.staff.find(x=>x.id===sid)||{name:'Removed staff'}).name;
+  const longD=x=>fmt(x,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const job=j=>{const st=j.staff||[],chk=/^\d{4}-\d{2}-\d{2}$/.test(j.instore||'')&&j.instore<j.date;
+    const meta=[['Due',longD(j.date)+(j.due?' · '+j.due:'')],['In store',/^\d{4}-/.test(j.instore||'')?longD(j.instore):j.instore],['Account manager',j.am],['Sites',j.sites],['Kinds',j.kinds],['Hours',j.hours],['PSLIP',j.pslip]].filter(x=>str(x[1]));
+    const opts=inP.filter(x=>!st.includes(x.id));
+    return '<article class="job"><div class="jh"><b class="num">'+esc(j.id)+'</b><span class="jst'+(/HOLD|WAITING/i.test(j.status||'')?' w':'')+'">'+esc(j.status||'')+'</span></div>'+
+      '<div class="jc">'+esc(j.client)+'</div><div class="jd">'+esc(j.desc)+'</div>'+
+      '<dl class="jm">'+meta.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+
+      (j.floor?'<p class="jn"><span>Floor</span>'+esc(j.floor)+'</p>':'')+(j.admin?'<p class="jn"><span>Admin</span>'+esc(j.admin)+'</p>':'')+
+      (chk?'<p class="jw">In-store date is before the distribution date. Check the year in the WIP.</p>':'')+
+      '<div class="js"><h4>Staff on this job'+(st.length?' ('+st.length+')':'')+'</h4>'+
+        (st.length?'<ul>'+st.map(sid=>{const l=lv(sid);return '<li><span>'+esc(nm(sid))+'</span>'+(l?'<em class="w">Away: '+esc(l.label)+'</em>':(D.leave[sid]||{})[d]==='?'?'<em style="color:var(--warn)">To confirm</em>':'')+(ed?'<button class="link" data-a="jrem" data-j="'+esc(j.id)+'" data-s="'+sid+'">Remove</button>':'')+'</li>'}).join('')+'</ul>'
+          :(jobDone(j)?'<p class="hint" style="margin:4px 0 0">No one assigned.</p>':'<p class="jw" style="margin-top:4px">No one assigned yet.</p>'))+
+        (ed?'<select class="inp" data-a="jadd" data-j="'+esc(j.id)+'" aria-label="Add staff to job '+esc(j.id)+'"><option value="">Add staff…</option>'+
+          D.teams.map(t=>{const o=opts.filter(x=>x.team===t.id);return o.length?'<optgroup label="'+esc(t.name)+' · in">'+o.map(x=>'<option value="'+x.id+'">'+esc(x.name)+((D.leave[x.id]||{})[d]==='?'?' (to confirm)':'')+'</option>').join('')+'</optgroup>':''}).join('')+
+          (away.length?'<optgroup label="Away">'+away.map(x=>'<option disabled>'+esc(x.name)+' – '+esc(lv(x.id).label)+'</option>').join('')+'</optgroup>':'')+'</select>':'')+
+      '</div></article>'};
+  const cov=D.teams.map(t=>'<span><b class="num">'+inP.filter(x=>x.team===t.id).length+'</b> '+esc(t.name)+' in</span>').join('')+'<span><b class="num">'+away.length+'</b> away</span>';
+  return '<div class="dscrim" data-a="dclose"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="'+esc(fmt(d,{weekday:'long',day:'numeric',month:'long'}))+'">'+
+    '<div class="dhd"><button class="btn sq36" data-a="dstep" data-n="-1" aria-label="Previous day">‹</button><h2>'+esc(fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</h2><button class="btn sq36" data-a="dstep" data-n="1" aria-label="Next day">›</button><button class="btn" data-a="dclose">Close</button></div>'+
+    '<div class="dsub">'+(h?'<span><b>'+esc(h.name)+'</b></span>':'')+cov+'</div>'+
+    '<section class="dsec"><h3>FF jobs'+(js.length?' ('+js.length+')':'')+'</h3>'+(js.length?js.map(job).join(''):'<p class="hint" style="margin:6px 0 0">No FF jobs go out this day.'+(D.jobs&&D.jobs.length?'':' Load the WIP in Settings to see jobs.')+'</p>')+'</section>'+
+    (away.length?'<section class="dsec"><h3>Away ('+away.length+')</h3><ul class="away">'+away.map(x=>'<li><span>'+esc(x.name)+'</span><em>'+esc(lv(x.id).label)+'</em></li>').join('')+'</ul></section>':'')+
+    '<div style="margin-top:22px">'+howCard([ed?'<b>Put staff on a job</b> with “Add staff”. Only people who are in that day can be picked. Remove takes them off.':'<b>See who’s on each job</b> under “Staff on this job”.','<b>Flags under the dates.</b> FF JOB means a job goes out that day. Orange means a job still needs staff. A dot on a tile means that person is on a job that day; red means they’re on leave too.','<b>Step through days</b> with ‹ ›. Esc or Close goes back to the calendar.'],ed?'Jobs come from the WIP. Update them in Settings → Fulfilment WIP; staff you’ve assigned stay with the job.':'View-only access.')+'</div>'+
+  '</aside>'}
 
 /* ---------- state ---------- */
 let D=null,ROLE=null,CODE='',VER=0,view='cal',start=mondayOf(today()),sel={keys:new Set(),anchor:null};
@@ -416,7 +527,7 @@ async function unlock(code,remember){
   }catch(e){ROLE=null;lockErr=/not allowed/i.test(e.message)?'That code is not right.':'Couldn’t connect. Check your internet connection and try again.'}
   busy=false;render();
 }
-function lockOut(){q='';teamF='all';$('#topacts').innerHTML='';try{localStorage.removeItem(LSC)}catch(e){}ROLE=null;D=null;CODE='';sel={keys:new Set(),anchor:null};setSave('off');render()}
+function lockOut(){openDay=null;q='';teamF='all';$('#topacts').innerHTML='';try{localStorage.removeItem(LSC)}catch(e){}ROLE=null;D=null;CODE='';sel={keys:new Set(),anchor:null};setSave('off');render()}
 async function reload(){conflict=false;await unlock(CODE,true)}
 
 /* ---------- edits ---------- */
@@ -465,8 +576,9 @@ function render(){
     $('#qbox').style.display=view==='set'&&canEdit()?'none':''}
   else $('#topacts').innerHTML='';
   statusBar();banner();
-  if(!ROLE){$('#app').innerHTML=vLock();const i=$('#code');if(i)i.focus();return}
+  if(!ROLE){openDay=null;drawDay();$('#app').innerHTML=vLock();const i=$('#code');if(i)i.focus();return}
   $('#app').innerHTML=view==='set'&&canEdit()?vSettings():vCal();
+  drawDay();
 }
 function banner(){
   let m='';
@@ -515,9 +627,10 @@ function vCal(){
     '<span><b class="num">'+inN+'</b> of '+active.length+' in '+(workDay===td?'today':'on '+esc(fmt(workDay)))+'</span>'+
     '<span><b class="num">'+(active.length-inN)+'</b> away</span>'+
     '<span'+(tbc.size?' class="warn"':'')+'><b class="num">'+tbc.size+'</b> to confirm in view</span>'+
+    (()=>{const jv=days.flatMap(jobsOn),jo=jv.filter(jobOpen).length;return jv.length?'<span><b class="num">'+jv.length+'</b> FF job'+(jv.length>1?'s':'')+' in view</span>'+(jo?'<span class="warn"><b class="num">'+jo+'</b> need'+(jo>1?'':'s')+' staff</span>':''):''})()+
     (nextHol?'<span>Next public holiday <b>'+esc(nextHol.name.replace(/ \(observed\)/,''))+'</b>, '+esc(fmt(nextHol.date))+'</span>':'')+'</div>';
   const head='<tr class="dates"><th class="nm" scope="col" style="width:'+G.nameW+'px">Staff</th>'+days.map(x=>{const d=parse(x),nw=nonwork(x);
-    const h=isHol(x),wg=d.getDay()===1&&x!==days[0];return '<th scope="col" data-day="'+x+'" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(wg?'wg ':'')+'" title="'+esc((h?h.name+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'}))+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div></th>'}).join('')+'</tr>';
+    const h=isHol(x),wg=d.getDay()===1&&x!==days[0],jl=jobsOn(x),jn=jl.length,jo=jl.filter(jobOpen).length;return '<th scope="col" data-day="'+x+'" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(wg?'wg ':'')+'"><button class="dbtn" data-a="day" data-d="'+x+'" title="'+esc((h?h.name+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(jn?' · '+jn+' FF job'+(jn>1?'s':'')+(jo?', '+jo+' need staff':''):'')+'. Click for jobs.')+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div>'+(jn?'<div class="ff'+(jo?' open':'')+'">'+(jn===1?(G.tile<38?'FF':'FF JOB'):'FF ×'+jn)+'</div>':'')+'</button></th>'}).join('')+'</tr>';
   const cover=D.teams.map(team=>{const ppl=D.staff.filter(s=>s.active&&s.team===team.id);if(!ppl.length||(teamF!=='all'&&teamF!==team.id))return'';
     const min=+team.min||0;
     return '<tr class="cover"><th class="nm" scope="row">'+esc(team.name)+' in'+(min?'<small>min '+min+'</small>':'')+'</th>'+days.map((x,k)=>{const wg=(parse(x).getDay()===1&&k>0)?'wg':'';if(nonwork(x))return '<td class="nw '+wg+'"></td>';
@@ -526,13 +639,14 @@ function vCal(){
       return '<td class="'+wg+'" title="'+esc(team.name+': '+n+' of '+ppl.length+' in'+(min?' · minimum '+min:''))+'"><div class="ring '+st+'"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/>'+(n?'<circle class="arc" cx="18" cy="18" r="15.5" stroke-dasharray="'+(f*97.39).toFixed(1)+' 97.39"/>':'')+'</svg><b class="num">'+n+'</b></div></td>'}).join('')+'</tr>'}).join('');
   const cnt=(sid,f)=>days.reduce((n,x)=>{const c=(D.leave[sid]||{})[x];return n+(c&&f(c)?1:0)},0);
   const isOff=c=>T[c]&&T[c].kind==='off'&&c!=='H';
-  const showOk=s=>{if(showF==='all'||(teamF==='custom'&&choosing))return true;if(showF==='off')return cnt(s.id,isOff)>0;if(showF==='none')return cnt(s.id,c=>c!=='H')===0;if(showF.startsWith('type:')){const k=showF.slice(5);return cnt(s.id,c=>c===k)>0}return true};
+  const onJob={};(D.jobs||[]).forEach(j=>(j.staff||[]).forEach(sid=>{(onJob[sid+'|'+j.date]=onJob[sid+'|'+j.date]||[]).push(j.id)}));
+  const showOk=s=>{if(showF==='all'||(teamF==='custom'&&choosing))return true;if(showF==='off')return cnt(s.id,isOff)>0;if(showF==='none')return cnt(s.id,c=>c!=='H')===0;if(showF==='jobs')return days.some(x=>onJob[s.id+'|'+x]);if(showF.startsWith('type:')){const k=showF.slice(5);return cnt(s.id,c=>c===k)>0}return true};
   const order=D.staff.map(x=>x.id);
   const sorter=(a,b)=>{if(sortBy==='name')return a.name.localeCompare(b.name);
     if(sortBy==='leave'){const d=cnt(b.id,isOff)-cnt(a.id,isOff);if(d)return d}
     if(sortBy.startsWith('type:')){const k=sortBy.slice(5);const d=cnt(b.id,c=>c===k)-cnt(a.id,c=>c===k);if(d)return d}
     return order.indexOf(a.id)-order.indexOf(b.id)};
-  const rowsOut=[];
+    const rowsOut=[];
   D.teams.forEach(team=>{const ppl=active.filter(s=>s.team===team.id&&showOk(s)).sort(sorter);if(!ppl.length)return;
     rowsOut.push({grp:team,n:ppl.length});if(!collapsed.has(team.id))ppl.forEach(p=>rowsOut.push({p}));});
   VR=rowsOut.filter(r=>r.p).map(r=>r.p.id);VD=days;
@@ -544,7 +658,7 @@ function vCal(){
     if(r.grp){const cl=collapsed.has(r.grp.id);body+='<tr class="grp'+(cl?' closed':'')+'"><th class="nm" scope="row"><button class="tog" data-a="tog" data-t="'+r.grp.id+'" aria-expanded="'+(!cl)+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+esc(r.grp.name)+'<small>'+r.n+(cl?' · hidden':'')+'</small></button></th>'+days.map((x,k)=>tdFor(x,k,'','')).join('')+'</tr>';return}
     const s=r.p,on=selSids.has(s.id);
     body+='<tr class="'+(on?'on':'')+'" data-sid="'+s.id+'" data-team="'+s.team+'"><th class="nm" scope="row">'+(canEdit()&&!G.phone&&sortBy==='order'?'<span class="grip" data-grip="'+s.id+'" title="Drag to reorder" aria-label="Drag to reorder '+esc(s.name)+'"><svg viewBox="0 0 8 14" aria-hidden="true"><circle cx="2" cy="2" r="1.2"/><circle cx="6" cy="2" r="1.2"/><circle cx="2" cy="7" r="1.2"/><circle cx="6" cy="7" r="1.2"/><circle cx="2" cy="12" r="1.2"/><circle cx="6" cy="12" r="1.2"/></svg></span>':'')+(teamF==='custom'&&choosing?'<input type="checkbox" class="cust" data-a="cust" data-s="'+s.id+'" '+(custom.has(s.id)?'checked':'')+' aria-label="Show '+esc(s.name)+' in Custom">':'')+'<span class="nmt" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</span></th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x],x);const nw=nonwork(x);
-      return tdFor(x,k,'<button class="cell'+(sel.keys.has(s.id+'|'+x)?' sel':'')+'" data-a="cell" data-s="'+s.id+'" data-d="'+x+'" aria-label="'+esc(s.name+', '+fmt(x)+(c&&T[c]?', '+T[c].label:''))+'" style="'+cellStyle(c,x,false,T)+(c?symFs(sym(c)):'')+'">'+(c?esc(sym(c)):'')+'</button>',nw?'nw':'')}).join('')+'</tr>';
+      const oj=onJob[s.id+'|'+x];return tdFor(x,k,'<button class="cell'+(sel.keys.has(s.id+'|'+x)?' sel':'')+(oj?' job'+(c&&T[c]&&T[c].kind==='off'?' clash':''):'')+'" data-a="cell" data-s="'+s.id+'" data-d="'+x+'" aria-label="'+esc(s.name+', '+fmt(x)+(c&&T[c]?', '+T[c].label:'')+(oj?', on FF job '+oj.join(', '):''))+'" style="'+cellStyle(c,x,false,T)+(c?symFs(sym(c)):'')+'">'+(c?esc(sym(c)):'')+'</button>',nw?'nw':'')}).join('')+'</tr>';
   });
   const rangeLbl=fmt(days[0],{day:'numeric',month:'short'})+' – '+fmt(days[N-1],{day:'numeric',month:'short',year:'numeric'});
   const act=D.staff.filter(s=>s.active);
@@ -553,7 +667,7 @@ function vCal(){
   const tl=D.types.filter(t=>!t.system&&t.code!=='H');
   const sel2=(a,v,opts,lab)=>'<label class="flt">'+lab+'<select class="inp" data-a="'+a+'">'+opts.map(([k,l])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></label>';
   const filters='<div class="flts">'+sel2('sort',sortBy,[['order','My order'],['name','Name A–Z'],['leave','Most leave first'],...tl.map(t=>['type:'+t.code,t.label+' first'])],'Sort')+
-    sel2('show',showF,[['all','Everyone'],['off','Anyone on leave'],['none','No leave'],...tl.map(t=>['type:'+t.code,'Has '+t.label.toLowerCase()])],'Show')+
+    sel2('show',showF,[['all','Everyone'],['off','Anyone on leave'],['none','No leave'],['jobs','On an FF job'],...tl.map(t=>['type:'+t.code,'Has '+t.label.toLowerCase()])],'Show')+
     ((sortBy!=='order'||showF!=='all')?'<button class="link" data-a="resetflt">Reset</button>':'')+'</div>';
   const chooseBtn=teamF==='custom'?'<button class="btn" data-a="choose" style="margin-left:auto">'+(choosing?'Done':'Choose people')+'</button>':'';
   const grid='<section class="sheet">'+
@@ -578,9 +692,9 @@ function vCal(){
       '<div class="keys">'+D.types.filter(t=>!t.system).map(t=>'<button class="kb" data-a="apply" data-c="'+esc(t.code)+'" '+dis+' title="Press '+esc(t.key||t.code)+'">'+cap(t)+'<span>'+esc(t.label)+'</span><kbd>'+esc(t.key||t.code)+'</kbd></button>').join('')+
       '<button class="kb" data-a="apply" data-c="." '+dis+' title="Press Delete"><span class="cap" style="background:var(--empty);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)">⌫</span><span>Clear – normal day</span><kbd>Del</kbd></button></div>'+
       '<label class="chk"><input type="checkbox" data-a="priv" '+(priv?'checked':'')+'> Show sick, bereavement and family violence leave as “Private” on this screen</label></section>'+
-    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see. Sort and Show reorder and filter by the leave in view, e.g. Annual leave first.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
+    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Click a date</b> to see that day’s FF jobs and put staff on them. FF JOB under a date flags a job; orange means it still needs staff.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see. Sort and Show reorder and filter by the leave in view, e.g. Annual leave first.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
   : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
-    howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Read the symbols</b> using the key. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
+    howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Click a date</b> to see its FF jobs and who’s on them.','<b>Read the symbols</b> using the key. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
   return '<div class="wrap"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
 }
 function vSettings(){
@@ -600,6 +714,11 @@ function vSettings(){
   const teams='<div class="card" style="overflow:hidden"><div class="ch"><h2>Teams</h2><span class="hint">With a minimum set, the cover ring is green once that many are in</span></div><table class="t"><thead><tr><th scope="col" style="width:46%">Name</th><th scope="col" style="width:16%">Staff</th><th scope="col" style="width:20%">Minimum in</th><th scope="col" style="width:18%"><br></th></tr></thead><tbody>'+
     D.teams.map(t=>{const n=D.staff.filter(s=>s.team===t.id).length;return '<tr><th scope="row"><input class="inp" data-a="tname" data-t="'+t.id+'" value="'+esc(t.name)+'" aria-label="Team name" style="width:100%"></th><td class="num">'+n+'</td><td><input class="inp num" type="number" min="0" max="999" data-a="tmin" data-t="'+t.id+'" value="'+(t.min||'')+'" placeholder="None" aria-label="Minimum in for '+esc(t.name)+'" style="width:90px"></td><td style="text-align:right">'+(n?'<span class="hint">Move staff first</span>':'<button class="link" style="color:var(--bad)" data-a="tdel" data-t="'+t.id+'">Remove</button>')+'</td></tr>'}).join('')+
     '</tbody></table><form class="cb" id="addteam" style="display:flex;gap:8px;border-top:1px solid var(--line)"><input class="inp" id="ntn" placeholder="Team name" aria-label="New team name" style="flex:1"><button class="btn p" type="submit">Add team</button></form></div>';
+  const nj=(D.jobs||[]).length;
+  const wip='<div class="card" style="overflow:hidden"><div class="ch"><h2>Fulfilment WIP</h2><span class="hint">'+nj+' job'+(nj===1?'':'s')+(D.wipAt?' · updated '+esc(new Date(D.wipAt).toLocaleString('en-NZ',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})):'')+'</span></div><div class="cb">'+
+    '<p style="margin:0 0 12px;color:var(--ink2)">Jobs come from the WIP sheet in Fulfilment WIP.xlsm and sit under their distribution date. Updating keeps the staff on each job; jobs gone from the WIP drop off, past ones stay.</p>'+
+    '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label class="btn p" style="cursor:pointer">Choose WIP file<input type="file" data-a="wipfile" accept=".xlsx,.xlsm,.xls,.csv" style="display:none"></label><span id="wipmsg" style="font-weight:600;color:var(--ink2)">'+esc(wipMsg)+'</span></div>'+
+    '<details style="margin-top:14px"><summary class="link" style="display:inline">Or paste rows from Excel</summary><textarea class="inp" id="wippaste" rows="5" style="width:100%;height:auto;margin-top:8px;padding:8px;font-size:12px" placeholder="In Excel, select the WIP table including the header row, copy, and paste here"></textarea><div style="margin-top:8px"><button class="btn" data-a="wippaste">Import pasted rows</button></div></details></div></div>';
   const hols=[...D.holidays].sort((a,b)=>a.date<b.date?-1:1);
   const holidays='<div class="card" style="overflow:hidden"><div class="ch"><h2>Public holidays</h2><span class="hint">Shaded on the calendar and not counted as working days</span></div><table class="t"><thead><tr><th scope="col" style="width:30%">Date</th><th scope="col" style="width:55%">Name</th><th scope="col" style="width:15%"><br></th></tr></thead><tbody>'+
     hols.map(h=>'<tr><td class="num">'+esc(fmt(h.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</td><th scope="row" style="font-weight:600">'+esc(h.name)+'</th><td style="text-align:right"><button class="link" style="color:var(--bad)" data-a="hdel" data-d="'+h.date+'">Remove</button></td></tr>').join('')+
@@ -609,8 +728,8 @@ function vSettings(){
     D.types.map(t=>'<div style="'+pv+symFs(t.sym||t.code)+patCss(t)+'background-color:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':'')+'">'+esc(t.sym||t.code)+'</div>').join('')+
     '<div style="'+pv+'background:var(--empty)"></div><div style="'+pv+'background:var(--shade)"></div><div style="'+pv+'background:'+T.A.bg+';color:'+T.A.fg+';box-shadow:inset 0 0 0 2px var(--sel),inset 0 0 0 4px #fff">A</div></div>'+
     '<div class="hint" style="margin-top:10px">Every leave type, a weekend and a selected day, as they look on the calendar.</div></div></section>';
-  const how=howCard(['<b>Change a colour.</b> Click a swatch to pick one, or type a hex code such as #F2C230.','<b>Add a pattern</b> to any leave type, such as diagonal stripes, and pick the pattern’s colour. Public holiday (PH) fills automatically on the dates under Public holidays.','<b>Rename a leave type</b> by editing its name or symbol, e.g. LWOP for unpaid leave (up to 4 characters). Key is the letter you press on the calendar to set it. Leave already in the calendar keeps its type.','<b>Watch contrast.</b> “Low” means the letter is hard to read on that fill. Aim for 4.5 or higher.','<b>Add or remove staff</b> and teams below. Untick “Show” to hide someone without losing their leave.','<b>Everything saves as you go.</b> “Reset colours” puts back the house colours.'],'Sick, bereavement and family violence leave always show as “Private” to people with a view code.');
-  return '<div class="wrap"><div class="main">'+types+page+staff+teams+holidays+'</div><aside class="rail">'+prev+how+'</aside></div>';
+  const how=howCard(['<b>Update FF jobs</b> under Fulfilment WIP: choose the WIP .xlsm, or paste the rows. Do it whenever the WIP changes.','<b>Change a colour.</b> Click a swatch to pick one, or type a hex code such as #F2C230.','<b>Add a pattern</b> to any leave type, such as diagonal stripes, and pick the pattern’s colour. Public holiday (PH) fills automatically on the dates under Public holidays.','<b>Rename a leave type</b> by editing its name or symbol, e.g. LWOP for unpaid leave (up to 4 characters). Key is the letter you press on the calendar to set it. Leave already in the calendar keeps its type.','<b>Watch contrast.</b> “Low” means the letter is hard to read on that fill. Aim for 4.5 or higher.','<b>Add or remove staff</b> and teams below. Untick “Show” to hide someone without losing their leave.','<b>Everything saves as you go.</b> “Reset colours” puts back the house colours.'],'Sick, bereavement and family violence leave always show as “Private” to people with a view code.');
+  return '<div class="wrap"><div class="main">'+wip+types+page+staff+teams+holidays+'</div><aside class="rail">'+prev+how+'</aside></div>';
 }
 
 /* ---------- events ---------- */
@@ -628,6 +747,9 @@ document.addEventListener('click',e=>{
   else if(a==='resetflt'){sortBy='order';showF='all';lsSet('lp-sort',sortBy);lsSet('lp-show',showF);render()}
   else if(a==='cust'){return}
   else if(a==='weeks'){weeks=el.dataset.n==='fit'?'fit':+el.dataset.n;render()}
+  else if(a==='day'){openDay=el.dataset.d;drawDay()}
+  else if(a==='dclose'){openDay=null;drawDay()}
+  else if(a==='dstep'){openDay=addDays(openDay,+el.dataset.n);drawDay()}
   else if(a==='csv')exportCsv();
   else if(a==='undo')undo();
   else if(!canEdit())return;
@@ -635,6 +757,8 @@ document.addEventListener('click',e=>{
   else if(a==='cell'){if(justDragged)return;tap(el.dataset.s,el.dataset.d,e)}
   else if(a==='clear'){sel={keys:new Set(),anchor:null};render()}
   else if(a==='apply')apply(el.dataset.c);
+  else if(a==='jrem'){const j=(D.jobs||[]).find(x=>x.id===el.dataset.j);if(!j)return;snapshot();j.staff=(j.staff||[]).filter(x=>x!==el.dataset.s);save();render()}
+  else if(a==='wippaste'){const t=($('#wippaste')||{}).value||'';if(!t.trim()){toast('Paste the rows first');return}try{wipMsg=mergeJobs(importWip(parseDelim(t,t.includes('\t')?'\t':',')))}catch(x){wipMsg=x.message}render()}
   else if(a==='resetcols'){ask('Put back the default colours for every leave type and the page?','Reset colours',()=>{snapshot();D.types.forEach(t=>{const d=TYPES0.find(x=>x.code===t.code);if(d){t.bg=d.bg;t.fg=d.fg}});D.ui={...UI0};drafts={};applyTheme();save();render()})}
   else if(a==='sdel'){const s=D.staff.find(x=>x.id===el.dataset.s);ask('Remove '+s.name+' and all their leave? Untick “Show” instead to keep their leave.','Remove',()=>{snapshot();D.staff=D.staff.filter(x=>x!==s);delete D.leave[s.id];save();render()})}
   else if(a==='tdel'){snapshot();D.teams=D.teams.filter(t=>t.id!==el.dataset.t);save();render()}
@@ -655,6 +779,8 @@ document.addEventListener('change',e=>{
   if(a==='cust'){el.checked?custom.add(el.dataset.s):custom.delete(el.dataset.s);lsSet('lp-custom',[...custom]);const t=document.querySelector('.vsw button[data-t="custom"] .c');if(t)t.textContent=D.staff.filter(x=>x.active&&custom.has(x.id)).length;return}
   if(a==='priv'){priv=el.checked;try{localStorage.setItem(LSP,priv?'1':'0')}catch(x){}render();return}
   if(!canEdit())return;
+  if(a==='jadd'){const j=(D.jobs||[]).find(x=>x.id===el.dataset.j);if(!j||!el.value)return;snapshot();j.staff=[...(j.staff||[]),el.value];save();render();const n=document.querySelector('[data-a=jadd][data-j="'+CSS.escape(j.id)+'"]');if(n)n.focus();return}
+  if(a==='wipfile'){const f=el.files&&el.files[0];if(f)wipFile(f);return}
   if(a==='tpat'){const t=D.types.find(x=>x.code===el.dataset.c);snapshot();t.pat=el.value;if(t.pat!=='none'&&!t.pc)t.pc='#C3CABD';save();render();return}
   if(a==='tsym'){const t=D.types.find(x=>x.code===el.dataset.c);const v=el.value.trim();if(!v){el.value=t.sym||t.code;return}if(v!==(t.sym||t.code)){snapshot();t.sym=v;save();render()}return}
   if(a==='tkey'){const t=D.types.find(x=>x.code===el.dataset.c);const v=el.value.trim().toUpperCase();
@@ -695,6 +821,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='addhol'){const d=$('#nhd').value,n=$('#nhn').value.trim();if(!d||!n)return;if(isHol(d)){toast('That date already has a holiday');return}snapshot();D.holidays.push({date:d,name:n});save();render()}
 });
 document.addEventListener('keydown',e=>{
+  if(openDay&&!$('.modal')){if(e.key==='Escape'){openDay=null;drawDay()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&canEdit()&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}return}
   if($('.modal')||!canEdit()||view!=='cal'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}
   if(e.ctrlKey||e.metaKey||e.altKey||!sel.keys.size)return;
