@@ -12,8 +12,8 @@ colors:
   line: "#D8DDD7"         # borders, dividers (template rule)
   line-2: "#E9ECE7"       # inner cell dividers
   header-row: "#F8F9F6"   # table header background
-  shade: "#E3E6DF"        # day-off tiles (weekends, public holidays, blocked days)
-  tile: "#F2F4EF"         # empty working-day tile in day grids
+  shade: "#D9DED5"        # public-holiday / blocked-day tile in day grids
+  tile: "#ECEEE9"         # empty working-day tile on white weeks
   hover: "#F6F8F3"
   selected: "#EFF5E8"
   green: "#81BD41"        # logo green: rules, bars, marks and the primary button fill. NEVER text on white
@@ -22,8 +22,8 @@ colors:
   ring-ok: "#2EB84F"      # cover ring, target met (graphics only, never text)
   ring-mid: "#F7931E"     # cover ring, half or more
   ring-low: "#EF3B3B"     # cover ring, under half
-  band: "#F4F5F1"         # alternate-week background in day grids
-  hover-col: "#E2E7EB"    # hovered column band in day grids (slate from the logo)
+  band: "#E8EEF3"         # alternate-week background in day grids (cool slate tint)
+  hover-col: "#E2F0D2"    # hovered column band in day grids (light logo green)
   success: "#3E7A22"
   warning: "#B25000"
   danger: "#C8102E"
@@ -109,30 +109,39 @@ These are why output looks "AI-generated". Never use them:
 
 ## Day grids (rosters, leave, calendars)
 
-Any grid of people by days is built from separate tiles, never a ruled spreadsheet:
+Any grid of people by days is built from separate tiles, never a ruled spreadsheet.
+Every job in the grid has its own colour; no two jobs share one, and none matches the page background.
 
-- Every day is its own square tile with a 4px radius and a 3px white gap all round
-  (`border-spacing: 3px` on a white sheet). No cell borders or gridlines.
-- Tiles are sized to the screen and always square: 30 to 58px, worked out from the width available.
-  The default period is "Fit": as many whole weeks as fit with tiles of at least 41px; people can
-  also pick 1, 2 or 4 weeks. On phones a week fills the width.
-- Text scales with the tile: symbols about 36% of the tile (11 to 16px), names 14px, dates 14px/700.
+| Job | Colour |
+|---|---|
+| Sheet, and every first, third… week | `surface` #FFFFFF |
+| Every second week, full height (dates, cover, tiles) | `band` #E8EEF3 |
+| Empty working-day tile on a white week | `tile` #ECEEE9 |
+| Empty working-day tile on a band week | `surface` #FFFFFF |
+| Weekend | no tile: a narrow empty slot (45% of a tile wide) |
+| Public holiday or blocked day | one tall `shade` #D9DED5 tile with the label sideways |
+| Hovered column (band behind tiles, and its date) | `hover-col` #E2F0D2 |
+| Selected tiles | 2.5px `green-text` inset outline with a white inner ring |
+| Today | `green-text` date with a 2px underline |
+| A value (leave type, shift) | its own fill, symbol centred |
+
+- Tiles are square with a 4px radius and a 3px gap all round (`border-spacing: 3px`). No gridlines.
+- Size to the screen: weekday tiles 30 to 58px, worked out from the width available. The default
+  period is "Fit" (as many whole weeks as fit); people can also pick 1, 2 or 4 weeks.
+  On phones a week fills the width.
+- Text scales with the tile: symbols about 36% of the tile (11 to 16px, up to 4 characters, shrinking
+  to fit), names 14px, dates 14px/700 (weekend dates 11.5px).
+- Every tile behaves like a button: hover draws a 1.5px ink-3 inset outline.
 - Select by dragging: a drag draws a rectangle across days and people (weekends and closed days
-  inside it are skipped). Click selects one tile, shift-click stretches from the last one,
-  Ctrl-click adds or removes one, clicking a name selects that person's working days in view.
-  The grid scrolls when a drag reaches its edge.
-- Empty working day: `tile`. Day off (weekend, public holiday): `shade`. A value fills its tile in
-  its own colour with its symbol centred (11px/700; symbols up to 4 characters shrink to fit).
-- Every tile behaves like a button: hover draws a 1.5px ink-3 inset outline, selection a 2px
-  `green-text` inset outline with a white inner ring.
-- A whole blocked day (public holiday, stocktake, close-down) is one tall `shade` tile spanning all
-  rows, with its label set sideways (rotated 90° left, reading bottom to top) and centred.
-- Today is marked in the date header only: `green-text` date with a 2px underline.
-- Weeks alternate: every second week has a `band` (#F4F5F1) background running from the dates
-  through the cover rings and tiles, and its empty tiles turn white so they still read against it.
-  No week rules or gridlines.
-- Hovering a tile highlights its date in the header and lays a soft slate `hover-col` (#E2E7EB) band
-  down that whole column, behind the tiles. Both colours are editable in the tool's settings.
+  inside it are skipped). Click selects one tile, shift-click stretches, Ctrl-click adds or removes
+  one, clicking a name selects that person's working days in view. The grid scrolls at its edges.
+- Section rows (teams) have no tiles: just the bold name and count, with space above.
+- Day-level counts (cover) sit under the dates as a number inside a ring (the ring is the tile size,
+  max 46px; number about 36% of it, 700 weight, ink). The ring fills against the target (the team's
+  minimum if set, otherwise its headcount): bright `ring-ok` green when met, `ring-mid` orange from
+  half up, `ring-low` red under half. These brighter colours are for rings only, never text.
+  Zero shows an empty grey ring with an ink-3 number.
+- All grid colours are editable in the tool's settings; these are the defaults.
 
 ## Controls
 

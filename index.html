@@ -13,7 +13,7 @@
 :root{
   --ink:#231F20;--ink2:#5C6770;--ink3:#687076;--page:#F4F5F1;--surface:#FFFFFF;--line:#D8DDD7;--line2:#E9ECE7;
   --head:#F8F9F6;--hover:#F6F8F3;--selected:#EFF5E8;--ok:#3E7A22;--warn:#B25000;--bad:#C8102E;
-  --accent:#81BD41;--accent-ink:#231F20;--link:#4D652F;--sel:#4D652F;--confirm:#B25000;--shade:#E3E6DF;--empty:#F2F4EF;--today:#4D652F;--rail:#282E31;
+  --accent:#81BD41;--accent-ink:#231F20;--link:#4D652F;--sel:#4D652F;--confirm:#B25000;--shade:#D9DED5;--empty:#ECEEE9;--today:#4D652F;--band:#E8EEF3;--hovcol:#E2F0D2;--rail:#282E31;
   --shadow:none;
 }
 *{box-sizing:border-box}
@@ -99,6 +99,9 @@ a{color:var(--link)}
 /* day grid: every day is its own tile (DESIGN.md: Day grids) */
 .g{border-collapse:separate;border-spacing:3px;width:auto;table-layout:fixed;margin:-3px 0}
 .g tr.dates th:not(.nm){width:var(--tile,28px)}
+.g tr.dates th.we{width:calc(var(--tile,28px) * .45)}
+.g thead th.we .dn{font-size:11.5px}
+.g thead th.we .dw{font-size:10px}
 .g th,.g td{padding:0;border:0}
 .g thead th{position:sticky;top:0;z-index:3;height:46px;background:var(--surface);box-shadow:0 0 0 3px var(--surface);text-align:center;color:var(--ink2);vertical-align:bottom;padding-bottom:4px}
 .g thead th .dw{font-size:11px;font-weight:600;line-height:15px}
@@ -132,15 +135,16 @@ td.nw .cell{background:var(--shade)}
 .g tr.cover td span{display:block;font-size:13.5px;font-weight:700;text-align:center;padding-bottom:4px}
 .g tr.cover td.low span{color:var(--bad)}
 .gridbox{position:relative}
-.colband{position:absolute;top:0;z-index:0;display:none;background:var(--hovcol,#E2E7EB);border-radius:6px;pointer-events:none}
+.colband{position:absolute;top:0;z-index:0;display:none;background:var(--hovcol);border-radius:6px;pointer-events:none}
 .g{position:relative;z-index:1}
 .g .wk{position:relative}
-.g thead th.alt{background:var(--band,#F4F5F1);box-shadow:0 0 0 3px var(--band,#F4F5F1)}
-.g thead th.hl{background:var(--hovcol,#E2E7EB);box-shadow:0 0 0 3px var(--hovcol,#E2E7EB)}
+.g thead th.alt{background:var(--band);box-shadow:0 0 0 3px var(--band)}
+.g thead th.hl{background:var(--hovcol);box-shadow:0 0 0 3px var(--hovcol)}
 .g thead th.hl .dw,.g thead th.hl .dn{color:var(--ink)}
-.g td.alt:not(.nw) .cell{background:var(--surface)}
-.g td.alt.nw .cell{background:var(--shade)}
-.wkband{position:absolute;top:0;z-index:0;background:var(--band,#F4F5F1);pointer-events:none}
+.g td.alt .cell{background:var(--surface)}
+.g td.we .cell{background:transparent}
+.g td.we .cell:hover{box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.wkband{position:absolute;top:0;z-index:0;background:var(--band);pointer-events:none}
 .ring{position:relative;width:min(var(--tile,32px),46px);aspect-ratio:1/1;margin:3px auto}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke:var(--line2);stroke-width:3.6}
@@ -317,13 +321,13 @@ const TYPES0=[
   {code:'D',label:'Rostered day off',bg:'#D3D7D0',fg:'#231F20',kind:'off'},
   {code:'X',sym:'PVT',label:'Private leave (reason hidden)',bg:'#3F464B',fg:'#FFFFFF',kind:'off',system:1}
 ];
-const UI0={accent:'#81BD41',sel:'#4D652F',confirm:'#B25000',shade:'#E3E6DF',empty:'#F2F4EF',today:'#4D652F',rail:'#282E31',ringOk:'#2EB84F',ringMid:'#F7931E',ringLow:'#EF3B3B',band:'#F4F5F1',hovcol:'#E2E7EB'};
-const UIL=[['accent','Accent','Primary buttons, active menu item, selected row marker'],['rail','Side menu','Background of the menu on the left'],['today','Today marker',"Today's date and column in the calendar"],['band','Alternate weeks','Shading behind every second week'],['hovcol','Hover column','Band down the day you are pointing at'],['ringOk','Cover ring: covered','Ring when the team is fully in or at its minimum'],['ringMid','Cover ring: half or more','Ring when at least half are in'],['ringLow','Cover ring: under half','Ring when fewer than half are in'],['sel','Selected days','Outline on the days you have picked'],['confirm','To confirm outline','Border on days waiting for an answer'],['shade','Weekends and public holidays','Fill of the day tiles on days off'],['empty','Normal working day','Fill of an empty day tile']];
+const UI0={accent:'#81BD41',sel:'#4D652F',confirm:'#B25000',shade:'#D9DED5',empty:'#ECEEE9',today:'#4D652F',rail:'#282E31',ringOk:'#2EB84F',ringMid:'#F7931E',ringLow:'#EF3B3B',band:'#E8EEF3',hovcol:'#E2F0D2'};
+const UIL=[['accent','Accent','Primary buttons, active menu item, selected row marker'],['rail','Side menu','Background of the menu on the left'],['today','Today marker',"Today's date and column in the calendar"],['band','Alternate weeks','Shading behind every second week'],['hovcol','Hover column','Band down the day you are pointing at'],['ringOk','Cover ring: covered','Ring when the team is fully in or at its minimum'],['ringMid','Cover ring: half or more','Ring when at least half are in'],['ringLow','Cover ring: under half','Ring when fewer than half are in'],['sel','Selected days','Outline on the days you have picked'],['confirm','To confirm outline','Border on days waiting for an answer'],['shade','Public holidays and blocked days','Tall tile behind the sideways label'],['empty','Empty day tile','On white weeks; shaded weeks use white tiles']];
 const HOL0=[["2026-12-25","Christmas Day"],["2026-12-28","Boxing Day (observed)"],["2027-01-01","New Year's Day"],["2027-01-04","Day after New Year's Day (observed)"],["2027-02-01","Auckland Anniversary Day"],["2027-02-08","Waitangi Day (observed)"],["2027-03-26","Good Friday"],["2027-03-29","Easter Monday"],["2027-04-26","Anzac Day (observed)"],["2027-06-07","King's Birthday"],["2027-06-25","Matariki"],["2027-10-25","Labour Day"],["2027-12-27","Christmas Day (observed)"],["2027-12-28","Boxing Day (observed)"]];
 const SEED=[["Andrew Tough","o","A.........C....CCC....AAAA..OOOOO..OOOOO..OOOOO"],["Archana Shrestha","o","..........C....CCC....OOOO............AA..AAAAA"],["Benjamin Johnstone","o","....A..A..C....CCC....OOOO..OOOOO..OOOOO..OOOOO"],["Christine Rameka","o","....A.....C....CCC....OOOO....................."],["Dana Aumatangi","o",".......AAAC....CCC............................."],["Felicity Lister","o","..........C....CCC....AAAA....................."],["James McGeorge","o","..........C....CCC....AAAA....................."],["Karl Sciascia","o","..........C....CCC....OOOO....................."],["Tia Mayer","o","..........C....CCC....OOOO....................."],["Atama Munokoatini","w","..........C....CCC....WWWW......A..AAAAA......."],["Aria Wiratma","w","..........C....CCC....????....................."],["Esther Faiva","w","..........C....CCC....WWWW....................."],["Francesca Pere","w","..........C....CCC....WWWW......A..AAAAA......."],["Geoffrey Skelton","w","..........C....CCC....AAAA....................."],["Helen Kingi","w","....D..AAAC....CCC....AAAD....................."],["Jamiraquai Apelu","w","..........C....CCC....????....................."],["Jaryd Aumatangi","w","..........C....CCC....????....................."],["Jordan Symes","w",".......AAAC....CCC....AAAA..AAAAA.............."],["Krystle Rawiri","w","..........C....CCC....AAAA....................."],["Matthew Weeks","w",".......AAAC....CCC....AAAA..AAAAA.............."],["Micah Tocker","w","..........C....CCC....WWWW....................."],["Monika Jablonski","w","..........C....CCC....????..AAAAA.............."],["Moutere Rawiri","w","..........C....CCC....????....................."],["Muni Shaw","w","AAAAA..AAAC....CCC....AAAA....................."],["Piki Kingi","w",".......AAAC....CCC....AAAA....................."],["Ryan Stanley","w","..........C....CCC....AAAA....................."],["Salote Satele","w","..........C....CCC....WWWW....................."],["Uata Vea","w","..........C....CCC....????....................."],["Ziggy Mayer","w","..........C....CCC....DWWW....................."]];
 
 function seed(){
-  const d={v:1,pma:3,teams:[{id:'o',name:'Office'},{id:'w',name:'Warehouse',floor:1}],staff:[],leave:{},types:JSON.parse(JSON.stringify(TYPES0)),ui:{...UI0},holidays:HOL0.map(h=>({date:h[0],name:h[1]}))};
+  const d={v:1,pma:4,teams:[{id:'o',name:'Office'},{id:'w',name:'Warehouse',floor:1}],staff:[],leave:{},types:JSON.parse(JSON.stringify(TYPES0)),ui:{...UI0},holidays:HOL0.map(h=>({date:h[0],name:h[1]}))};
   SEED.forEach(([name,team,str],i)=>{const id='s'+(i+1);d.staff.push({id,name,team,active:true});const L={};[...str].forEach((c,k)=>{if(c!=='.')L[addDays('2026-12-14',k)]=c});d.leave[id]=L});
   return d;
 }
@@ -333,7 +337,8 @@ function migrate(d){
   d.types.forEach(t=>{if(!t.sym)t.sym=t.code==='X'?'PVT':t.code;if(!t.key&&!t.system)t.key=t.code});
   if((d.pma||0)<3&&d.ui){if(!d.ui.shade||d.ui.shade.toUpperCase()==='#ECEEE9')d.ui.shade=UI0.shade;if(!d.ui.empty||d.ui.empty.toUpperCase()==='#FFFFFF')d.ui.empty=UI0.empty}
   if((d.pma||0)<2){if(d.ui)d.ui.today=UI0.today}
-  d.pma=3;
+  if((d.pma||0)<4&&d.ui){['shade','empty','band','hovcol'].forEach(k=>d.ui[k]=UI0[k])}
+  d.pma=4;
   d.ui={...UI0,...(d.ui||{})};d.leave=d.leave||{};d.blocks=d.blocks||[];d.holidays=d.holidays||[];d.teams=d.teams||[];d.staff=d.staff||[];
   return d;
 }
@@ -491,9 +496,9 @@ function shown(c){if(!c)return c;const T=TT();if(priv&&T[c]&&T[c].private)return
 function gridSize(){
   const phone=innerWidth<700,nameW=phone?118:210;
   const availW=Math.max(280,(phone?innerWidth-24:innerWidth-48-(innerWidth>1199?380+20:0))-2-24-nameW);
-  const N=phone?7:weeks==='fit'?Math.min(56,Math.max(7,Math.floor(availW/44/7)*7)):weeks*7;
-  const tile=phone?0:Math.max(30,Math.min(58,Math.floor(availW/N)-3));
-  return{phone,nameW,N,tile};
+  const N=phone?7:weeks==='fit'?Math.min(56,Math.max(7,Math.floor(availW/(44*6/7)/7)*7)):weeks*7;
+  const tile=phone?0:Math.max(30,Math.min(58,Math.floor(availW/(N*5/7+N*2/7*.45))-3));
+  return{phone,nameW,N,tile,width:phone?0:nameW+Math.round(N*5/7*(tile+3)+N*2/7*(tile*.45+3))+6};
 }
 function vCal(){
   const T=TT(),G=gridSize(),N=G.N,days=[...Array(N)].map((_,k)=>addDays(start,k)),td=today(),ro=!canEdit();
@@ -510,10 +515,10 @@ function vCal(){
     '<span'+(tbc.size?' class="warn"':'')+'><b class="num">'+tbc.size+'</b> to confirm in view</span>'+
     (nextHol?'<span>Next public holiday <b>'+esc(nextHol.name.replace(/ \(observed\)/,''))+'</b>, '+esc(fmt(nextHol.date))+'</span>':'')+'</div>';
   const head='<tr class="dates"><th class="nm" scope="col" style="width:'+G.nameW+'px">Staff</th>'+days.map(x=>{const d=parse(x),nw=nonwork(x);
-    const bk=blockOf(x),wk=(d.getDay()===1&&x!==days[0]);const alt=Math.floor(days.indexOf(x)/7)%2===1;return '<th scope="col" data-day="'+x+'" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(alt?'alt ':'')+(canEdit()?'clk':'')+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc((bk?bk.label+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(canEdit()?' · click to block or unblock this day':''))+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div></th>'}).join('')+'</tr>';
+    const bk=blockOf(x),wk=(d.getDay()===1&&x!==days[0]);const alt=Math.floor(days.indexOf(x)/7)%2===1,we=d.getDay()===0||d.getDay()===6;return '<th scope="col" data-day="'+x+'" class="'+(nw?'nw ':'')+(we?'we ':'')+(x===td?'td ':'')+(alt?'alt ':'')+(canEdit()?'clk':'')+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc((bk?bk.label+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(canEdit()?' · click to block or unblock this day':''))+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div></th>'}).join('')+'</tr>';
   const cover=D.teams.map(team=>{const ppl=D.staff.filter(s=>s.active&&s.team===team.id);if(!ppl.length||(teamF!=='all'&&teamF!==team.id))return'';
     const min=+team.min||0;
-    return '<tr class="cover"><th class="nm" scope="row">'+esc(team.name)+' in'+(min?'<small>min '+min+'</small>':'')+'</th>'+days.map(x=>{const wc=(parse(x).getDay()===1&&x!==days[0])?' wk':'';if(nonwork(x))return '<td class="nw'+wc+'"></td>';
+    return '<tr class="cover"><th class="nm" scope="row">'+esc(team.name)+' in'+(min?'<small>min '+min+'</small>':'')+'</th>'+days.map(x=>{const wc=(parse(x).getDay()===1&&x!==days[0])?' wk':'';if(nonwork(x))return '<td class="nw"></td>';
       const n=ppl.filter(s=>!off(s.id,x)).length,goal=min||ppl.length,f=Math.min(1,n/goal);
       const st=n===0?'none':f>=1?'ok':f>=.5?'mid':'bad';
       return '<td class="'+wc+'" title="'+esc(team.name+': '+n+' of '+ppl.length+' in'+(min?' · minimum '+min:''))+'"><div class="ring '+st+'"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/>'+(n?'<circle class="arc" cx="18" cy="18" r="15.5" stroke-dasharray="'+(f*97.39).toFixed(1)+' 97.39"/>':'')+'</svg><b class="num">'+n+'</b></div></td>'}).join('')+'</tr>'}).join('');
@@ -525,7 +530,7 @@ function vCal(){
   const selSids=new Set([...sel.keys].map(k=>k.split('|')[0]));
   let body='';
   rowsOut.forEach((r,ri)=>{
-    const tdFor=(x,k,inner,cls)=>{const b=blk[k];const wc=(Math.floor(k/7)%2===1)?' alt':'';cls=(cls||'')+wc;if(b){if(ri>0)return'';return '<td class="blk'+wc+'" rowspan="'+nRows+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc(b.label+(b.hol?' (public holiday)':''))+'"><span class="vt">'+esc(b.label)+'</span></td>'}return '<td class="'+cls+'">'+inner+'</td>'};
+    const tdFor=(x,k,inner,cls)=>{const b=blk[k];const dw=parse(x).getDay(),wc=(Math.floor(k/7)%2===1?' alt':'')+(dw===0||dw===6?' we':'');cls=(cls||'')+wc;if(b){if(ri>0)return'';return '<td class="blk'+wc+'" rowspan="'+nRows+'"'+(canEdit()?' data-a="blockday" data-d="'+x+'"':'')+' title="'+esc(b.label+(b.hol?' (public holiday)':''))+'"><span class="vt">'+esc(b.label)+'</span></td>'}return '<td class="'+cls+'">'+inner+'</td>'};
     if(r.grp){body+='<tr class="grp"><th class="nm" scope="row">'+esc(r.grp.name)+'<small>'+r.n+'</small></th>'+days.map((x,k)=>tdFor(x,k,'','')).join('')+'</tr>';return}
     const s=r.p,on=selSids.has(s.id);
     body+='<tr class="'+(on?'on':'')+'"><th class="nm" scope="row" data-a="pick" data-s="'+s.id+'">'+esc(s.name)+'</th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x]);const nw=nonwork(x);
@@ -543,7 +548,7 @@ function vCal(){
     '<div class="bar2">'+teamTabs+'</div>'+
     facts+
     (active.length?'':'<div class="empty">No staff match. Clear the search or pick another team.</div>')+
-    '<div class="gridbox'+(ro?' ro':'')+'"'+(active.length?'':' hidden')+'><table class="g'+(G.phone?' fit':'')+'" style="'+(G.phone?'':'--tile:'+G.tile+'px;width:'+(G.nameW+N*(G.tile+3)+6)+'px')+'"><thead>'+head+cover+'</thead><tbody>'+body+'</tbody></table></div></section>';
+    '<div class="gridbox'+(ro?' ro':'')+'"'+(active.length?'':' hidden')+'><table class="g'+(G.phone?' fit':'')+'" style="'+(G.phone?'':'--tile:'+G.tile+'px;width:'+G.width+'px')+'"><thead>'+head+cover+'</thead><tbody>'+body+'</tbody></table></div></section>';
   // side panel
   const ks=[...sel.keys].map(k=>k.split('|')),ppl=[...new Set(ks.map(x=>x[0]))],dd=[...new Set(ks.map(x=>x[1]))].sort();
   const who=ppl.length===1?(D.staff.find(s=>s.id===ppl[0])||{}).name:ppl.length?ppl.length+' people':'Nothing selected';
@@ -557,7 +562,7 @@ function vCal(){
       '<div class="keys">'+D.types.filter(t=>!t.system).map(t=>'<button class="kb" data-a="apply" data-c="'+esc(t.code)+'" '+dis+' title="Press '+esc(t.key||t.code)+'">'+cap(t)+'<span>'+esc(t.label)+'</span><kbd>'+esc(t.key||t.code)+'</kbd></button>').join('')+
       '<button class="kb" data-a="apply" data-c="." '+dis+' title="Press Delete"><span class="cap" style="background:var(--empty);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)">⌫</span><span>Clear – normal day</span><kbd>Del</kbd></button></div>'+
       '<label class="chk"><input type="checkbox" data-a="priv" '+(priv?'checked':'')+'> Show sick, bereavement and family violence leave as “Private” on this screen</label></section>'+
-    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Block a whole day.</b> Click its date at the top and give it a label, such as Stocktake. It shows sideways down the day.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
+    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Block a whole day.</b> Click its date at the top and give it a label, such as Stocktake. It shows sideways down the day.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Weeks alternate white and slate; weekends are the narrow gaps between them.')
   : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
     howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Read the symbols</b> using the key. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
   return '<div class="wrap"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
