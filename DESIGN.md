@@ -123,6 +123,10 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
   The grid scrolls when a drag reaches its edge.
 - Empty working day: `tile`. Day off (weekend, public holiday): `shade`. A value fills its tile in
   its own colour with its symbol centred (11px/700; symbols up to 4 characters shrink to fit).
+- While days are selected, the person's whole row fills `selected` with a 3px `green` bar on the name, the
+  row scrolls to the middle of the grid, and an edit bar fixed to the bottom of the screen (same `selected`
+  fill, 2px `green` top rule) shows who and which days, with every status as a button and its key.
+  Setting a status clears the selection straight away and says what was set ("Ctrl+Z to undo").
 - Every tile behaves like a button: hover draws a 1.5px ink-3 inset outline, selection a 2px
   `green-text` inset outline with a white inner ring.
 - Public holidays are a value like any leave type: symbol PH, a pale grey tile with diagonal stripes,
