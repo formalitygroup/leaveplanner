@@ -338,6 +338,9 @@ button.kb:disabled{opacity:.45;cursor:default;background:none}
   .report h2{break-after:avoid}.rtab tr{break-inside:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--ink2);padding:2px 4px}.legend span{display:flex;align-items:center;gap:7px}.legend .cap{width:22px;height:22px;font-size:10px}
+.howd .doc{border-top:0;padding-top:4px}.howd .doc>h2{display:none}
+.flts .chk{font-weight:600;color:var(--ink2);font-size:12px}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(35,31,32,.32);display:flex;align-items:center;justify-content:center;padding:16px}
 .modal .card{width:min(440px,100%)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:7px;font-size:13px;font-weight:600;z-index:50;box-shadow:0 4px 16px rgba(35,31,32,.2)}
@@ -512,7 +515,7 @@ async function wipFile(f){wipMsg='Reading '+f.name+'… big files take a few sec
   render()}
 let openDay=null;
 function drawDay(){const sc=$('.drawer');const top=sc?sc.scrollTop:0;document.querySelectorAll('.drawer,.dscrim').forEach(x=>x.remove());
-  if(!openDay||!ROLE||view!=='cal')return;const w=document.createElement('div');w.innerHTML=vDay(openDay);[...w.children].forEach(c=>document.body.appendChild(c));
+  if(!openDay||!ROLE||(view!=='cal'&&openDay!=='how'))return;const w=document.createElement('div');w.innerHTML=vDay(openDay);[...w.children].forEach(c=>document.body.appendChild(c));
   const n=$('.drawer');if(n){n.scrollTop=top;if(!sc){const b=n.querySelector('[data-a=dclose]');if(b)b.focus()}}}
 function dayCtx(d){
   const T=TT(),ed=canEdit(),h=isHol(d),act=D.staff.filter(x=>x.active),tm=Object.fromEntries(D.teams.map((t,i)=>[t.id,i]));
@@ -547,22 +550,21 @@ function jobRow(j,c){const o=openJobs.has(j.id),n=(j.staff||[]).length;
 function peopleIn(c){const {inP,js,d}=c,on={};js.forEach(j=>(j.staff||[]).forEach(sid=>(on[sid]=on[sid]||[]).push(j.id)));
   return D.teams.map(t=>{const p=inP.filter(x=>x.team===t.id);return p.length?'<h4 class="dh4">'+esc(t.name)+'<span>'+p.length+'</span></h4><ul class="away">'+p.map(x=>'<li><span>'+esc(x.name)+'</span>'+(on[x.id]?'<em style="color:var(--ink);font-weight:600">On '+esc(on[x.id].join(', '))+'</em>':(D.leave[x.id]||{})[d]==='?'?'<em style="color:var(--warn)">To confirm</em>':'')+'</li>').join('')+'</ul>':''}).join('')||'<p class="hint" style="margin:6px 0 0">No one is in this day.</p>'}
 function vDay(d){
+  if(d==='how')return '<div class="dscrim" data-a="dclose"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="How to use this page"><div class="dhd"><h2>How to use this page</h2><button class="btn" data-a="dclose">Close</button></div><div class="howd">'+curHow+'</div></aside>';
   const dh=(t,inner)=>'<div class="dscrim" data-a="dclose"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="'+esc(t)+'">'+inner+'</aside>';
   if(d==='list'){const ids=new Set(listIds),js=(D.jobs||[]).filter(j=>ids.has(j.id)).sort((a,b)=>(a.date+(a.due||'')+a.id).localeCompare(b.date+(b.due||'')+b.id));
     const byD={};js.forEach(j=>(byD[j.date]=byD[j.date]||[]).push(j));
     const t=(listMode==='open'?'Need staff':'FF jobs')+', '+fmt(listRange[0],{day:'numeric',month:'short'})+' – '+fmt(listRange[1],{day:'numeric',month:'short'});
     return dh(t,'<div class="dhd"><h2>'+esc(t)+'</h2><button class="btn" data-a="dclose">Close</button></div>'+
       '<div class="dsub"><span><b class="num">'+js.length+'</b> job'+(js.length===1?'':'s')+'</span>'+(listMode==='open'?'<button class="link" data-a="fjobs" data-f="all">Show all jobs</button>':'<button class="link" data-a="fjobs" data-f="open">Only those needing staff</button>')+'</div>'+
-      (js.length?Object.keys(byD).map(x=>{const c=dayCtx(x);return '<button class="dday" data-a="day" data-d="'+x+'">'+esc(fmt(x,{weekday:'long',day:'numeric',month:'long'}))+'<span>'+c.inP.length+' in · '+c.away.length+' away</span></button>'+byD[x].map(j=>jobRow(j,c)).join('')}).join(''):'<p class="hint" style="margin:14px 0">No jobs to show.</p>')+
-      '<div style="margin-top:22px">'+howCard(['<b>Click a job</b> to open its details and put staff on it. Click it again to close it.','<b>Click a day heading</b> to see who’s in and away that day.'],'')+'</div>')}
+      (js.length?Object.keys(byD).map(x=>{const c=dayCtx(x);return '<button class="dday" data-a="day" data-d="'+x+'">'+esc(fmt(x,{weekday:'long',day:'numeric',month:'long'}))+'<span>'+c.inP.length+' in · '+c.away.length+' away</span></button>'+byD[x].map(j=>jobRow(j,c)).join('')}).join(''):'<p class="hint" style="margin:14px 0">No jobs to show.</p>'))}
   const c=dayCtx(d),{h,js,away,lv,ed,cov}=c;
   return dh(fmt(d,{weekday:'long',day:'numeric',month:'long'}),
     '<div class="dhd"><button class="btn sq36" data-a="dstep" data-n="-1" aria-label="Previous day">‹</button><h2>'+esc(fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</h2><button class="btn sq36" data-a="dstep" data-n="1" aria-label="Next day">›</button><button class="btn" data-a="dclose">Close</button></div>'+
     '<div class="dsub">'+(h?'<span><b>'+esc(h.name)+'</b></span>':'')+cov+(js.length?'<span><b class="num">'+js.length+'</b> FF job'+(js.length>1?'s':'')+'</span>':'')+'</div>'+
     '<section class="dsec"><h3>In ('+c.inP.length+')</h3>'+peopleIn(c)+'</section>'+
     (away.length?'<section class="dsec"><h3>Away ('+away.length+')</h3><ul class="away">'+away.map(x=>'<li><span>'+esc(x.name)+'</span><em>'+esc(lv(x.id).label)+'</em></li>').join('')+'</ul></section>':'')+
-    '<section class="dsec"><h3>FF jobs'+(js.length?' ('+js.length+')':'')+'</h3>'+(js.length?js.map(j=>jobRow(j,c)).join(''):noJobs())+'</section>'+
-    '<div style="margin-top:22px">'+howCard(['<b>Who’s in and away</b> comes first. “On 375933” beside a name means they’re on that job.',ed?'<b>Click a job</b> to open its details and put staff on it with “Add staff”. Only people who are in that day can be picked.':'<b>Click a job</b> to see its details and who’s on it.','<b>JOBS 2</b> under a date means two FF jobs go out that day. A dot on a tile means that person is on a job; red means they’re on leave too.','<b>Step through days</b> with ‹ ›. Esc or Close goes back to the calendar.'],ed?'Jobs come from the WIP. Update them in Settings → FF jobs; staff you’ve assigned stay with the job.':'View-only access.')+'</div>')}
+    '<section class="dsec"><h3>FF jobs'+(js.length?' ('+js.length+')':'')+'</h3>'+(js.length?js.map(j=>jobRow(j,c)).join(''):noJobs())+'</section>')}
 let openJobs=new Set(),listIds=[],listMode='all',listRange=['',''];
 /* ---------- state ---------- */
 let D=null,ROLE=null,CODE='',VER=0,view='cal',start=mondayOf(today()),sel={keys:new Set(),anchor:null};
@@ -674,7 +676,7 @@ const ICON={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function render(){
   const nb=(v,l)=>'<button data-a="view" data-v="'+v+'" class="'+(view===v?'on':'')+'" aria-current="'+(view===v?'page':'false')+'">'+l+'</button>';
   $('#nav').innerHTML=ROLE?nb('cal','Calendar')+nb('rep','Reports')+(canEdit()?nb('set','Settings'):''):'';
-  if(ROLE){if(!$('#qbox'))$('#topacts').innerHTML='<label class="dsearch" id="qbox">'+ICON.search+'<input data-a="q" placeholder="Find staff" aria-label="Find staff" value="'+esc(q)+'"></label><button class="tbtn" data-a="csv">Export to Excel</button><button class="tbtn" data-a="lock">'+ICON.lock+'Lock</button>';
+  if(ROLE){if(!$('#qbox'))$('#topacts').innerHTML='<label class="dsearch" id="qbox">'+ICON.search+'<input data-a="q" placeholder="Find staff" aria-label="Find staff" value="'+esc(q)+'"></label><button class="tbtn" data-a="how">How to use this page</button><button class="tbtn" data-a="csv">Export to Excel</button><button class="tbtn" data-a="lock">'+ICON.lock+'Lock</button>';
     $('#qbox').style.display=view==='cal'?'':'none'}
   else $('#topacts').innerHTML='';
   statusBar();banner();
@@ -713,7 +715,7 @@ function cellStyle(c,day,picked,T){
   return st;
 }
 function shown(c,day){if(!c&&day&&isHol(day))c='H';if(!c)return c;const T=TT();if(priv&&T[c]&&T[c].private)return'X';return c}
-let tileAdj=0,centred=null;
+let tileAdj=0,centred=null,curHow='';
 function editBar(){
   const old=$('#ebar');if(old)old.remove();
   const on=ROLE&&view==='cal'&&canEdit()&&sel.keys.size>0;document.body.classList.toggle('editing',!!on);
@@ -742,10 +744,9 @@ function gridSize(){
     if(weeks==='fit'){const N=Math.min(56,Math.max(7,Math.floor(avail/44/7)*7));return{N,tile:Math.max(30,Math.min(58,Math.floor(avail/N)-3))}}
     const N=weeks*7,gaps=(N/7-1)*9,we=N*2/7;
     return{N,tile:cinch?Math.floor((avail-gaps-N*3-8)/((N-we)+we*.5)):Math.floor((avail-gaps-8)/N)-3}};
-  let nameW=210,rail=true,cinch=false,r=calc(true,false,nameW);
+  let nameW=210,rail=false,cinch=false,r=calc(false,false,nameW);
   if(weeks!=='fit'){
     if(r.tile<40){cinch=true;r=calc(true,true,nameW)}
-    if(r.tile<38&&innerWidth>1199){rail=false;r=calc(false,cinch,nameW)}
     if(r.tile<32){nameW=168;r=calc(rail,cinch,nameW)}}
   const tile=Math.max(22,Math.min(58,r.tile)-tileAdj);
   return{phone,nameW,N:r.N,tile,wt:cinch?Math.max(14,Math.round(tile*.5)):0,rail}}
@@ -806,7 +807,7 @@ function vCal(){
   const wk=G.phone?'':'<div class="tabs" role="group" aria-label="Weeks shown">'+[['fit','Fit'],[1,'1 week'],[2,'2 weeks'],[4,'4 weeks']].map(([v,l])=>'<button data-a="weeks" data-n="'+v+'" class="'+(weeks===v?'on':'')+'" aria-pressed="'+(weeks===v)+'">'+l+'</button>').join('')+'</div>';
   const tl=D.types.filter(t=>!t.system&&t.code!=='H');
   const sel2=(a,v,opts,lab)=>'<label class="flt">'+lab+'<select class="inp" data-a="'+a+'">'+opts.map(([k,l])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></label>';
-  const filters='<div class="flts">'+sel2('sort',sortBy,[['order','My order'],['name','Name A–Z'],['leave','Most leave first'],...tl.map(t=>['type:'+t.code,t.label+' first'])],'Sort')+
+  const filters='<div class="flts">'+(canEdit()?'<label class="chk" title="Show sick and bereavement leave as PVT on this screen"><input type="checkbox" data-a="priv"'+(priv?' checked':'')+'> Private view</label>':'')+sel2('sort',sortBy,[['order','My order'],['name','Name A–Z'],['leave','Most leave first'],...tl.map(t=>['type:'+t.code,t.label+' first'])],'Sort')+
     sel2('show',showF,[['all','Everyone'],['inday',workDay===td?'In today':'In on '+fmt(workDay)],['awayday',workDay===td?'Away today':'Away on '+fmt(workDay)],['off','Anyone on leave'],['none','No leave'],['jobs','On an FF job'],...tl.map(t=>['type:'+t.code,'Has '+t.label.toLowerCase()])],'Show')+
     (D.crews.length?sel2('crew',crewF,[['all','All crews'],...D.crews.map(c=>[c.id,c.name]),['_nocrew','No crew']],'Crew')+sel2('group',groupBy,[['team','Team'],['crew','Crew']],'Group by'):'')+
     ((sortBy!=='order'||showF!=='all'||(D.crews.length&&(crewF!=='all'||groupBy!=='team')))?'<button class="link" data-a="resetflt">Reset</button>':'')+'</div>';
@@ -827,16 +828,11 @@ function vCal(){
   const selTxt=ks.length?rng+' · '+ks.length+(ks.length===1?' day':' days'):(G.phone?'Tap a day in someone’s row':'Drag across the days you want, or click one');
   const cap=t=>'<span class="cap" style="'+symFs(t.sym||t.code)+patCss(t)+'background-color:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':(t.bg.toUpperCase()==='#FFFFFF'?'box-shadow:inset 0 0 0 1px var(--line)':''))+'">'+esc(t.sym||t.code)+'</span>';
   const dis=ks.length?'':'disabled';
-  const panel=canEdit()?
-    '<section class="pane'+(ks.length?' live':'')+'"><div class="pane-h"><h2>Set status</h2><button class="link" data-a="clear">Clear</button></div>'+
-      '<div class="who"><b>'+esc(who)+'</b><span>'+esc(selTxt)+'</span></div>'+
-      '<div class="keys">'+D.types.filter(t=>!t.system).map(t=>'<button class="kb" data-a="apply" data-c="'+esc(t.code)+'" '+dis+' title="Press '+esc(t.key||t.code)+'">'+cap(t)+'<span>'+esc(t.label)+'</span><kbd>'+esc(t.key||t.code)+'</kbd></button>').join('')+
-      '<button class="kb" data-a="apply" data-c="." '+dis+' title="Press Delete"><span class="cap" style="background:var(--empty);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)">⌫</span><span>Clear – normal day</span><kbd>Del</kbd></button></div>'+
-      '<label class="chk"><input type="checkbox" data-a="priv" '+(priv?'checked':'')+'> Show sick and bereavement leave as “Private” on this screen</label></section>'+
-    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Click a date</b> to see that day’s FF jobs and put staff on them. JOBS 2 under a date means two jobs go out. Click “FF jobs in view” or “need staff” to list them.','<b>Click a name</b> to open notes on that person. Click it again, or another name, to close them.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see. Sort and Show reorder and filter by the leave in view, e.g. Annual leave first. Make crews (e.g. Dispatch) in Settings, then filter or group by them. The counts above the grid (away, to confirm, on FF jobs) are filters too: click one, click again to clear.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
-  : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
-    howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Click a date</b> to see its FF jobs and who’s on them.','<b>Read the symbols</b> using the key. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
-  return '<div class="wrap'+(G.rail===false?' wide':'')+'"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
+  curHow=canEdit()?
+    howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type in the green bar at the bottom, or press its key. The days unselect once set. Delete clears, Esc cancels.','<b>Click a date</b> to see that day’s FF jobs and put staff on them. JOBS 2 under a date means two jobs go out. Click “FF jobs in view” or “need staff” to list them.','<b>Click a name</b> to open notes on that person. Click it again, or another name, to close them.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see. Sort and Show reorder and filter by the leave in view, e.g. Annual leave first. Make crews (e.g. Dispatch) in Settings, then filter or group by them. The counts above the grid (away, to confirm, on FF jobs) are filters too: click one, click again to clear.','<b>Private view.</b> Tick “Private view” above the grid before sharing your screen: sick and bereavement leave then show as PVT.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
+  :howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Click a date</b> to see its FF jobs and who’s on them.','<b>Read the symbols</b> using the key under the grid. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
+  const legend=canEdit()?'':'<div class="legend">'+D.types.filter(t=>!t.private).map(t=>'<span>'+cap(t)+esc(t.label)+'</span>').join('')+'</div>';
+  return '<div class="wrap"><div class="main">'+grid+legend+'</div></div>';
 }
 let setTab=ls('lp-settab','people'),pSel=new Set();
 function vSettings(){
@@ -899,7 +895,8 @@ function vSettings(){
       D.types.map(t=>'<div style="'+pv+symFs(t.sym||t.code)+patCss(t)+'background-color:'+t.bg+';color:'+t.fg+';'+(t.code==='?'?'box-shadow:inset 0 0 0 1.5px var(--confirm)':'')+'">'+esc(t.sym||t.code)+'</div>').join('')+
       '<div style="'+pv+'background:var(--empty)"></div><div style="'+pv+'background:var(--shade)"></div><div style="'+pv+'background:'+T.A.bg+';color:'+T.A.fg+';box-shadow:inset 0 0 0 2px var(--sel),inset 0 0 0 4px #fff">A</div></div><div class="hint" style="margin-top:10px">Each leave type, a working day, a weekend and a selected day.</div></section>'}
   help.push('<b>Everything saves as you go.</b> Undo with Ctrl+Z on the Calendar.');
-  return '<div class="wrap"><div class="main">'+head+main+'</div><aside class="rail">'+side+howCard(help,foot)+'</aside></div>';
+  curHow=howCard(help,foot);
+  return '<div class="wrap"><div class="main">'+head+main+'</div>'+(side?'<aside class="rail">'+side+'</aside>':'')+'</div>';
 }
 
 /* ---------- reports ---------- */
@@ -967,7 +964,8 @@ function vReport(){
     out+='<h2>Notes on people</h2>'+(np.length?'<table class="rtab"><thead><tr><th style="width:220px">Name</th><th>Notes</th></tr></thead><tbody>'+np.map(p=>'<tr><th scope="row" style="font-weight:600">'+esc(p.name)+'</th><td style="white-space:pre-wrap">'+esc(D.notes[p.id])+'</td></tr>').join('')+'</tbody></table>':'<p class="hint">No notes for these people.</p>')}
   out+='</article>';
   const how=howCard(['<b>Pick the dates</b> with From and To, or a quick range such as Next week.','<b>Pick the people</b> by team'+(D.crews.length?' or crew':'')+', and choose working days only or every day.','<b>Tick what to include:</b> cover by day, who’s in and away (as a grid or day by day), leave totals, FF jobs'+(ed?', notes':'')+'.','<b>Print or save as PDF</b> prints just the report, landscape. <b>Export to Excel</b> downloads the same sections as a spreadsheet file.'],'The report updates as you change anything. Your choices are remembered on this device.');
-  return '<div class="wrap"><div class="main">'+builder+out+'</div><aside class="rail">'+how+'</aside></div>'}
+  curHow=how;
+  return '<div class="wrap"><div class="main">'+builder+out+'</div></div>'}
 function repCsv(){
   const Q=repData(),{T,days,work,js,ppl,code,off,onJob}=Q,q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',L=[];const row=a=>L.push(a.map(q).join(','));
   const dl=x=>fmt(x,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
@@ -1011,7 +1009,8 @@ document.addEventListener('click',e=>{
   else if(a==='jtog'){const id=el.dataset.j;openJobs.has(id)?openJobs.delete(id):openJobs.add(id);drawDay()}
   else if(a==='stab'){setTab=el.dataset.t;lsSet('lp-settab',setTab);render();scrollTo(0,0)}
   else if(a==='dclose'){const wasList=openDay==='list';openDay=null;drawDay();if(wasList)render()}
-  else if(a==='dstep'){if(openDay&&openDay!=='list'){openDay=addDays(openDay,+el.dataset.n);drawDay()}}
+  else if(a==='how'){openDay=openDay==='how'?null:'how';drawDay()}
+  else if(a==='dstep'){if(openDay&&/^\d{4}-/.test(openDay)){openDay=addDays(openDay,+el.dataset.n);drawDay()}}
   else if(a==='csv')exportCsv();
   else if(a==='undo')undo();
   else if(!canEdit())return;

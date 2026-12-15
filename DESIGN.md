@@ -85,7 +85,7 @@ These are why output looks "AI-generated". Never use them:
   a 3px `green` underline), then on the right the save status, search, secondary actions and Lock.
   Buttons in the bar are outlined in white at 22%. No side rail.
 - Filters for a view (teams, periods) sit inside the view as text tabs with a 2px `green` underline.
-- Content: one main column plus an optional right column (320 to 380px). Only the data sheet
+- Content: one main column. A right column (320 to 380px) only where it shows something live, such as a colour preview; day grids use the full width. Only the data sheet
   (the table or grid) sits on a white `surface` with a 1px `line` border and 8px radius.
   Everything else sits on the page and is separated by space and a single rule: a 2px `green`
   rule starts a section, a 1px `line` rule separates items.
@@ -114,8 +114,7 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
 - Tiles are sized to the screen and always square: 30 to 58px, worked out from the width available.
   The default period is "Fit": as many whole weeks as fit with tiles of at least 41px; people can
   also pick 1, 2 or 4 weeks. On phones a week fills the width. When a chosen period would squeeze tiles
-  under 40px, the grid cinches: weekend columns go half-width, the right column drops below the grid,
-  and tiles may go down to 22px, so the whole period fits without scrolling sideways.
+  under 40px, the grid cinches: weekend columns go half-width, and tiles may go down to 22px, so the whole period fits without scrolling sideways.
 - Text scales with the tile: symbols about 36% of the tile (11 to 16px), names 14px, dates 14px/700.
 - Select by dragging: a drag draws a rectangle across days and people (weekends and closed days
   inside it are skipped). Click selects one tile, shift-click stretches from the last one,
@@ -175,10 +174,10 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
 - Wording says exactly what happens ("Export to Excel", "Add staff", "Open planner"), never "Get started".
 
 ## Help on every screen
-
-Every screen ends its right column (or its page, on phones) with **How to use this page**,
-set like the PMA document clauses: a 2px `green` rule, the heading, then numbered rows with the
-number in `green-text` in a narrow left column and one short instruction each.
+Every screen has **How to use this page**, opened from a "How to use this page" button in the menu bar
+(not shown on the page by default). It opens in the right-hand panel, set like the PMA document clauses:
+numbered rows with the number in `green-text` in a narrow left column and one short instruction each.
+The lock screen, which has no menu bar, shows it under the form.
 
 ## Copy
 
