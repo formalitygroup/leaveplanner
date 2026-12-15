@@ -113,7 +113,9 @@ Any grid of people by days is built from separate tiles, never a ruled spreadshe
   (`border-spacing: 3px` on a white sheet). No cell borders or gridlines.
 - Tiles are sized to the screen and always square: 30 to 58px, worked out from the width available.
   The default period is "Fit": as many whole weeks as fit with tiles of at least 41px; people can
-  also pick 1, 2 or 4 weeks. On phones a week fills the width.
+  also pick 1, 2 or 4 weeks. On phones a week fills the width. When a chosen period would squeeze tiles
+  under 40px, the grid cinches: weekend columns go half-width, the right column drops below the grid,
+  and tiles may go down to 22px, so the whole period fits without scrolling sideways.
 - Text scales with the tile: symbols about 36% of the tile (11 to 16px), names 14px, dates 14px/700.
 - Select by dragging: a drag draws a rectangle across days and people (weekends and closed days
   inside it are skipped). Click selects one tile, shift-click stretches from the last one,

@@ -127,6 +127,12 @@ td.nw .cell{background:var(--shade)}
 .g tr.cover td span{display:block;font-size:13.5px;font-weight:700;text-align:center;padding-bottom:4px}
 .g tr.cover td.low span{color:var(--bad)}
 .g .wg{padding-left:9px}
+.g.cinch tr.dates th.we,.g.cinch td.we{width:var(--wt)}
+.g.cinch td.we .cell{width:var(--wt);font-size:8px}
+.g.cinch th.we .dw,.g.cinch th.we .dn{font-size:10px}
+.g.cinch th.we .ff{font-size:8px;padding:1px 2px}
+.g.cinch .ring{width:min(var(--tile,32px),40px)}
+.wrap.wide .rail{max-width:none;flex-basis:100%;position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-items:start}
 .sheet .bar2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .flts{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 0}
 .flt{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink2)}
@@ -659,7 +665,8 @@ function render(){
   else $('#topacts').innerHTML='';
   statusBar();banner();
   if(!ROLE){openDay=null;drawDay();$('#app').innerHTML=vLock();const i=$('#code');if(i)i.focus();return}
-  $('#app').innerHTML=view==='set'&&canEdit()?vSettings():view==='rep'?vReport():vCal();
+  $('#app').innerHTML=view==='set'&&canEdit()?vSettings():view==='rep'?vReport():(tileAdj=0,vCal());
+  if(view==='cal'&&innerWidth>=700){for(let i=0;i<3;i++){const g=$('.gridbox');if(!g||g.hidden)break;const over=g.scrollWidth-g.clientWidth;if(over<=1)break;tileAdj+=Math.max(1,Math.ceil(over/(g.querySelectorAll('tr.dates th:not(.nm):not(.we)').length||1)));$('#app').innerHTML=vCal()}}
   drawDay();
 }
 function banner(){
@@ -689,13 +696,20 @@ function cellStyle(c,day,picked,T){
   return st;
 }
 function shown(c,day){if(!c&&day&&isHol(day))c='H';if(!c)return c;const T=TT();if(priv&&T[c]&&T[c].private)return'X';return c}
+let tileAdj=0;
 function gridSize(){
-  const phone=innerWidth<700,nameW=phone?118:210;
-  const availW=Math.max(280,(phone?innerWidth-24:innerWidth-48-(innerWidth>1199?380+20:0))-2-24-nameW);
-  const N=phone?7:weeks==='fit'?Math.min(56,Math.max(7,Math.floor(availW/44/7)*7)):weeks*7;
-  const tile=phone?0:Math.max(30,Math.min(58,Math.floor(availW/N)-3));
-  return{phone,nameW,N,tile};
-}
+  const phone=innerWidth<700;if(phone)return{phone,nameW:118,N:7,tile:0,wt:0,rail:true};
+  const calc=(railOn,cinch,nameW)=>{const avail=Math.max(280,innerWidth-48-(railOn&&innerWidth>1199?400:0)-2-24-nameW);
+    if(weeks==='fit'){const N=Math.min(56,Math.max(7,Math.floor(avail/44/7)*7));return{N,tile:Math.max(30,Math.min(58,Math.floor(avail/N)-3))}}
+    const N=weeks*7,gaps=(N/7-1)*9,we=N*2/7;
+    return{N,tile:cinch?Math.floor((avail-gaps-N*3-8)/((N-we)+we*.5)):Math.floor((avail-gaps-8)/N)-3}};
+  let nameW=210,rail=true,cinch=false,r=calc(true,false,nameW);
+  if(weeks!=='fit'){
+    if(r.tile<40){cinch=true;r=calc(true,true,nameW)}
+    if(r.tile<38&&innerWidth>1199){rail=false;r=calc(false,cinch,nameW)}
+    if(r.tile<32){nameW=168;r=calc(rail,cinch,nameW)}}
+  const tile=Math.max(22,Math.min(58,r.tile)-tileAdj);
+  return{phone,nameW,N:r.N,tile,wt:cinch?Math.max(14,Math.round(tile*.5)):0,rail}}
 function vCal(){
   const T=TT(),G=gridSize(),N=G.N,days=[...Array(N)].map((_,k)=>addDays(start,k)),td=today(),ro=!canEdit();
   const ql=q.trim().toLowerCase();
@@ -715,10 +729,10 @@ function vCal(){
     fb('jobs','<b class="num">'+active.filter(x=>days.some(d=>onJob[x.id+'|'+d])).length+'</b> on FF jobs','','Show only people on an FF job')+
     (nextHol?'<button class="fb" data-a="fhol" data-d="'+nextHol.date+'" title="Go to that week">Next public holiday <b>'+esc(nextHol.name.replace(/ \(observed\)/,''))+'</b>, '+esc(fmt(nextHol.date))+'</button>':'')+'</div>';
   const head='<tr class="dates"><th class="nm" scope="col" style="width:'+G.nameW+'px">Staff</th>'+days.map(x=>{const d=parse(x),nw=nonwork(x);
-    const h=isHol(x),wg=d.getDay()===1&&x!==days[0],jl=jobsOn(x),jn=jl.length,jo=jl.filter(jobOpen).length;return '<th scope="col" data-day="'+x+'" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(wg?'wg ':'')+'"><button class="dbtn" data-a="day" data-d="'+x+'" title="'+esc((h?h.name+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(jn?' · '+jn+' FF job'+(jn>1?'s':'')+(jo?', '+jo+' need staff':''):'')+'. Click for jobs.')+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div>'+(jn?'<div class="ff'+(G.tile<40?' sm':'')+'">'+(G.tile<34?'J'+jn:'JOBS '+jn)+'</div>':'')+'</button></th>'}).join('')+'</tr>';
+    const h=isHol(x),wg=d.getDay()===1&&x!==days[0],jl=jobsOn(x),jn=jl.length,jo=jl.filter(jobOpen).length;return '<th scope="col" data-day="'+x+'" class="'+(nw?'nw ':'')+(x===td?'td ':'')+(wg?'wg ':'')+(d.getDay()%6===0?'we ':'')+'"><button class="dbtn" data-a="day" data-d="'+x+'" title="'+esc((h?h.name+' · ':'')+fmt(x,{weekday:'long',day:'numeric',month:'long'})+(jn?' · '+jn+' FF job'+(jn>1?'s':'')+(jo?', '+jo+' need staff':''):'')+'. Click for jobs.')+'"><div class="dw">'+'SMTWTFS'[d.getDay()]+'</div><div class="dn">'+d.getDate()+'</div>'+(jn?'<div class="ff'+(G.tile<40?' sm':'')+'">'+(G.tile<34?'J'+jn:'JOBS '+jn)+'</div>':'')+'</button></th>'}).join('')+'</tr>';
   const cover=D.teams.map(team=>{const ppl=D.staff.filter(s=>s.active&&s.team===team.id);if(!ppl.length||(teamF!=='all'&&teamF!==team.id))return'';
     const min=+team.min||0;
-    return '<tr class="cover"><th class="nm" scope="row">'+esc(team.name)+' in'+(min?'<small>min '+min+'</small>':'')+'</th>'+days.map((x,k)=>{const wg=(parse(x).getDay()===1&&k>0)?'wg':'';if(nonwork(x))return '<td class="nw '+wg+'"></td>';
+    return '<tr class="cover"><th class="nm" scope="row">'+esc(team.name)+' in'+(min?'<small>min '+min+'</small>':'')+'</th>'+days.map((x,k)=>{const wg=(parse(x).getDay()===1&&k>0)?'wg':'';if(nonwork(x))return '<td class="nw '+wg+(parse(x).getDay()%6===0?' we':'')+'"></td>';
       const n=ppl.filter(s=>!off(s.id,x)).length,goal=min||ppl.length,f=Math.min(1,n/goal);
       const st=n===0?'none':f>=1?'ok':f>=.5?'mid':'bad';
       return '<td class="'+wg+'" title="'+esc(team.name+': '+n+' of '+ppl.length+' in'+(min?' · minimum '+min:''))+'"><div class="ring '+st+'"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/>'+(n?'<circle class="arc" cx="18" cy="18" r="15.5" stroke-dasharray="'+(f*97.39).toFixed(1)+' 97.39"/>':'')+'</svg><b class="num">'+n+'</b></div></td>'}).join('')+'</tr>'}).join('');
@@ -740,7 +754,7 @@ function vCal(){
   const selSids=new Set([...sel.keys].map(k=>k.split('|')[0]));
   let body='';
   rowsOut.forEach((r,ri)=>{
-    const tdFor=(x,k,inner,cls)=>{const wg=(parse(x).getDay()===1&&k>0)?' wg':'';return '<td class="'+(cls||'')+wg+'">'+inner+'</td>'};
+    const tdFor=(x,k,inner,cls)=>{const dw=parse(x).getDay(),wg=(dw===1&&k>0)?' wg':''+(dw%6===0?' we':'');return '<td class="'+(cls||'')+wg+'">'+inner+'</td>'};
     if(r.grp){const cl=collapsed.has(r.grp.id);body+='<tr class="grp'+(cl?' closed':'')+'"><th class="nm" scope="row"><button class="tog" data-a="tog" data-t="'+r.grp.id+'" aria-expanded="'+(!cl)+'"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+esc(r.grp.name)+'<small>'+r.n+(cl?' · hidden':'')+'</small></button></th>'+days.map((x,k)=>tdFor(x,k,'','')).join('')+'</tr>';return}
     const s=r.p,on=selSids.has(s.id);
     body+='<tr class="'+(on?'on':'')+'" data-sid="'+s.id+'" data-team="'+r.g+'"><th class="nm" scope="row">'+(canEdit()&&!G.phone&&sortBy==='order'?'<span class="grip" data-grip="'+s.id+'" title="Drag to reorder" aria-label="Drag to reorder '+esc(s.name)+'"><svg viewBox="0 0 8 14" aria-hidden="true"><circle cx="2" cy="2" r="1.2"/><circle cx="6" cy="2" r="1.2"/><circle cx="2" cy="7" r="1.2"/><circle cx="6" cy="7" r="1.2"/><circle cx="2" cy="12" r="1.2"/><circle cx="6" cy="12" r="1.2"/></svg></span>':'')+(teamF==='custom'&&choosing?'<input type="checkbox" class="cust" data-a="cust" data-s="'+s.id+'" '+(custom.has(s.id)?'checked':'')+' aria-label="Show '+esc(s.name)+' in Custom">':'')+'<span class="nmt'+(noteOpen===s.id?' open':'')+'"'+(canEdit()?' data-a="pick" data-s="'+s.id+'" role="button" tabindex="0" aria-expanded="'+(noteOpen===s.id)+'" title="Notes on '+esc(s.name)+'"':'')+'>'+esc(s.name)+(canEdit()?'<svg class="nico" viewBox="0 0 12 12" aria-label="Has notes"'+(str(D.notes[s.id])?'':' hidden')+'><path d="M2 2.5h8M2 6h8M2 9.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>':'')+'</span></th>'+days.map((x,k)=>{const c=shown((D.leave[s.id]||{})[x],x);const nw=nonwork(x);
@@ -766,7 +780,7 @@ function vCal(){
     '<div class="bar2">'+teamTabs+chooseBtn+filters+'</div>'+(teamF==='custom'&&!choosing&&!custom.size?'<div class="empty">No one in Custom yet. Click <b>Choose people</b> and tick who you want to see.</div>':'')+
     facts+
     (rowsOut.some(r=>r.p)||rowsOut.some(r=>r.grp&&collapsed.has(r.grp.id))?'':'<div class="empty">No one matches. Clear the search or change Show.</div>')+
-    '<div class="gridbox'+(ro?' ro':'')+'"'+(active.length?'':' hidden')+'><table class="g'+(G.phone?' fit':'')+'" style="'+(G.phone?'':'--tile:'+G.tile+'px;--namew:'+G.nameW+'px')+'"><thead>'+head+cover+'</thead><tbody>'+body+'</tbody></table></div></section>';
+    '<div class="gridbox'+(ro?' ro':'')+'"'+(active.length?'':' hidden')+'><table class="g'+(G.phone?' fit':'')+(G.wt?' cinch':'')+'" style="'+(G.phone?'':'--tile:'+G.tile+'px;--wt:'+(G.wt||G.tile)+'px;--namew:'+G.nameW+'px')+'"><thead>'+head+cover+'</thead><tbody>'+body+'</tbody></table></div></section>';
   // side panel
   const ks=[...sel.keys].map(k=>k.split('|')),ppl=[...new Set(ks.map(x=>x[0]))],dd=[...new Set(ks.map(x=>x[1]))].sort();
   const who=ppl.length===1?(D.staff.find(s=>s.id===ppl[0])||{}).name:ppl.length?ppl.length+' people':'Nothing selected';
@@ -783,7 +797,7 @@ function vCal(){
     howCard([G.phone?'<b>Pick days.</b> Tap a day in someone’s row. Tap more days to add them.':'<b>Pick days.</b> Drag across the tiles you want: along a row for one person, or down and across for several people at once. Click one tile for a single day, shift-click to stretch, Ctrl-click to add or remove one.','<b>Set the leave.</b> Pick a type above, or press its key (shown beside it). Delete clears, Esc deselects.','<b>Click a date</b> to see that day’s FF jobs and put staff on them. JOBS 2 under a date means two jobs go out. Click “FF jobs in view” or “need staff” to list them.','<b>Click a name</b> to open notes on that person. Click it again, or another name, to close them.','<b>Check cover.</b> The rings under the dates count how many of each team are in. Green: everyone in, or the team’s minimum met (set in Settings). Amber: at least half. Red: under half.','<b>Arrange the list.</b> Click Office or Warehouse to fold it away. Drag the dots beside a name to move them up or down. Use Custom to tick just the people you want to see. Sort and Show reorder and filter by the leave in view, e.g. Annual leave first. Make crews (e.g. Dispatch) in Settings, then filter or group by them. The counts above the grid (away, to confirm, on FF jobs) are filters too: click one, click again to clear.','<b>It saves as you go.</b> Undo (Ctrl+Z) steps back. Colours, staff, teams and public holidays live in Settings.'],'“Fit” shows as many weeks as your screen holds. Darker tiles are weekends and days off.')
   : '<section class="pane"><div class="pane-h"><h2>Key</h2></div><div class="keys">'+D.types.filter(t=>!t.private).map(t=>'<div class="kb">'+cap(t)+'<span>'+esc(t.label)+'</span></div>').join('')+'</div></section>'+
     howCard(['<b>Move through the weeks</b> with the arrows, or pick a date to jump to.','<b>Click a date</b> to see its FF jobs and who’s on them.','<b>Read the symbols</b> using the key. PVT is private leave: the reason isn’t shown.','<b>Check cover</b> in the rings under the dates: green is fully covered, amber at least half, red under half.','<b>Export to Excel</b> downloads the whole calendar.'],'View-only access. Ask the warehouse manager to change leave.');
-  return '<div class="wrap"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
+  return '<div class="wrap'+(G.rail===false?' wide':'')+'"><div class="main">'+grid+'</div><aside class="rail">'+panel+'</aside></div>';
 }
 let setTab=ls('lp-settab','people'),pSel=new Set();
 function vSettings(){
